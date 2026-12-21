@@ -19,7 +19,7 @@ export async function filesChangedSince(cwd, baseRef) {
   const { stdout: diffStdout } = await git(cwd, ['diff', '--name-only', baseRef]);
   const { stdout: lsStdout } = await git(cwd, ['ls-files', '--others', '--exclude-standard']);
   const files = new Set([...diffStdout.split('\n'), ...lsStdout.split('\n')].filter(Boolean));
-  return Array.from(files).sort();
+  return Array.from(files).sort((a, b) => a.localeCompare(b));
 }
 
 export async function commitAll(cwd, message) {

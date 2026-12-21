@@ -5,7 +5,7 @@ const exitCode = Number(process.env.FAKE_TIRION_EXIT || 0);
 
 if (exitCode === 75 && process.env.FAKE_TIRION_COUNTER) {
   try {
-    const count = parseInt(readFileSync(process.env.FAKE_TIRION_COUNTER, 'utf8') || '0', 10);
+    const count = Number.parseInt(readFileSync(process.env.FAKE_TIRION_COUNTER, 'utf8') || '0', 10);
     if (count === 0) {
       writeFileSync(process.env.FAKE_TIRION_COUNTER, '1');
       process.stderr.write('retryable failure\n');

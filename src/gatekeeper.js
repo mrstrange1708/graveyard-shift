@@ -61,7 +61,7 @@ export async function waitForSonar({ sonarUrl, token, projectKey, prNumber, head
     }
     await sleep(pollMs);
   }
-  return { analyzed: false, passed: false, analyzed: false, reason: 'SonarQube analysis did not arrive within the time limit — PR left open for a human', dashboardUrl };
+  return { analyzed: false, passed: false, reason: 'SonarQube analysis did not arrive within the time limit — PR left open for a human', dashboardUrl };
 }
 
 export async function mergePr({ repo, number, headSha, ghBin = 'gh' }) {

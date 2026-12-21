@@ -22,7 +22,7 @@ export function survey({ targetDir, include, exclude, detect }) {
         if (detectRegex.test(content)) {
           const matches = [...content.matchAll(/\b_\.([a-zA-Z]+)\(/g)];
           const calls = matches.length;
-          const functions = [...new Set(matches.map(m => m[1]))].sort();
+          const functions = [...new Set(matches.map(m => m[1]))].sort((a, b) => a.localeCompare(b));
           results.push({ file: relPath.replace(/\\/g, '/'), calls, functions });
         }
       }
