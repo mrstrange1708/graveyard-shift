@@ -41,10 +41,15 @@ export async function waitForSonar({ sonarUrl, token, projectKey, prNumber, head
   const start = now();
   const dashboardUrl = `${sonarUrl}/dashboard?id=${encodeURIComponent(projectKey)}&pullRequest=${prNumber}`;
   while (now() - start < timeoutMs) {
-    const data = await sonarGet({ sonarUrl, token, fetchFn }, '/api/project_pull_requests/list', { project: projectKey });
-    const pr = data.pullRequests?.find(p => String(p.key) === String(prNumber));
+    const listParams = { project: projectKey };
+    const listData = await sonarGet({ sonarUrl, token, fetchFn }, '/api/project_pull_requests/list', listParams);
+    const pr = listData.pullRequests?.find(p => String(p.key) === String(prNumber));
     if (pr?.analysisDate && pr.commit?.sha === headSha) {
-      const gate = await sonarGet({ sonarUrl, token, fetchFn }, '/api/qualitygates/project_status', { project: projectKey, pullRequest: String(prNumber) });
+      const statusParams = { projectKey, pullRequest: String(prNumber) };
+      if (!projectKey) {
+        delete statusParams.projectKey;
+      }
+      const gate = await sonarGet({ sonarUrl, token, fetchFn }, '/api/qualitygates/project_status', statusParams);
       const status = gate.projectStatus.status;
       const failed = gate.projectStatus.conditions.filter(c => c.status !== 'OK');
       let issues = [];

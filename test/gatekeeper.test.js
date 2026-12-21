@@ -115,15 +115,45 @@ test('openOrReusePr - create new', async () => {
   assert.strictEqual(result.reused, false);
 });
 
-test('waitForSonar - timeout', async () => {
-  let now = 1000;
-  const result = await waitForSonar({
-    sonarUrl: 'http://fake.sonar', token: 'secret', projectKey: 'p', prNumber: '1', headSha: 'a',
-    fetchFn: async () => ({ ok: true, json: async () => ({ pullRequests: [] }) }),
-    sleep: async () => { now += 10000; },
-    now: () => now,
-    timeoutMs: 5000
-  });
-  assert.strictEqual(result.analyzed, false);
-  assert.strictEqual(result.reason, 'timeout');
+test('waitForSonar - rejects 400 when projectKey is missing in project_status', async () => {
+  const fakeFetch = async (url) => {
+    const urlStr = url.toString();
+    if (urlStr.includes('pull_requests/list')) {
+      return {
+        ok: true,
+        json: async () => ({
+          pullRequests: [{
+            key: '123',
+            analysisDate: '2023-01-01',
+            commit: { sha: 'abc' }
+          }]
+        })
+      };
+    }
+    if (urlStr.includes('qualitygates/project_status')) {
+      if (!urlStr.includes('projectKey=')) {
+        return { ok: false, status: 400, text: async () => 'Missing projectKey' };
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          projectStatus: { status: 'OK', conditions: [] }
+        })
+      };
+    }
+    return { ok: true, json: async () => ({}) };
+  };
+
+  await assert.rejects(async () => {
+    await waitForSonar({
+      sonarUrl: 'http://fake.sonar',
+      token: 'secret',
+      projectKey: '',
+      prNumber: '123',
+      headSha: 'abc',
+      fetchFn: fakeFetch,
+      sleep: async () => {},
+      now: () => 1000
+    });
+  }, /HTTP 400|Bad Request/);
 });

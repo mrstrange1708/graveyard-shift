@@ -36,3 +36,24 @@
 [17:36:28] 💥 lib/deploy/stepFunctions/configureTaskTimeouts.js: workflow failed — unknown
 [17:36:28] 🧱 reached the cap of 1 files for tonight
 [17:36:28] 👀 patrol: all quiet — 0 merged, 0 refused, 0 skipped
+[17:37:26] 🌙 clocked in — lodash → native JavaScript on mrstrange1708/serverless-step-functions; shift ends at 18:22
+[17:37:26] 🗺️ surveyor: 29 files still use lodash (29 new)
+[17:37:26] 📂 picked up lib/deploy/stepFunctions/iamStrategies/sns.js (28 left)
+[17:37:26] 💾 checkpoint: done [input] next [read] undefined
+[17:37:26] 🧭 reading lib/deploy/stepFunctions/iamStrategies/sns.js
+[17:37:26] 💾 checkpoint: done [input,read] next [plan] undefined
+[17:37:27] 💾 checkpoint: done [input,read,plan] next [migrate] undefined
+[17:37:27] 🧭 planner: MIGRATE (low risk) — The file uses standard lodash methods (has) which can be replaced with native checks without complex dependencies.
+[17:37:27] 🔧 Tirion is migrating lib/deploy/stepFunctions/iamStrategies/sns.js
+[17:37:48] 🔧 Tirion finished (completed)
+[17:37:48] 💾 checkpoint: done [input,read,plan,migrate] next [inspect] undefined
+[17:37:48] 🧪 inspecting lib/deploy/stepFunctions/iamStrategies/sns.js
+[17:37:50] 🧪 tests passed, lodash gone, only target changed: yes
+[17:37:50] 💾 checkpoint: done [input,read,plan,migrate,inspect] next [gate] undefined
+[17:37:50] 🚦 gatekeeper checking lib/deploy/stepFunctions/iamStrategies/sns.js
+[17:38:30] 💾 checkpoint: done [input,read,plan,migrate,inspect] next [] undefined
+[17:38:30] 💥 lib/deploy/stepFunctions/iamStrategies/sns.js: workflow failed — unknown
+[17:38:30] 🧱 reached the cap of 1 files for tonight
+[17:38:30] 👀 patrol: all quiet — 0 merged, 0 refused, 0 skipped
+[17:38:34] 🛑 stopped by signal — progress is saved, next start resumes
+[17:38:34] 🛑 stopped by signal — progress is saved, next start resumes
