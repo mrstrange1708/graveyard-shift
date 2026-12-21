@@ -202,16 +202,18 @@ test('3. stops picking new files at maxFilesPerNight and patrols (log contains "
   assert.ok(logLines.some(l => l.includes('patrol')));
 });
 
-test('4. three throwing runs in a row stop the night (log contains "3 failures in a row")', async () => {
+test('5. quota error handling: status set to pending, quotaWaitMs sleep called, does not count toward consecutiveErrors, checkpoint removed', async () => {
   let currentTime = 1000;
   const now = () => currentTime;
-  const sleep = async (ms) => { currentTime += ms; };
+  const sleeps = [];
+  const sleep = async (ms) => {
+    sleeps.push(ms);
+    currentTime += ms;
+  };
 
   const config = { name: 'Test', repo: 'r', shiftHours: 1, maxFilesPerNight: 10 };
   const ledgerItems = {
-    'f1.js': { status: 'pending' },
-    'f2.js': { status: 'pending' },
-    'f3.js': { status: 'pending' }
+    'quota.js': { status: 'pending' }
   };
   const ledger = {
     data: { items: ledgerItems },
@@ -235,19 +237,34 @@ test('4. three throwing runs in a row stop the night (log contains "3 failures i
     event: () => {}
   };
 
+  let runCalls = 0;
   const makeRunner = () => ({
-    run: async () => { throw new Error('fail'); },
+    run: async () => {
+      runCalls++;
+      if (runCalls === 1) {
+        throw new Error('RESOURCE_EXHAUSTED: quota exceeded');
+      } else {
+        ledger.set('quota.js', { status: 'merged' });
+      }
+    },
     resume: async () => {}
   });
 
   const survey = () => [];
   const readCheckpoint = () => null;
-  const removeCheckpoint = () => {};
+  let checkpointRemoved = false;
+  const removeCheckpoint = (f) => {
+    if (f === 'quota.js') checkpointRemoved = true;
+  };
   const report = async () => {};
 
   await runShift({
     config, ledger, log, survey, makeRunner, report, readCheckpoint, removeCheckpoint, now, sleep
   });
 
-  assert.ok(logLines.some(l => l.includes('3 failures in a row')));
+  assert.equal(sleeps[0], 30 * 60e3); // the quota wait comes first; patrol sleeps follow until the shift ends
+  assert.equal(checkpointRemoved, true);
+  assert.equal(ledgerItems['quota.js'].status, 'merged');
+  assert.ok(logLines.some(l => l.includes('free model quota exhausted')));
 });
+

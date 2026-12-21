@@ -1,6 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+export function isQuotaError(text) {
+  return /quota|RESOURCE_EXHAUSTED|rate.?limit|\b429\b|too many requests/i.test(text ?? "");
+}
+
 export async function runShift({
   config,
   ledger,
@@ -13,7 +17,8 @@ export async function runShift({
   syncBase = config.syncBase,
   now = () => Date.now(),
   sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
-  patrolMs = 20 * 60e3
+  patrolMs = 20 * 60e3,
+  quotaWaitMs = 30 * 60e3
 }) {
   const endAt = now() + config.shiftHours * 3600e3;
   const endAtDate = new Date(endAt);
@@ -54,34 +59,73 @@ export async function runShift({
       const next = (cp.nextNodeIds || []).join(", ");
       log.line("🔁", `RESUMED ${inProgressFile} after a crash — already done: [${completed}], next: ${next}`);
       log.event("resume", { file: inProgressFile, completed: cp.completedNodeIds, next: cp.nextNodeIds });
+      let errorText = "";
       try {
         const runner = makeRunner(inProgressFile);
-        await runner.resume(cp);
+        const result = await runner.resume(cp);
+        if (result && result.status === "failed") {
+          const failedStep = result.steps?.find((s) => s.status === "failed");
+          const nodeId = failedStep?.nodeId ?? "workflow";
+          errorText = String(failedStep?.error ?? "unknown");
+          log.line("💥", `${inProgressFile}: ${nodeId} step failed — ${errorText.slice(0, 200)}`);
+          ledger.set(inProgressFile, {
+            status: "error",
+            reason: `${nodeId} step failed: ${errorText}`.slice(0, 300)
+          });
+        }
       } catch (e) {
+        errorText = e.message;
         ledger.set(inProgressFile, { status: "error", reason: e.message.slice(0, 300) });
         log.line("💥", `${inProgressFile} failed: ${e.message.slice(0, 200)}`);
-        consecutiveErrors++;
       }
+
+      await settle(inProgressFile, errorText);
     } else {
       log.line("🔁", `restarting ${inProgressFile} from the top (no checkpoint)`);
+      let errorText = "";
       try {
         const runner = makeRunner(inProgressFile);
-        await runner.run(inProgressFile);
+        const result = await runner.run(inProgressFile);
+        if (result && result.status === "failed") {
+          const failedStep = result.steps?.find((s) => s.status === "failed");
+          const nodeId = failedStep?.nodeId ?? "workflow";
+          errorText = String(failedStep?.error ?? "unknown");
+          log.line("💥", `${inProgressFile}: ${nodeId} step failed — ${errorText.slice(0, 200)}`);
+          ledger.set(inProgressFile, {
+            status: "error",
+            reason: `${nodeId} step failed: ${errorText}`.slice(0, 300)
+          });
+        }
       } catch (e) {
+        errorText = e.message;
         ledger.set(inProgressFile, { status: "error", reason: e.message.slice(0, 300) });
         log.line("💥", `${inProgressFile} failed: ${e.message.slice(0, 200)}`);
-        consecutiveErrors++;
       }
-    }
 
-    if (ledger.data.items[inProgressFile] && ledger.data.items[inProgressFile].status === "in_progress") {
-      ledger.set(inProgressFile, { status: "error", reason: "workflow returned without deciding" });
+      await settle(inProgressFile, errorText);
     }
-
-    finishFile(inProgressFile);
   }
 
   await surveyAndQueue();
+
+  // After a file's run: wait out an exhausted model quota (not the file's fault), otherwise record the outcome.
+  async function settle(file, errorText) {
+    const item = ledger.data.items[file] ?? {};
+    const failed = ["error", "refused", "in_progress"].includes(item.status);
+    if (failed && isQuotaError(`${errorText} ${item.reason ?? ""}`)) {
+      ledger.set(file, { status: "pending", reason: "waiting for model quota" });
+      log.line("⏳", `free model quota exhausted — sleeping ${Math.round(quotaWaitMs / 60000)} min, then retrying ${file}`);
+      log.event("quota.wait", { file });
+      removeCheckpoint(file);
+      await sleep(Math.min(quotaWaitMs, Math.max(0, endAt - now())));
+      return;
+    }
+    if (ledger.data.items[file]?.status === "in_progress") {
+      ledger.set(file, { status: "error", reason: "workflow returned without deciding" });
+    }
+    consecutiveErrors = ledger.data.items[file]?.status === "error" ? consecutiveErrors + 1 : 0;
+    finishFile(file);
+  }
 
   function finishFile(f) {
     const itemData = ledger.data.items[f];
@@ -113,37 +157,34 @@ export async function runShift({
       const item = ledger.data.items[f] || {};
       ledger.set(f, {
         status: "in_progress",
+        reason: "",
         startedAt: new Date(now()).toISOString(),
         attempts: (item.attempts || 0) + 1
       });
       const remaining = Object.values(ledger.data.items).filter(i => i.status === "pending").length;
       log.line("📂", `picked up ${f} (${remaining} left)`);
 
+      let errorText = "";
       try {
         const runner = makeRunner(f);
         const result = await runner.run(f);
         if (result && result.status === "failed") {
           const failedStep = result.steps?.find((s) => s.status === "failed");
           const nodeId = failedStep?.nodeId ?? "workflow";
-          const errorMsg = String(failedStep?.error ?? "unknown");
-          log.line("💥", `${f}: ${nodeId} step failed — ${errorMsg.slice(0, 200)}`);
+          errorText = String(failedStep?.error ?? "unknown");
+          log.line("💥", `${f}: ${nodeId} step failed — ${errorText.slice(0, 200)}`);
           ledger.set(f, {
             status: "error",
-            reason: `${nodeId} step failed: ${errorMsg}`.slice(0, 300)
+            reason: `${nodeId} step failed: ${errorText}`.slice(0, 300)
           });
         }
-        consecutiveErrors = 0;
       } catch (e) {
+        errorText = e.message;
         ledger.set(f, { status: "error", reason: e.message.slice(0, 300) });
         log.line("💥", `${f} failed: ${e.message.slice(0, 200)}`);
-        consecutiveErrors++;
       }
 
-      if (ledger.data.items[f] && ledger.data.items[f].status === "in_progress") {
-        ledger.set(f, { status: "error", reason: "workflow returned without deciding" });
-      }
-
-      finishFile(f);
+      await settle(f, errorText);
 
       if (consecutiveErrors >= 3) {
         log.line("🛑", "3 failures in a row — stopping the night so a human can look");
