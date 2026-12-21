@@ -35,7 +35,7 @@ for _ in $(seq 1 900); do
     process.exit(1);' 2>/dev/null) && break
   sleep 1
 done
-[ -n "$CP" ] || { echo "❌ never reached the kill point"; kill -9 "$PID"; exit 1; }
+[[ -n "$CP" ]] || { echo "❌ never reached the kill point"; kill -9 "$PID"; exit 1; }
 
 FILE=$(node -p 'Object.entries(JSON.parse(require("fs").readFileSync("state/ledger.json", "utf8")).items).find(([, v]) => v.status === "in_progress")?.[0] ?? ""')
 node -e '

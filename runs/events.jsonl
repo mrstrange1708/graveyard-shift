@@ -1,0 +1,37 @@
+{"ts":"2026-12-21T13:25:02.907Z","kind":"line","message":"clocked in — lodash → native JavaScript on mrstrange1708/serverless-step-functions; shift ends at 19:55"}
+{"ts":"2026-12-21T13:25:02.907Z","kind":"shift.start","endAt":1797863102906}
+{"ts":"2026-12-21T13:25:06.398Z","kind":"line","message":"surveyor: 29 files still use lodash (29 new)"}
+{"ts":"2026-12-21T13:25:06.398Z","kind":"line","message":"picked up lib/deploy/stepFunctions/iamStrategies/sns.js (28 left)"}
+{"ts":"2026-12-21T13:25:06.407Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T13:25:06.408Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/sns.js","step":"read"}
+{"ts":"2026-12-21T13:25:06.409Z","kind":"line","message":"reading lib/deploy/stepFunctions/iamStrategies/sns.js"}
+{"ts":"2026-12-21T13:25:06.410Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T13:25:26.153Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T13:25:26.154Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/sns.js","step":"migrate"}
+{"ts":"2026-12-21T13:25:26.155Z","kind":"line","message":"planner: MIGRATE (low risk) — The file uses standard lodash methods _.has which can be replaced by optional chaining and property existence checks."}
+{"ts":"2026-12-21T13:25:26.155Z","kind":"line","message":"Tirion is migrating lib/deploy/stepFunctions/iamStrategies/sns.js"}
+{"ts":"2026-12-21T13:25:59.971Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-21T13:26:00.028Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T13:26:00.029Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/sns.js","step":"inspect"}
+{"ts":"2026-12-21T13:26:00.029Z","kind":"line","message":"inspecting lib/deploy/stepFunctions/iamStrategies/sns.js"}
+{"ts":"2026-12-21T13:26:01.247Z","kind":"line","message":"tests passed, lodash gone, only target changed: yes"}
+{"ts":"2026-12-21T13:26:01.248Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T13:26:01.249Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/sns.js","step":"gate"}
+{"ts":"2026-12-21T13:26:01.249Z","kind":"line","message":"gatekeeper checking lib/deploy/stepFunctions/iamStrategies/sns.js"}
+{"ts":"2026-12-21T13:26:05.320Z","kind":"line","message":"clocked in — lodash → native JavaScript on mrstrange1708/serverless-step-functions; shift ends at 19:56"}
+{"ts":"2026-12-21T13:26:05.320Z","kind":"shift.start","endAt":1797863165320}
+{"ts":"2026-12-21T13:26:05.321Z","kind":"line","message":"RESUMED lib/deploy/stepFunctions/iamStrategies/sns.js after a crash — already done: [read, plan, migrate, inspect], next: gate"}
+{"ts":"2026-12-21T13:26:05.321Z","kind":"resume","file":"lib/deploy/stepFunctions/iamStrategies/sns.js","completed":["input","read","plan","migrate","inspect"],"next":["gate"]}
+{"ts":"2026-12-21T13:26:05.332Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/sns.js","step":"gate"}
+{"ts":"2026-12-21T13:26:05.333Z","kind":"line","message":"gatekeeper checking lib/deploy/stepFunctions/iamStrategies/sns.js"}
+{"ts":"2026-12-21T13:26:41.634Z","kind":"line","message":"PR #3 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=3)"}
+{"ts":"2026-12-21T13:26:41.644Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T13:26:41.649Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/sns.js","step":"repair"}
+{"ts":"2026-12-21T13:26:41.652Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T13:26:41.654Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/sns.js","step":"decide"}
+{"ts":"2026-12-21T13:26:41.655Z","kind":"line","message":"deciding fate of lib/deploy/stepFunctions/iamStrategies/sns.js"}
+{"ts":"2026-12-21T13:26:46.364Z","kind":"line","message":"MERGED PR #3"}
+{"ts":"2026-12-21T13:26:46.401Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T13:26:46.404Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T13:26:46.406Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T13:26:47.093Z","kind":"line","message":"stopped by signal — progress is saved, next start resumes"}
