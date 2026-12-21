@@ -5,7 +5,7 @@ import { randomUUID } from 'node:crypto';
 
 export async function runTirion({ bin, cwd, prompt, timeoutSec, promptDir, sleep = (ms) => new Promise(r => setTimeout(r, ms)), env = {} }) {
     mkdirSync(promptDir, { recursive: true });
-    const promptPath = path.join(promptDir, `${Date.now()}.md`);
+    const promptPath = path.resolve(promptDir, `${Date.now()}.md`);
     writeFileSync(promptPath, prompt);
 
     const args = ['--prompt', '@' + promptPath, '--cd', cwd, '--format', 'result-json',

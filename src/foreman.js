@@ -117,7 +117,10 @@ export async function runShift({
 
       try {
         const runner = makeRunner(f);
-        await runner.run(f);
+        const result = await runner.run(f);
+        if (result && result.status === "failed") {
+          log.line("💥", `${f}: workflow failed — ${String(result.error?.message ?? result.error ?? "unknown").slice(0, 200)}`);
+        }
         consecutiveErrors = 0;
       } catch (e) {
         ledger.set(f, { status: "error", reason: e.message.slice(0, 300) });

@@ -8,7 +8,7 @@ export const plannerSpec = (modelId) => ({
   name: "Planner",
   model: modelId,
   tools: [],
-  instructions: `you are the Planner of a night-shift migration crew; given one file's source and the migration guidelines, reply with ONLY a JSON object {"verdict":"MIGRATE"|"SKIP","risk":"low"|"medium"|"high","reason":"…", "instructions":"concrete notes for the coding agent"}. SKIP when the file uses _.chain, or a replacement would need a new shared helper file, or behaviour cannot be kept identical.`
+  instructions: `you are the Planner of a night-shift migration crew; given one file's source and the migration guidelines, reply with ONLY a JSON object {"verdict":"MIGRATE"|"SKIP","risk":"low"|"medium"|"high","reason":"…", "instructions":"concrete notes for the coding agent"}. Files that use _.merge or _.chain must get verdict SKIP with reason "needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it". Never answer MIGRATE while telling the coding agent to keep a lodash call.`
 });
 
 export const parseBrief = (text) => {
@@ -56,25 +56,33 @@ export const createCrewTools = (deps) => {
       inputSchema: { type: "object", properties: { file: { type: "string" } }, required: ["file"] },
       execute: async ({ file }) => {
         log.event("step", { file, step: "read" });
-        log.line("🧭 Reading file " + file);
+        log.line("🧭", "reading " + file);
         return { file, source: await readFile(file) };
       }
     }));
   registry.register(tool({
       name: "migrate",
       description: "Migrate a file",
-      inputSchema: { type: "object", properties: { file: { type: "string" }, brief: { type: "string" } }, required: ["file", "brief"] },
-      execute: async ({ file, brief }) => {
+      inputSchema: { type: "object", properties: { file: { type: "string" }, brief: { type: "string" }, source: { type: "string" } }, required: ["file", "brief"] },
+      execute: async ({ file, brief, source }) => {
         log.event("step", { file, step: "migrate" });
         const parsed = parseBrief(brief);
-        if (parsed.verdict === "SKIP") {
-          log.line("🔧 Skipping " + file + ": " + parsed.reason);
-          return { skipped: true, reason: parsed.reason };
+        const hasMergeOrChain = source && (source.includes("_.merge(") || source.includes("_.chain("));
+        if (parsed.verdict === "SKIP" || hasMergeOrChain) {
+          const reason = hasMergeOrChain ? "needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it" : parsed.reason;
+          log.line("🧭", `planner: SKIP (${parsed.risk || "high"} risk) — ${reason}`);
+          return { skipped: true, reason };
         }
-        log.line("🔧 Migrating " + file);
+        log.line("🧭", `planner: MIGRATE (${parsed.risk || "low"} risk) — ${parsed.reason}`);
+        log.line("🔧", `Tirion is migrating ${file}`);
         const branch = "night/" + file.replace(/[^a-zA-Z0-9]/g, "-");
         await git.freshBranch(targetDir, branch, baseBranch);
         const result = await tirionCall(tirion.migrationPrompt({ migration: config, file, brief: parsed.instructions }));
+        if (result.ok) {
+          log.line("🔧", `Tirion finished (completed)`);
+        } else {
+          log.line("🔧", `Tirion failed: ${String(result.error || result.outcome || "unknown").slice(0, 150)}`);
+        }
         return { skipped: false, branch, ...result, plannerReason: parsed.reason };
       }
     }));
@@ -86,8 +94,10 @@ export const createCrewTools = (deps) => {
       execute: async ({ file, migrate }) => {
         log.event("step", { file, step: "inspect" });
         if (migrate.skipped) return { skipped: true };
-        log.line("🧪 Inspecting " + file);
-        return await inspector.inspect({ targetDir, file, testCommand: config.testCommand, detect: config.detect, baseRef: "origin/" + baseBranch });
+        log.line("🧪", `inspecting ${file}`);
+        const insp = await inspector.inspect({ targetDir, file, testCommand: config.testCommand, detect: config.detect, baseRef: "origin/" + baseBranch });
+        log.line("🧪", `tests ${insp.testsPassed ? "passed" : "FAILED"}, lodash ${insp.stillDetected ? "still there" : "gone"}, only target changed: ${insp.onlyTargetChanged ? "yes" : "no"}`);
+        return insp;
       }
     }));
   registry.register(tool({
@@ -97,13 +107,16 @@ export const createCrewTools = (deps) => {
       execute: async ({ file, migrate, inspect }) => {
         log.event("step", { file, step: "gate" });
         if (migrate.skipped || !migrate.ok || !inspect.ok) return { ran: false, passed: false };
-        log.line("🚦 Gatekeeper checking " + file);
-        return await publish({
+        log.line("🚦", `gatekeeper checking ${file}`);
+        const pub = await publish({
             file,
             branch: migrate.branch,
             message: "refactor(" + file + "): replace lodash with native JS [graveyard-shift]",
             body: migrate.plannerReason
         });
+        const gateOk = pub.passed ? "OK" : "ERROR";
+        log.line("🚦", `PR #${pub.prNumber} opened → SonarQube gate ${gateOk} (${pub.sonarUrl || "https://sonar.test"})`);
+        return pub;
       }
     }));
   registry.register(tool({
@@ -115,7 +128,8 @@ export const createCrewTools = (deps) => {
         if (migrate.skipped || (inspect.ok && gate.passed)) return { ran: false };
         if (!migrate.ok) return { ran: false };
         
-        log.line("🩹 Repairing " + file);
+        const numIssues = (gate.issues ? gate.issues.length : 0) + (!inspect.ok ? 1 : 0);
+        log.line("🩹", `repairing with ${numIssues} Sonar issues / test output`);
         const result = await tirionCall(tirion.repairPrompt({ 
             migration: config, 
             file, 
@@ -145,11 +159,12 @@ export const createCrewTools = (deps) => {
         log.event("step", { file, step: "decide" });
         const finalInspect = repair.ran ? repair.inspect : inspect;
         const final = repair.ran ? repair : gate;
-        log.line("⚖️ Deciding fate of " + file);
+        log.line("⚖️", `deciding fate of ${file}`);
         
         try {
             if (migrate.skipped) {
                 ledger.set(file, { status: "skipped", reason: migrate.reason, finishedAt: Date.now() });
+                log.line("⚖️", `SKIPPED: ${String(migrate.reason).slice(0, 150)}`);
                 return { status: "skipped", reason: migrate.reason };
             }
             
@@ -157,25 +172,29 @@ export const createCrewTools = (deps) => {
             if (isPassed && finalInspect?.ok === true) {
                 await gatekeeper.mergePr({ repo: config.repo, number: final.prNumber, headSha: final.headSha ?? (await git.headSha(targetDir)) });
                 ledger.set(file, { status: "merged", prUrl: final.prUrl, prNumber: final.prNumber, finishedAt: Date.now() });
+                log.line("⚖️", `MERGED PR #${final.prNumber}`);
                 return { status: "merged", prUrl: final.prUrl };
             }
 
-            
-        let reason = "Tests failed";
-            if (!isPassed) {
+            let reason = "Tests failed";
+            if (migrate.ok === false) {
+                reason = "Tirion could not complete the change: " + (migrate.error ?? migrate.outcome ?? "unknown");
+            } else if (!isPassed) {
                 reason = "Sonar checks failed:\n" + (final.failedConditions ?? []).map(c => `${c.metricKey}: ${c.actual} (threshold: ${c.errorThreshold})`).join('\n') + 
                          "\nIssues:\n" + (final.issues ?? []).slice(0,5).map(i => i.message).join('\n');
-            } else if (migrate.ok === false) {
-                reason = "Tirion could not complete the change: " + (migrate.error ?? "unknown");
+            } else if (!finalInspect?.ok) {
+                reason = "Tests failed:\n" + (finalInspect?.testOutputTail ? finalInspect.testOutputTail.split('\n').slice(-5).join('\n') : "unknown");
             }
 
-            await gatekeeper.closePr({ repo: config.repo, number: final.prNumber, comment: reason.substring(0, 300) });
+            if (final.prNumber) {
+                await gatekeeper.closePr({ repo: config.repo, number: final.prNumber, comment: reason.substring(0, 300) });
+            }
             ledger.set(file, { status: "refused", reason: reason.substring(0, 300), finishedAt: Date.now() });
+            log.line("⚖️", `REFUSED: ${reason.slice(0, 150)}`);
             return { status: "refused", reason };
         } finally {
             await git.checkoutBase(targetDir, baseBranch);
         }
-
       }
     }));
   return registry;
@@ -189,7 +208,7 @@ export const fileWorkflow = (planner) => {
       inputStep(),
       toolStep("read", "read_file", { arguments: { file: "{{input.file}}" } }),
       agentStep("plan", planner, { input: "Migration: {{input.migrationName}}\nGuidelines:\n{{input.guidelines}}\nFile: {{input.file}}\n\n{{nodes.read.content.source}}" }),
-      toolStep("migrate", "migrate", { arguments: { file: "{{input.file}}", brief: "{{nodes.plan.content}}" } }),
+      toolStep("migrate", "migrate", { arguments: { file: "{{input.file}}", brief: "{{nodes.plan.content}}", source: "{{nodes.read.content.source}}" } }),
       toolStep("inspect", "inspect", { arguments: { file: "{{input.file}}", migrate: "{{nodes.migrate.content}}" } }),
       toolStep("gate", "gate", { arguments: { file: "{{input.file}}", migrate: "{{nodes.migrate.content}}", inspect: "{{nodes.inspect.content}}" } }),
       toolStep("repair", "repair", { arguments: { file: "{{input.file}}", migrate: "{{nodes.migrate.content}}", inspect: "{{nodes.inspect.content}}", gate: "{{nodes.gate.content}}" } }),

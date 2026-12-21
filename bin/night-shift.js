@@ -33,7 +33,7 @@ async function main() {
   const log = createLog({ runsDir: config.runsDir });
 
   try {
-    const pkillRes = await run('pkill', ['-f', path.join(config.stateDir, 'prompts')]);
+    const pkillRes = await run('pkill', ['-f', '--', `--prompt @${path.resolve(config.stateDir, "prompts")}/`]);
     if (pkillRes.code === 0) {
       log.line('🧹', 'stopped an orphaned Tirion left over from the crash');
     }

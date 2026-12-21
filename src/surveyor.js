@@ -31,5 +31,11 @@ export function survey({ targetDir, include, exclude, detect }) {
 
   walk(join(targetDir, include));
 
-  return results.sort((a, b) => a.calls - b.calls || a.file.localeCompare(b.file));
+  return results.sort((a, b) => {
+    const aMergeOrChain = a.functions.includes('merge') || a.functions.includes('chain');
+    const bMergeOrChain = b.functions.includes('merge') || b.functions.includes('chain');
+    if (aMergeOrChain && !bMergeOrChain) return 1;
+    if (!aMergeOrChain && bMergeOrChain) return -1;
+    return a.calls - b.calls || a.file.localeCompare(b.file);
+  });
 }
