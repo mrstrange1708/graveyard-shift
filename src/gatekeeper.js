@@ -59,8 +59,12 @@ export async function waitForSonar({ sonarUrl, token, projectKey, prNumber, head
   return { analyzed: false, passed: false, reason: 'timeout', dashboardUrl };
 }
 
-export async function mergePr({ repo, number, ghBin = 'gh' }) {
-  return gh(['pr', 'merge', String(number), '--repo', repo, '--squash', '--delete-branch'], { ghBin });
+export async function mergePr({ repo, number, headSha, ghBin = 'gh' }) {
+  const args = ['pr', 'merge', String(number), '--repo', repo, '--squash', '--delete-branch'];
+  if (headSha) {
+    args.push('--match-head-commit', headSha);
+  }
+  return gh(args, { ghBin });
 }
 
 export async function closePr({ repo, number, comment, ghBin = 'gh' }) {

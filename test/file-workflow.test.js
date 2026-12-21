@@ -1,0 +1,174 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { createFileRunner } from "../src/file-workflow.js";
+import { liveOrScripted } from "@future-agi/omega-core/testing";
+
+const mockDeps = (dir) => {
+  const effects = [];
+  return {
+    config: {
+      name: "lodash → native",
+      guidelines: ["rule 1"],
+      targetDir: dir,
+      baseBranch: "master",
+      repo: "o/r",
+      testCommand: "true",
+      detect: "lodash",
+      sonarUrl: "https://sonar.test",
+      sonarToken: "t",
+      sonarProjectKey: "k",
+      tirionBin: "tirion",
+      tirionTimeoutSec: 60,
+      stateDir: dir
+    },
+    effects,
+    ledger: {
+      set: (file, patch) => effects.push({ kind: "ledger", file, status: patch.status })
+    },
+    log: {
+      line() {},
+      event() {}
+    },
+    tirion: {
+      runTirion: async (opts) => {
+        effects.push({ kind: "tirion" });
+        return { ok: true, outcome: "completed", finalText: "ok" };
+      },
+      migrationPrompt: () => "migrate prompt",
+      repairPrompt: () => "repair prompt"
+    },
+    git: {
+      freshBranch: async () => {},
+      commitAll: async () => true,
+      pushBranch: async () => {},
+      headSha: async () => "sha1",
+      checkoutBase: async () => {}
+    },
+    inspector: {
+      inspect: async () => ({ ok: true, testsPassed: true, testOutputTail: "" })
+    },
+    gatekeeper: {
+      openOrReusePr: async () => ({ number: 7, url: "https://github.com/o/r/pull/7" }),
+      waitForSonar: async () => ({ analyzed: true, passed: true, status: "OK", failedConditions: [], issues: [] }),
+      mergePr: async (args) => {
+        effects.push({ kind: "merge", number: args.number, headSha: args.headSha });
+      },
+      closePr: async (args) => {
+        effects.push({ kind: "close", number: args.number });
+      }
+    },
+    readFile: async () => "const _ = require('lodash');"
+  };
+};
+
+const BRIEF = '{"verdict":"MIGRATE","risk":"low","reason":"simple","instructions":"use Object.hasOwn"}';
+
+test("1. happy path", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gs-wf-"));
+  const checkpointFile = path.join(dir, "cp.json");
+  const deps = mockDeps(dir);
+  const model = liveOrScripted({
+    scripted: { id: "scripted-planner", turns: [() => ({ content: BRIEF })] },
+    maxCalls: 5
+  });
+  const runner = createFileRunner({ deps, model, checkpointFile });
+  await runner.run("f1.js");
+
+  assert.ok(deps.effects.find(e => e.kind === "merge" && e.number === 7));
+  assert.ok(deps.effects.find(e => e.kind === "ledger" && e.file === "f1.js" && e.status === "merged"));
+  const tirionCalls = deps.effects.filter(e => e.kind === "tirion");
+  assert.equal(tirionCalls.length, 1);
+});
+
+test("2. SKIP brief", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gs-wf-"));
+  const checkpointFile = path.join(dir, "cp.json");
+  const deps = mockDeps(dir);
+  const skipBrief = '{"verdict":"SKIP","risk":"low","reason":"skip","instructions":""}';
+  const model = liveOrScripted({
+    scripted: { id: "scripted-planner", turns: [() => ({ content: skipBrief })] },
+    maxCalls: 5
+  });
+  const runner = createFileRunner({ deps, model, checkpointFile });
+  await runner.run("f2.js");
+
+  const tirionCalls = deps.effects.filter(e => e.kind === "tirion");
+  assert.equal(tirionCalls.length, 0);
+  assert.ok(deps.effects.find(e => e.kind === "ledger" && e.file === "f2.js" && e.status === "skipped"));
+});
+
+test("3. gate fails then repair passes", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gs-wf-"));
+  const checkpointFile = path.join(dir, "cp.json");
+  const deps = mockDeps(dir);
+  let sonarCalls = 0;
+  deps.gatekeeper.waitForSonar = async () => {
+    sonarCalls++;
+    if (sonarCalls === 1) {
+      return { analyzed: true, passed: false, status: "ERROR", failedConditions: [], issues: [{ message: "issue 1" }] };
+    }
+    return { analyzed: true, passed: true, status: "OK", failedConditions: [], issues: [] };
+  };
+
+  const model = liveOrScripted({
+    scripted: { id: "scripted-planner", turns: [() => ({ content: BRIEF }), () => ({ content: BRIEF })] },
+    maxCalls: 10
+  });
+  const runner = createFileRunner({ deps, model, checkpointFile });
+  await runner.run("f3.js");
+
+  const tirionCalls = deps.effects.filter(e => e.kind === "tirion");
+  assert.equal(tirionCalls.length, 2);
+  assert.ok(deps.effects.find(e => e.kind === "merge" && e.number === 7));
+});
+
+test("4. sonar still failing after repair", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gs-wf-"));
+  const checkpointFile = path.join(dir, "cp.json");
+  const deps = mockDeps(dir);
+  deps.gatekeeper.waitForSonar = async () => ({ analyzed: true, passed: false, status: "ERROR", failedConditions: [], issues: [{ message: "persistent issue" }] });
+
+  const model = liveOrScripted({
+    scripted: { id: "scripted-planner", turns: [() => ({ content: BRIEF }), () => ({ content: BRIEF })] },
+    maxCalls: 10
+  });
+  const runner = createFileRunner({ deps, model, checkpointFile });
+  await runner.run("f4.js");
+
+  assert.ok(deps.effects.find(e => e.kind === "close" && e.number === 7));
+  assert.ok(deps.effects.find(e => e.kind === "ledger" && e.file === "f4.js" && e.status === "refused"));
+  assert.ok(!deps.effects.find(e => e.kind === "merge"));
+});
+
+test("5. crash + resume", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gs-wf-"));
+  const checkpointFile = path.join(dir, "cp.json");
+  const deps = mockDeps(dir);
+  deps.gatekeeper.waitForSonar = async () => {
+    throw new Error("simulated crash");
+  };
+
+  const model = liveOrScripted({
+    scripted: { id: "scripted-planner", turns: [() => ({ content: BRIEF }), () => ({ content: BRIEF })] },
+    maxCalls: 10
+  });
+  const runner1 = createFileRunner({ deps, model, checkpointFile });
+  try {
+    await runner1.run("f5.js");
+  } catch (e) {
+    // expected crash or rejected
+  }
+
+  deps.gatekeeper.waitForSonar = async () => ({ analyzed: true, passed: true, status: "OK", failedConditions: [], issues: [] });
+  const cpData = JSON.parse(fs.readFileSync(checkpointFile, "utf8"));
+
+  const runner2 = createFileRunner({ deps, model, checkpointFile });
+  await runner2.resume(cpData);
+
+  const tirionCalls = deps.effects.filter(e => e.kind === "tirion");
+  assert.equal(tirionCalls.length, 1);
+  assert.ok(deps.effects.find(e => e.kind === "merge" && e.number === 7));
+});
