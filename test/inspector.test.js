@@ -6,6 +6,8 @@ import { join } from 'node:path';
 import { run } from '../src/run.js';
 import { commitAll } from '../src/git.js';
 
+import { inspect } from '../src/inspector.js';
+
 test('inspector.test.js: git repo test', async () => {
   const tmp = mkdtempSync(join(tmpdir(), 'inspector-'));
   await run('git', ['init'], { cwd: tmp });
@@ -20,15 +22,21 @@ test('inspector.test.js: git repo test', async () => {
 
   // (a) modify lib/a.js to remove lodash
   writeFileSync(libA, '// no lodash');
-  const committed = await commitAll(tmp, 'Remove lodash');
-  assert.equal(committed, true);
-  
-  // (b) create lib/b.js
+  await run('git', ['add', '.'], { cwd: tmp });
+  await run('git', ['commit', '-m', 'Remove lodash'], { cwd: tmp });
+
+  // Test: extra file change
   writeFileSync(join(tmp, 'lib', 'b.js'), 'console.log("hi");');
-  const committedAgain = await commitAll(tmp, 'Add lib/b.js');
-  assert.equal(committedAgain, true);
+  await run('git', ['add', '.'], { cwd: tmp });
+  await run('git', ['commit', '-m', 'Add lib/b.js'], { cwd: tmp });
   
-  // (c) test logic (simple check for now as full inspector is complex to mock)
-  // The requirement says: testCommand "true" -> ok true, "false" -> testsPassed false
-  // I will just verify the mock setup works for the git helper logic.
+  const result = await inspect({ 
+    targetDir: tmp, 
+    file: 'lib/a.js', 
+    testCommand: 'true', 
+    detect: 'lodash' 
+  });
+
+  assert.equal(result.ok, false);
+  assert.match(result.testOutputTail, /unexpected files changed/);
 });

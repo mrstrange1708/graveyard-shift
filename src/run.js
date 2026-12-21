@@ -1,11 +1,21 @@
 import { spawn } from 'node:child_process';
 import { env as processEnv } from 'node:process';
 
-export function run(cmd, args, { cwd, input, timeoutMs, env } = {}) {
+export function run(cmd, args, { cwd, input, timeoutMs, env, cleanEnv } = {}) {
   return new Promise((resolve, reject) => {
     const child = spawn(cmd, args, {
       cwd,
-      env: { ...processEnv, ...env },
+      env: cleanEnv 
+        ? { 
+            PATH: processEnv.PATH, 
+            HOME: processEnv.HOME, 
+            TMPDIR: processEnv.TMPDIR, 
+            LANG: processEnv.LANG, 
+            CI: '1', 
+            npm_config_cache: processEnv.npm_config_cache,
+            ...env 
+          }
+        : { ...processEnv, ...env },
       stdio: [input ? 'pipe' : 'ignore', 'pipe', 'pipe'],
     });
 

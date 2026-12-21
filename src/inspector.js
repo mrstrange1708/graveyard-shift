@@ -4,13 +4,23 @@ import { join } from 'node:path';
 import { changedFiles } from './git.js';
 
 export async function inspect({ targetDir, file, testCommand, detect }) {
-  const { code, stdout, stderr } = await run('sh', ['-c', testCommand], { cwd: targetDir, timeoutMs: 600000 });
+  const changed = await changedFiles(targetDir);
+  const onlyTargetChanged = changed.length === 1 && changed[0] === file;
+  
+  if (!onlyTargetChanged) {
+    return {
+      testsPassed: false,
+      testOutputTail: "Refused to run tests: unexpected files changed: " + changed.join(', '),
+      stillDetected: true,
+      onlyTargetChanged,
+      ok: false
+    };
+  }
+
+  const { code, stdout, stderr } = await run('sh', ['-c', testCommand], { cwd: targetDir, timeoutMs: 600000, cleanEnv: true });
   
   const content = readFileSync(join(targetDir, file), 'utf8');
   const stillDetected = new RegExp(detect).test(content);
-  
-  const changed = await changedFiles(targetDir);
-  const onlyTargetChanged = changed.length === 1 && changed[0] === file;
   
   return {
     testsPassed: code === 0,
