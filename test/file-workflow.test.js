@@ -45,7 +45,10 @@ const mockDeps = (dir) => {
       commitAll: async () => true,
       pushBranch: async () => {},
       headSha: async () => "sha1",
-      checkoutBase: async () => {}
+      checkoutBase: async () => {},
+      checkoutBranch: async (cwd, branch) => {
+        effects.push({ kind: "checkoutBranch", branch });
+      }
     },
     inspector: {
       inspect: async () => ({ ok: true, testsPassed: true, testOutputTail: "" })
@@ -141,6 +144,19 @@ test("4. sonar still failing after repair", async () => {
   assert.ok(deps.effects.find(e => e.kind === "close" && e.number === 7));
   assert.ok(deps.effects.find(e => e.kind === "ledger" && e.file === "f4.js" && e.status === "refused"));
   assert.ok(!deps.effects.find(e => e.kind === "merge"));
+});
+
+test("6. publish calls checkoutBranch with night branch before commitAll/pushBranch", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gs-wf-"));
+  const checkpointFile = path.join(dir, "cp.json");
+  const deps = mockDeps(dir);
+  const model = liveOrScripted({
+    scripted: { id: "scripted-planner", turns: [() => ({ content: BRIEF })] },
+    maxCalls: 5
+  });
+  const runner = createFileRunner({ deps, model, checkpointFile });
+  await runner.run("f6.js");
+  assert.ok(deps.effects.find(e => e.kind === "checkoutBranch" && e.branch === "night/f6-js"));
 });
 
 test("5. crash + resume", async () => {

@@ -383,5 +383,9 @@ export function renderDiscord({ facts, narrative }) {
   if (text.length > 1800) {
     text = text.substring(0, 1797) + '...';
   }
-  return text;
+  return {
+    content: text,
+    text,
+    allowed_mentions: { parse: [] }
+  };
 }

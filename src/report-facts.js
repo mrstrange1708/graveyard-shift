@@ -185,6 +185,9 @@ export function collectFacts({ ledger, eventsFile, logFile }) {
     }
   }
   timeline = combined.slice(0, 25).map(t => ({ time: t.time, text: t.text }));
+  
+  // Sort timeline entries by their event timestamp ascending (forced-keep entries were previously prepended)
+  timeline.sort((a, b) => (a.time > b.time ? 1 : a.time < b.time ? -1 : 0));
 
   // 5. needsYou: group skipped files by reason → [{ reason, files: [...] }] and render it in the "What I need from you"
   // section in both md and html as a bullet per reason with the file count and file names, BEFORE the model's text.

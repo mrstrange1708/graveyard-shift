@@ -34,6 +34,7 @@ export const createCrewTools = (deps) => {
   });
 
   const publish = async ({ file, branch, message, body }) => {
+      await git.checkoutBranch(targetDir, branch);
       await git.commitAll(targetDir, message);
       await git.pushBranch(targetDir, branch);
       const sha = await git.headSha(targetDir);
@@ -80,6 +81,8 @@ export const createCrewTools = (deps) => {
         const result = await tirionCall(tirion.migrationPrompt({ migration: config, file, brief: parsed.instructions }));
         if (result.ok) {
           log.line("🔧", `Tirion finished (completed)`);
+          // Make the change durable in git right away: a crash after this point must not lose Tirion's work.
+          await git.commitAll(targetDir, "refactor(" + file + "): replace lodash with native JS [graveyard-shift]");
         } else {
           log.line("🔧", `Tirion failed: ${String(result.error || result.outcome || "unknown").slice(0, 150)}`);
         }
@@ -179,18 +182,20 @@ export const createCrewTools = (deps) => {
             let reason = "Tests failed";
             if (migrate.ok === false) {
                 reason = "Tirion could not complete the change: " + (migrate.error ?? migrate.outcome ?? "unknown");
+            } else if (final.analyzed === false) {
+                reason = "SonarQube analysis did not arrive within the time limit — PR left open for a human";
             } else if (!isPassed) {
-                reason = "Sonar checks failed:\n" + (final.failedConditions ?? []).map(c => `${c.metricKey}: ${c.actual} (threshold: ${c.errorThreshold})`).join('\n') + 
+                reason = "Sonar checks failed:\n" + (final.failedConditions ?? []).map(c => `${c.metricKey} = ${c.actual} (limit ${c.errorThreshold})`).join('\n') + 
                          "\nIssues:\n" + (final.issues ?? []).slice(0,5).map(i => i.message).join('\n');
             } else if (!finalInspect?.ok) {
                 reason = "Tests failed:\n" + (finalInspect?.testOutputTail ? finalInspect.testOutputTail.split('\n').slice(-5).join('\n') : "unknown");
             }
 
-            if (final.prNumber) {
+            if (final.prNumber && final.analyzed !== false) {
                 await gatekeeper.closePr({ repo: config.repo, number: final.prNumber, comment: reason.substring(0, 300) });
             }
             ledger.set(file, { status: "refused", reason: reason.substring(0, 300), finishedAt: Date.now() });
-            log.line("⚖️", `REFUSED: ${reason.slice(0, 150)}`);
+            log.line("⚖️", final.analyzed === false ? `SonarQube analysis did not arrive in time` : `REFUSED: ${reason.slice(0, 150)}`);
             return { status: "refused", reason };
         } finally {
             await git.checkoutBase(targetDir, baseBranch);
@@ -228,7 +233,7 @@ export const createFileRunner = ({ deps, model, checkpointFile }) => {
     onEvent: async (event) => {
       if (event.kind === "workflow.checkpointed") {
         await writeJsonAtomic(checkpointFile, event.checkpoint);
-        deps.log.line("💾 checkpoint: done [" + event.checkpoint.completedNodeIds.join(",") + "] next [" + event.checkpoint.nextNodeIds.join(",") + "]");
+        deps.log.line("💾", `checkpoint: done [${(event.checkpoint.completedNodeIds || []).join(",")}] next [${(event.checkpoint.nextNodeIds || []).join(",")}]`);
       }
     }
   });

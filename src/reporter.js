@@ -150,12 +150,28 @@ export async function writeMorningReport({ config, ledger, log, model }) {
   fs.writeFileSync(`${runsDir}/morning-report.html`, html);
 
   const discord = renderDiscord({ facts, narrative });
+  const payload = {
+    ...(typeof discord === 'string' ? { content: discord, text: discord } : discord),
+    allowed_mentions: { parse: [] }
+  };
+  if (payload.content) {
+    payload.content = payload.content.replace(/@everyone/g, '@​everyone').replace(/@here/g, '@​here').replace(/<@/g, '<​@');
+  }
+  if (payload.text) {
+    payload.text = payload.text.replace(/@everyone/g, '@​everyone').replace(/@here/g, '@​here').replace(/<@/g, '<​@');
+  }
+  if (narrative.headline) {
+    narrative.headline = narrative.headline.replace(/@everyone/g, '@​everyone').replace(/@here/g, '@​here').replace(/<@/g, '<​@');
+  }
+  if (narrative.standfirst) {
+    narrative.standfirst = narrative.standfirst.replace(/@everyone/g, '@​everyone').replace(/@here/g, '@​here').replace(/<@/g, '<​@');
+  }
   if (config.webhookUrl) {
     try {
       await fetch(config.webhookUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ content: discord, text: discord })
+        body: JSON.stringify(payload)
       });
       log?.line('📢', 'posted morning report to webhook');
     } catch (err) {

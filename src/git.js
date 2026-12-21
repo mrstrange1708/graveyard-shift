@@ -39,6 +39,10 @@ export async function headSha(cwd) {
   return stdout.trim();
 }
 
+export async function checkoutBranch(cwd, branch) {
+  await git(cwd, ['checkout', branch]);
+}
+
 export async function checkoutBase(cwd, base) {
   await git(cwd, ['checkout', base]);
 }

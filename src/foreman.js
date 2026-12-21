@@ -43,8 +43,6 @@ export async function runShift({
     return items;
   }
 
-  await surveyAndQueue();
-
   let consecutiveErrors = 0;
 
   // 3. Resume
@@ -82,6 +80,8 @@ export async function runShift({
 
     finishFile(inProgressFile);
   }
+
+  await surveyAndQueue();
 
   function finishFile(f) {
     const itemData = ledger.data.items[f];

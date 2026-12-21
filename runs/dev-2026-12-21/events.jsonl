@@ -107,3 +107,52 @@
 {"ts":"2026-12-21T12:12:36.416Z","kind":"line","message":"reached the cap of 1 files for tonight"}
 {"ts":"2026-12-21T12:12:36.416Z","kind":"line","message":"patrol: all quiet — 1 merged, 0 refused, 0 skipped"}
 {"ts":"2026-12-21T12:12:42.252Z","kind":"line","message":"stopped by signal — progress is saved, next start resumes"}
+{"ts":"2026-12-21T12:21:38.857Z","kind":"line","message":"generated morning report (markdown, HTML)"}
+{"ts":"2026-12-21T12:29:08.550Z","kind":"line","message":"generated morning report (markdown, HTML)"}
+{"ts":"2026-12-21T12:30:53.954Z","kind":"line","message":"clocked in — lodash → native JavaScript on mrstrange1708/serverless-step-functions; shift ends at 19:00"}
+{"ts":"2026-12-21T12:30:53.954Z","kind":"shift.start","endAt":1797859853953}
+{"ts":"2026-12-21T12:30:57.294Z","kind":"line","message":"surveyor: 29 files still use lodash (1 new)"}
+{"ts":"2026-12-21T12:30:57.294Z","kind":"line","message":"reached the cap of 1 files for tonight"}
+{"ts":"2026-12-21T12:30:57.294Z","kind":"line","message":"patrol: all quiet — 1 merged, 0 refused, 0 skipped"}
+{"ts":"2026-12-21T12:41:01.325Z","kind":"line","message":"stopped by signal — progress is saved, next start resumes"}
+{"ts":"2026-12-21T12:41:12.808Z","kind":"line","message":"clocked in — lodash → native JavaScript on mrstrange1708/serverless-step-functions; shift ends at 19:11"}
+{"ts":"2026-12-21T12:41:12.808Z","kind":"shift.start","endAt":1797860472808}
+{"ts":"2026-12-21T12:41:16.250Z","kind":"line","message":"surveyor: 29 files still use lodash (29 new)"}
+{"ts":"2026-12-21T12:41:16.251Z","kind":"line","message":"picked up lib/deploy/stepFunctions/iamStrategies/sns.js (28 left)"}
+{"ts":"2026-12-21T12:41:16.260Z","kind":"line"}
+{"ts":"2026-12-21T12:41:16.261Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/sns.js","step":"read"}
+{"ts":"2026-12-21T12:41:16.261Z","kind":"line","message":"reading lib/deploy/stepFunctions/iamStrategies/sns.js"}
+{"ts":"2026-12-21T12:41:16.262Z","kind":"line"}
+{"ts":"2026-12-21T12:41:17.743Z","kind":"line"}
+{"ts":"2026-12-21T12:41:17.744Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/sns.js","step":"migrate"}
+{"ts":"2026-12-21T12:41:17.744Z","kind":"line","message":"planner: MIGRATE (low risk) — The file uses standard lodash methods (has) which can be safely replaced with native optional chaining and 'in' or 'hasOwnProperty' checks."}
+{"ts":"2026-12-21T12:41:17.745Z","kind":"line","message":"Tirion is migrating lib/deploy/stepFunctions/iamStrategies/sns.js"}
+{"ts":"2026-12-21T12:42:05.861Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-21T12:42:05.863Z","kind":"line"}
+{"ts":"2026-12-21T12:42:05.865Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/sns.js","step":"inspect"}
+{"ts":"2026-12-21T12:42:05.865Z","kind":"line","message":"inspecting lib/deploy/stepFunctions/iamStrategies/sns.js"}
+{"ts":"2026-12-21T12:42:07.102Z","kind":"line","message":"tests passed, lodash gone, only target changed: yes"}
+{"ts":"2026-12-21T12:42:07.103Z","kind":"line"}
+{"ts":"2026-12-21T12:42:07.104Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/sns.js","step":"gate"}
+{"ts":"2026-12-21T12:42:07.104Z","kind":"line","message":"gatekeeper checking lib/deploy/stepFunctions/iamStrategies/sns.js"}
+{"ts":"2026-12-21T12:42:10.432Z","kind":"line","message":"clocked in — lodash → native JavaScript on mrstrange1708/serverless-step-functions; shift ends at 19:12"}
+{"ts":"2026-12-21T12:42:10.432Z","kind":"shift.start","endAt":1797860530432}
+{"ts":"2026-12-21T12:42:13.395Z","kind":"line","message":"surveyor: 29 files still use lodash (0 new)"}
+{"ts":"2026-12-21T12:42:13.396Z","kind":"line","message":"RESUMED lib/deploy/stepFunctions/iamStrategies/sns.js after a crash — already done: [read, plan, migrate, inspect], next: gate"}
+{"ts":"2026-12-21T12:42:13.396Z","kind":"resume","file":"lib/deploy/stepFunctions/iamStrategies/sns.js","completed":["input","read","plan","migrate","inspect"],"next":["gate"]}
+{"ts":"2026-12-21T12:42:13.408Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/sns.js","step":"gate"}
+{"ts":"2026-12-21T12:42:13.408Z","kind":"line","message":"gatekeeper checking lib/deploy/stepFunctions/iamStrategies/sns.js"}
+{"ts":"2026-12-21T12:57:32.413Z","kind":"line","message":"PR #3 opened → SonarQube gate ERROR (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=3)"}
+{"ts":"2026-12-21T12:57:32.431Z","kind":"line"}
+{"ts":"2026-12-21T12:57:32.435Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/sns.js","step":"repair"}
+{"ts":"2026-12-21T12:57:32.436Z","kind":"line","message":"repairing with 0 Sonar issues / test output"}
+{"ts":"2026-12-21T12:59:15.459Z","kind":"line"}
+{"ts":"2026-12-21T12:59:15.461Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/sns.js","step":"decide"}
+{"ts":"2026-12-21T12:59:15.461Z","kind":"line","message":"deciding fate of lib/deploy/stepFunctions/iamStrategies/sns.js"}
+{"ts":"2026-12-21T12:59:15.462Z","kind":"line","message":"REFUSED: Sonar checks failed:\n\nIssues:\n"}
+{"ts":"2026-12-21T12:59:15.477Z","kind":"line"}
+{"ts":"2026-12-21T12:59:15.479Z","kind":"line"}
+{"ts":"2026-12-21T12:59:15.481Z","kind":"line"}
+{"ts":"2026-12-21T12:59:15.482Z","kind":"line","message":"reached the cap of 1 files for tonight"}
+{"ts":"2026-12-21T12:59:15.482Z","kind":"line","message":"patrol: all quiet — 0 merged, 1 refused, 0 skipped"}
+{"ts":"2026-12-21T12:59:16.888Z","kind":"line","message":"stopped by signal — progress is saved, next start resumes"}
