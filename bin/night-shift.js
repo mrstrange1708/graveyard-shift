@@ -122,7 +122,8 @@ async function main() {
     makeRunner,
     report,
     readCheckpoint,
-    removeCheckpoint
+    removeCheckpoint,
+    syncBase: () => deps.git.syncBase(config.targetDir, config.baseBranch)
   });
 }
 

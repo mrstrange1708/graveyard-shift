@@ -115,7 +115,7 @@ export const createCrewTools = (deps) => {
             body: migrate.plannerReason
         });
         const gateOk = pub.passed ? "OK" : "ERROR";
-        log.line("🚦", `PR #${pub.prNumber} opened → SonarQube gate ${gateOk} (${pub.sonarUrl || "https://sonar.test"})`);
+        log.line("🚦", `PR #${pub.prNumber} opened → SonarQube gate ${gateOk} (${pub.dashboardUrl ?? "no dashboard link"})`);
         return pub;
       }
     }));

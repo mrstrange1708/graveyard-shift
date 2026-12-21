@@ -75,6 +75,11 @@ test('1. processes files in survey order and clocks out when the shift time is o
   currentTime = 0;
   config.shiftHours = 25 / 60; // 25 minutes so both files run (2 * 10 mins = 20 mins < 25 mins)
 
+  let syncBaseCalled = false;
+  const syncBase = () => {
+    syncBaseCalled = true;
+  };
+
   const counts = await runShift({
     config,
     ledger,
@@ -85,9 +90,11 @@ test('1. processes files in survey order and clocks out when the shift time is o
     readCheckpoint,
     removeCheckpoint,
     now,
-    sleep
+    sleep,
+    syncBase
   });
 
+  assert.equal(syncBaseCalled, true);
   assert.equal(counts.merged, 2);
   assert.ok(logEvents.some(e => e.kind === 'shift.end'));
   assert.ok(logLines.some(l => l.includes('clocked in')));

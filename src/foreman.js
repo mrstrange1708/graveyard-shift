@@ -10,6 +10,7 @@ export async function runShift({
   report,
   readCheckpoint,
   removeCheckpoint,
+  syncBase = config.syncBase,
   now = () => Date.now(),
   sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
   patrolMs = 20 * 60e3
@@ -21,7 +22,10 @@ export async function runShift({
   log.line("🌙", `clocked in — ${config.name} on ${config.repo}; shift ends at ${timeStr}`);
   log.event("shift.start", { endAt });
 
-  function surveyAndQueue() {
+  async function surveyAndQueue() {
+    if (typeof syncBase === 'function') {
+      await syncBase();
+    }
     const items = survey(config);
     const before = Object.keys(ledger.data.items).length;
     
@@ -39,7 +43,7 @@ export async function runShift({
     return items;
   }
 
-  surveyAndQueue();
+  await surveyAndQueue();
 
   let consecutiveErrors = 0;
 
@@ -100,7 +104,7 @@ export async function runShift({
       const { merged, refused, skipped } = countsNow;
       log.line("👀", `patrol: all quiet — ${merged} merged, ${refused} refused, ${skipped} skipped`);
       await sleep(Math.min(patrolMs, Math.max(0, endAt - now())));
-      surveyAndQueue();
+      await surveyAndQueue();
       continue;
     }
 
@@ -151,7 +155,7 @@ export async function runShift({
       log.line("👀", `patrol: all quiet — ${merged} merged, ${refused} refused, ${skipped} skipped`);
       const sleepTime = Math.min(patrolMs, Math.max(0, endAt - now()));
       await sleep(sleepTime);
-      surveyAndQueue();
+      await surveyAndQueue();
     }
   }
 

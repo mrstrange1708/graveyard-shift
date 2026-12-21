@@ -42,3 +42,9 @@ export async function headSha(cwd) {
 export async function checkoutBase(cwd, base) {
   await git(cwd, ['checkout', base]);
 }
+
+export async function syncBase(cwd, base) {
+  await git(cwd, ['fetch', 'origin', base]);
+  await git(cwd, ['checkout', base]);
+  await git(cwd, ['reset', '--hard', `origin/${base}`]);
+}
