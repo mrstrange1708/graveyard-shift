@@ -37,7 +37,10 @@ async function main() {
     if (pkillRes.code === 0) {
       log.line('🧹', 'stopped an orphaned Tirion left over from the crash');
     }
-  } catch {}
+  } catch (error) {
+    log.event("pkill.unavailable", { message: error.message });
+    void error;
+  }
 
   if (values.hours) {
     config.shiftHours = Number(values.hours);
