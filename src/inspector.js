@@ -1,10 +1,10 @@
 import { run } from './run.js';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { changedFiles } from './git.js';
+import { filesChangedSince } from './git.js';
 
-export async function inspect({ targetDir, file, testCommand, detect }) {
-  const changed = await changedFiles(targetDir);
+export async function inspect({ targetDir, file, testCommand, detect, baseRef }) {
+  const changed = await filesChangedSince(targetDir, baseRef);
   const onlyTargetChanged = changed.length === 1 && changed[0] === file;
   
   if (!onlyTargetChanged) {

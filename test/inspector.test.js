@@ -34,7 +34,8 @@ test('inspector.test.js: git repo test', async () => {
     targetDir: tmp, 
     file: 'lib/a.js', 
     testCommand: 'true', 
-    detect: 'lodash' 
+    detect: 'lodash',
+    baseRef: 'HEAD~2'
   });
 
   assert.equal(result.ok, false);

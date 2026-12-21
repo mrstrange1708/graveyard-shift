@@ -14,6 +14,6 @@ if (exitCode === 75 && process.env.FAKE_TIRION_COUNTER) {
   } catch (e) {}
 }
 
-process.stderr.write('some stderr\n');
+process.stderr.write((process.env.SONAR_TOKEN ?? 'none') + '\n');
 process.stdout.write('{"outcome":{"status":"completed"},"final_text":"done","session_id":"s1","usage":{}}\n');
 process.exit(0);

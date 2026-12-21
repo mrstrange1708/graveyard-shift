@@ -15,11 +15,11 @@ export async function freshBranch(cwd, branch, base) {
   await git(cwd, ['clean', '-fd']);
 }
 
-export async function changedFiles(cwd) {
-  const { stdout } = await git(cwd, ['status', '--porcelain', '--untracked-files=all']);
-  return stdout.split('\n')
-    .map(line => line.trim().split(' ').slice(-1)[0])
-    .filter(Boolean);
+export async function filesChangedSince(cwd, baseRef) {
+  const { stdout: diffStdout } = await git(cwd, ['diff', '--name-only', baseRef]);
+  const { stdout: lsStdout } = await git(cwd, ['ls-files', '--others', '--exclude-standard']);
+  const files = new Set([...diffStdout.split('\n'), ...lsStdout.split('\n')].filter(Boolean));
+  return Array.from(files).sort();
 }
 
 export async function commitAll(cwd, message) {
