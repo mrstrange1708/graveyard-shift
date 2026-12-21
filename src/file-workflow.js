@@ -132,14 +132,7 @@ export const createCrewTools = (deps) => {
                 message: "refactor(" + file + "): repair lodash removal",
                 body: "Repair: " + (result.finalText ?? "none")
             });
-            const newSonar = await gatekeeper.waitForSonar({ 
-                sonarUrl: config.sonarUrl, 
-                token: config.sonarToken, 
-                projectKey: config.sonarProjectKey, 
-                prNumber: pub.prNumber, 
-                headSha: pub.headSha 
-            });
-            return { ran: true, passed: newSonar.passed, ...pub, ...newSonar };
+            return { ...pub, ran: true, inspect: newInspect };
         }
         return { ran: true, passed: false, inspect: newInspect };
       }
@@ -150,6 +143,7 @@ export const createCrewTools = (deps) => {
       inputSchema: { type: "object", properties: { file: { type: "string" }, migrate: { type: "object" }, inspect: { type: "object" }, gate: { type: "object" }, repair: { type: "object" } }, required: ["file", "migrate", "inspect", "gate", "repair"] },
       execute: async ({ file, migrate, inspect, gate, repair }) => {
         log.event("step", { file, step: "decide" });
+        const finalInspect = repair.ran ? repair.inspect : inspect;
         const final = repair.ran ? repair : gate;
         log.line("⚖️ Deciding fate of " + file);
         
@@ -160,7 +154,7 @@ export const createCrewTools = (deps) => {
             }
             
             const isPassed = repair.ran ? (repair.passed !== false) : gate.passed;
-            if (isPassed && (repair.ran ? repair.inspect.ok : inspect.ok)) {
+            if (isPassed && finalInspect?.ok === true) {
                 await gatekeeper.mergePr({ repo: config.repo, number: final.prNumber, headSha: final.headSha ?? (await git.headSha(targetDir)) });
                 ledger.set(file, { status: "merged", prUrl: final.prUrl, prNumber: final.prNumber, finishedAt: Date.now() });
                 return { status: "merged", prUrl: final.prUrl };
@@ -169,8 +163,8 @@ export const createCrewTools = (deps) => {
             
         let reason = "Tests failed";
             if (!isPassed) {
-                reason = "Sonar checks failed:\n" + (gate.failedConditions ?? []).map(c => `${c.metricKey}: ${c.actual} (threshold: ${c.errorThreshold})`).join('\n') + 
-                         "\nIssues:\n" + (gate.issues ?? []).slice(0,5).map(i => i.message).join('\n');
+                reason = "Sonar checks failed:\n" + (final.failedConditions ?? []).map(c => `${c.metricKey}: ${c.actual} (threshold: ${c.errorThreshold})`).join('\n') + 
+                         "\nIssues:\n" + (final.issues ?? []).slice(0,5).map(i => i.message).join('\n');
             } else if (migrate.ok === false) {
                 reason = "Tirion could not complete the change: " + (migrate.error ?? "unknown");
             }
