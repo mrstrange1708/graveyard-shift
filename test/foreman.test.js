@@ -262,9 +262,9 @@ test('5. quota error handling: status set to pending, quotaWaitMs sleep called, 
     config, ledger, log, survey, makeRunner, report, readCheckpoint, removeCheckpoint, now, sleep
   });
 
-  assert.equal(sleeps[0], 30 * 60e3); // the quota wait comes first; patrol sleeps follow until the shift ends
+  assert.equal(sleeps[0], 15 * 60e3); // the quota wait comes first; patrol sleeps follow until the shift ends
   assert.equal(checkpointRemoved, true);
   assert.equal(ledgerItems['quota.js'].status, 'merged');
-  assert.ok(logLines.some(l => l.includes('free model quota exhausted')));
+  assert.ok(logLines.some(l => l.includes('out of free quota')));
 });
 

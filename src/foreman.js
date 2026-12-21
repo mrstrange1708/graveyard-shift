@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 export function isQuotaError(text) {
-  return /quota|RESOURCE_EXHAUSTED|rate.?limit|\b429\b|too many requests/i.test(text ?? "");
+  // Quota exhaustion and temporary provider overload (503 "high demand") are not the file's fault: wait and retry.
+  return /quota|RESOURCE_EXHAUSTED|rate.?limit|\b429\b|too many requests|\b503\b|UNAVAILABLE|high demand|overloaded/i.test(text ?? "");
 }
 
 export async function runShift({
@@ -18,7 +19,7 @@ export async function runShift({
   now = () => Date.now(),
   sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
   patrolMs = 20 * 60e3,
-  quotaWaitMs = 30 * 60e3
+  quotaWaitMs = 15 * 60e3
 }) {
   const endAt = now() + config.shiftHours * 3600e3;
   const endAtDate = new Date(endAt);
@@ -114,7 +115,7 @@ export async function runShift({
     const failed = ["error", "refused", "in_progress"].includes(item.status);
     if (failed && isQuotaError(`${errorText} ${item.reason ?? ""}`)) {
       ledger.set(file, { status: "pending", reason: "waiting for model quota" });
-      log.line("⏳", `free model quota exhausted — sleeping ${Math.round(quotaWaitMs / 60000)} min, then retrying ${file}`);
+      log.line("⏳", `model provider busy or out of free quota — sleeping ${Math.round(quotaWaitMs / 60000)} min, then retrying ${file}`);
       log.event("quota.wait", { file });
       removeCheckpoint(file);
       await sleep(Math.min(quotaWaitMs, Math.max(0, endAt - now())));
