@@ -1,0 +1,20 @@
+{
+  "name": "lodash → native JavaScript",
+  "repo": "mrstrange1708/serverless-step-functions",
+  "baseBranch": "master",
+  "include": "lib/",
+  "exclude": ".test.js",
+  "detect": "require\\(['\"]lodash['\"]\\)",
+  "testCommand": "npm test",
+  "sonarProjectKey": "mrstrange1708_serverless-step-functions",
+  "maxFilesPerNight": 30,
+  "maxRepairs": 1,
+  "guidelines": [
+    "Replace every lodash call in the file with plain modern JavaScript (optional chaining, Object.hasOwn, Array methods, Object.entries/fromEntries, structuredClone, Set).",
+    "Remove the `const _ = require('lodash')` line once the file no longer uses `_`.",
+    "Keep behaviour identical, including edge cases: _.get returns undefined/default on missing paths, _.has treats dotted strings and arrays as paths, _.isEmpty is true for null/undefined/empty objects/arrays/strings.",
+    "_.merge is a DEEP merge that mutates and returns the first argument: never replace it with Object.assign or spread.",
+    "Do not change any other file, do not edit tests, do not add dependencies.",
+    "Keep the existing code style (CommonJS, 2 spaces, single quotes)."
+  ]
+}
