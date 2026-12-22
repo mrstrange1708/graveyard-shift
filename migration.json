@@ -17,5 +17,13 @@
     "_.merge is a DEEP merge that mutates and returns the first argument: never replace it with Object.assign or spread.",
     "Do not change any other file, do not edit tests, do not add dependencies.",
     "Keep the existing code style (CommonJS, 2 spaces, single quotes)."
-  ]
+  ],
+  "helpers": {
+    "deep-merge": {
+      "path": "lib/utils/deep-merge.js",
+      "test": "lib/utils/deep-merge.test.js",
+      "replaces": "_.merge",
+      "spec": "CommonJS module exporting function deepMerge(object, ...sources) with the same semantics as lodash _.merge: recursively merges own enumerable string-keyed properties of each source into object, left to right; plain objects and arrays are merged recursively (arrays by index); a source value of undefined never overwrites an existing value; any other value (string, number, boolean, null, Date, functions, class instances) is assigned as-is; null/undefined sources are skipped; mutates and returns object. No dependencies. The test file uses mocha + chai expect like the repo's other *.test.js files and covers: nested objects, arrays by index, undefined not overwriting, null overwriting, multiple sources, returns the same object."
+    }
+  }
 }

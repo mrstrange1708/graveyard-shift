@@ -9,6 +9,7 @@
     "test": "node --test",
     "shift": "node bin/night-shift.js",
     "report": "node bin/morning-report.js",
+    "approve": "node bin/approve.js",
     "plug-test": "bash scripts/plug-test.sh"
   },
   "dependencies": {
