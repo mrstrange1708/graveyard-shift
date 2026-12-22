@@ -3,8 +3,10 @@
 # Run this script from OUTSIDE the checkout the agent works in (the agent must not be able to edit it).
 main() {
   set -u
-  HERE=$(cd "$(dirname "$0")" && pwd)
+  HERE=$(cd "$(dirname "$0")" && pwd -P)
   REPO="${REPO:?set REPO to your undertaker checkout}"
+  REPO=$(cd "$REPO" && pwd -P) || exit 2
+  case "$HERE/" in "$REPO"/*) echo "refusing to run from inside the agent's checkout ($REPO)" >&2; exit 2;; esac
   export PATH="$HOME/.local/bin:$PATH"
   # Read ONLY the model key from the secrets file — nothing else (no SonarQube or GitHub tokens) reaches the agent.
   ENVF="${SECRETS_ENV:?set SECRETS_ENV to an env file OUTSIDE the repo}"
@@ -32,13 +34,13 @@ main() {
   [ "$(gitstate | shasum)" = "$CFG_BEFORE" ] || { echo "🛑 .git/config or .git/hooks changed during the session — do NOT run git here until reviewed"; exit 3; }
   AFTER=$($SAFE_GIT -C "$REPO" rev-parse HEAD)
   [ "$BEFORE" = "$AFTER" ] || { echo "⚠️  Tirion committed by itself — review before pushing:"; $SAFE_GIT -C "$REPO" log --no-show-signature --oneline "$BEFORE..$AFTER"; }
-  python3 -c "
-  import json,sys
-  try:
-    d=json.loads(open('$HERE/out/$NAME.result.json').read().strip().splitlines()[-1])
-    print('outcome',d.get('outcome'),'| steps',d.get('model_steps'),'| tools',d.get('tools'),'| attempts',d.get('usage',{}).get('session',{}).get('provider_request_attempts'))
-    print((d.get('final_text') or d.get('error') or '')[-1500:])
-  except Exception as e: print('no result json', e)"
+  (cd / && python3 -I -c '
+import json,sys
+try:
+  d=json.loads(open(sys.argv[1]).read().strip().splitlines()[-1])
+  print("outcome",d.get("outcome"),"| steps",d.get("model_steps"),"| tools",d.get("tools"),"| attempts",d.get("usage",{}).get("session",{}).get("provider_request_attempts"))
+  print((d.get("final_text") or d.get("error") or "")[-1500:])
+except Exception as e: print("no result json", e)' "$HERE/out/$NAME.result.json")
   echo "exit=$code"; tail -3 "$HERE/out/$NAME.stderr.txt"
 
 }
