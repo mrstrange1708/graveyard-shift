@@ -68,7 +68,7 @@ export function openLedger(stateDir) {
       return Object.keys(this.data.items).find(f => this.data.items[f].status === 'in_progress');
     },
     counts() {
-      const counts = { pending: 0, in_progress: 0, merged: 0, refused: 0, skipped: 0, error: 0 };
+      const counts = { pending: 0, in_progress: 0, merged: 0, refused: 0, held: 0, skipped: 0, error: 0 };
       for (const file in this.data.items) {
         const status = this.data.items[file].status;
         if (Object.hasOwn(counts, status)) {

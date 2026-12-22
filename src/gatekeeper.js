@@ -64,6 +64,10 @@ export async function waitForSonar({ sonarUrl, token, projectKey, prNumber, head
   return { analyzed: false, passed: false, reason: 'SonarQube analysis did not arrive within the time limit — PR left open for a human', dashboardUrl };
 }
 
+export async function commentPr({ repo, number, body, ghBin = 'gh' }) {
+  return gh(['pr', 'comment', String(number), '--repo', repo, '--body', body], { ghBin });
+}
+
 export async function mergePr({ repo, number, headSha, ghBin = 'gh' }) {
   const args = ['pr', 'merge', String(number), '--repo', repo, '--squash', '--delete-branch'];
   if (headSha) {

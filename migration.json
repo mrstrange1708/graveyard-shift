@@ -6,6 +6,7 @@
   "exclude": ".test.js",
   "detect": "require\\(['\"]lodash['\"]\\)",
   "testCommand": "npm test",
+  "coverageCommand": "npx c8 --reporter=lcovonly --report-dir {dir} --temp-directory {dir}/raw npm test",
   "sonarProjectKey": "mrstrange1708_serverless-step-functions",
   "maxFilesPerNight": 30,
   "maxRepairs": 1,

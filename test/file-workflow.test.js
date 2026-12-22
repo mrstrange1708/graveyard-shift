@@ -51,7 +51,7 @@ const mockDeps = (dir) => {
       }
     },
     inspector: {
-      inspect: async () => ({ ok: true, testsPassed: true, testOutputTail: "" })
+      inspect: async () => ({ ok: true, testsPassed: true, testOutputTail: "", stillDetected: false, onlyTargetChanged: true, proof: { changed: 1, executable: [1], covered: [1], uncovered: [], ok: true } })
     },
     gatekeeper: {
       openOrReusePr: async () => ({ number: 7, url: "https://github.com/o/r/pull/7" }),

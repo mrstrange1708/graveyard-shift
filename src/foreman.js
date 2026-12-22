@@ -152,7 +152,7 @@ export async function runShift({
   // 4. Main loop
   while (now() < endAt) {
     const counts = ledger.counts();
-    const handled = counts.merged + counts.refused + counts.skipped + counts.error;
+    const handled = counts.merged + counts.refused + (counts.held ?? 0) + counts.skipped + counts.error;
     const reachedCap = handled >= config.maxFilesPerNight;
 
     if (reachedCap) {

@@ -2,8 +2,9 @@ import { run } from './run.js';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { filesChangedSince } from './git.js';
+import { proveChange } from './proof.js';
 
-export async function inspect({ targetDir, file, testCommand, detect, baseRef }) {
+export async function inspect({ targetDir, file, testCommand, coverageCommand, detect, baseRef }) {
   const changed = await filesChangedSince(targetDir, baseRef);
   const onlyTargetChanged = changed.length === 1 && changed[0] === file;
   
@@ -17,16 +18,24 @@ export async function inspect({ targetDir, file, testCommand, detect, baseRef })
     };
   }
 
-  const { code, stdout, stderr } = await run('sh', ['-c', testCommand], { cwd: targetDir, timeoutMs: 600000, cleanEnv: true });
+  const proofRes = await proveChange({ targetDir, file, baseRef, coverageCommand: coverageCommand || testCommand });
   
   const content = readFileSync(join(targetDir, file), 'utf8');
   const stillDetected = new RegExp(detect).test(content);
   
   return {
-    testsPassed: code === 0,
-    testOutputTail: (stdout + stderr).split('\n').slice(-60).join('\n'),
+    testsPassed: proofRes.testsPassed,
+    testOutputTail: proofRes.testOutputTail,
     stillDetected,
     onlyTargetChanged,
-    ok: code === 0 && !stillDetected && onlyTargetChanged
+    proof: {
+      changed: proofRes.changed,
+      executable: proofRes.executable,
+      covered: proofRes.covered,
+      uncovered: proofRes.uncovered,
+      ok: proofRes.ok
+    },
+    ok: proofRes.testsPassed && !stillDetected && onlyTargetChanged
   };
 }
+

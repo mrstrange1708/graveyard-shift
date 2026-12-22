@@ -16,6 +16,7 @@ export function renderMarkdown({ facts, narrative }) {
   out += `| Metric | Count |\n|---|---|\n`;
   out += `| Merged | ${counts.merged || 0} |\n`;
   out += `| Refused | ${counts.refused || 0} |\n`;
+  out += `| Held | ${counts.held || 0} |\n`;
   out += `| Skipped | ${counts.skipped || 0} |\n`;
   out += `| Errors | ${counts.error || 0} |\n`;
   out += `| Lodash calls removed | ${facts.lodashCallsRemoved || 0} |\n`;
@@ -33,9 +34,22 @@ export function renderMarkdown({ facts, narrative }) {
       const durStr = s.durationMs ? `${Math.round(s.durationMs / 1000)}s` : '';
       const funcsStr = s.functions && s.functions.length > 0 ? `lodash: ${s.functions.join(', ')}` : '';
       const repairedMark = s.repaired ? ' — 🩹 repaired' : '';
+      const proofStr = s.proof && s.proof.executable.length > 0 ? ` — proof ${s.proof.covered}/${s.proof.executable.length} lines` : '';
       
       let details = [prNumStr, durStr, funcsStr].filter(Boolean).join(' — ');
-      out += `- **${s.file}** — ${details}${repairedMark}\n`;
+      out += `- **${s.file}** — ${details}${repairedMark}${proofStr}\n`;
+    }
+    out += `\n`;
+  }
+
+  out += `## Held for a human — unproven changes\n\n`;
+  const held = (facts.fileRows || []).filter(r => r.status === 'held');
+  if (held.length === 0) {
+    out += `*None tonight.*\n\n`;
+  } else {
+    for (const h of held) {
+      const link = h.prUrl ? `[PR](${h.prUrl})` : '';
+      out += `- **${h.file}** (${link}): ${h.reason}\n`;
     }
     out += `\n`;
   }
@@ -113,6 +127,7 @@ export function renderMarkdown({ facts, narrative }) {
 export function renderHtml({ facts, narrative }) {
   const counts = facts.counts || {};
   const shipped = (facts.fileRows || []).filter(r => r.status === 'merged');
+  const held = (facts.fileRows || []).filter(r => r.status === 'held');
   const refused = facts.sonarRefusals || [];
   const skipped = (facts.fileRows || []).filter(r => r.status === 'skipped');
   const ww = Array.isArray(narrative.whatWentWrong) ? narrative.whatWentWrong : [narrative.whatWentWrong];
@@ -318,6 +333,7 @@ a { color: inherit; }
 <div class="stats-grid">
   <div class="stat-tile"><span class="num">${counts.merged || 0}</span><span class="label">Merged</span></div>
   <div class="stat-tile"><span class="num">${counts.refused || 0}</span><span class="label">Refused</span></div>
+  <div class="stat-tile"><span class="num">${counts.held || 0}</span><span class="label">Held</span></div>
   <div class="stat-tile"><span class="num">${counts.skipped || 0}</span><span class="label">Skipped</span></div>
   <div class="stat-tile"><span class="num">${facts.lodashCallsRemoved || 0}</span><span class="label">Lodash Removed</span></div>
   <div class="stat-tile"><span class="num">${facts.durationHours || 0}</span><span class="label">Hours Worked</span></div>
@@ -334,8 +350,18 @@ a { color: inherit; }
         const durStr = s.durationMs ? `${Math.round(s.durationMs / 1000)}s` : '';
         const funcsStr = s.functions && s.functions.length > 0 ? `lodash: ${s.functions.join(', ')}` : '';
         const repairedMark = s.repaired ? ' — 🩹 repaired' : '';
+        const proofStr = s.proof && s.proof.executable.length > 0 ? ` — proof ${s.proof.covered}/${s.proof.executable.length} lines` : '';
         const details = [link, durStr, funcsStr].filter(Boolean).join(' — ');
-        return `<li><strong>${escapeHtml(s.file)}</strong> — ${details}${repairedMark}</li>`;
+        return `<li><strong>${escapeHtml(s.file)}</strong> — ${details}${repairedMark}${proofStr}</li>`;
+      }).join('')}
+    </ul>
+  </div>
+  <div class="column">
+    <h3>Held (${held.length})</h3>
+    <ul>
+      ${held.length === 0 ? '<li>None tonight.</li>' : held.map(h => {
+        const link = h.prUrl ? `<a href="${escapeHtml(h.prUrl)}" target="_blank">PR #${h.prNumber || 'link'}</a>` : '';
+        return `<li><strong>${escapeHtml(h.file)}</strong> (${link}): ${escapeHtml(h.reason)}</li>`;
       }).join('')}
     </ul>
   </div>

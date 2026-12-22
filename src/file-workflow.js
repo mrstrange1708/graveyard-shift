@@ -34,12 +34,13 @@ export const createCrewTools = (deps) => {
       promptDir: path.join(config.stateDir, "prompts")
   });
 
-  const publish = async ({ file, branch, message, body }) => {
+  const publish = async ({ file, branch, message, body, proof }) => {
       await git.checkoutBranch(targetDir, branch);
       await git.commitAll(targetDir, message);
       await git.pushBranch(targetDir, branch);
       const sha = await git.headSha(targetDir);
-      const pr = await gatekeeper.openOrReusePr({ repo: config.repo, branch, base: baseBranch, title: "Undertaker: drop lodash from " + file, body });
+      const proofLine = proof && proof.executable.length > 0 ? `\n\n🔬 Proof: ${proof.covered.length} of ${proof.executable.length} changed executable lines are executed by the test suite.` : '';
+      const pr = await gatekeeper.openOrReusePr({ repo: config.repo, branch, base: baseBranch, title: "Undertaker: drop lodash from " + file, body: body + proofLine });
       const sonar = await gatekeeper.waitForSonar({ 
           sonarUrl: config.sonarUrl, 
           token: config.sonarToken, 
@@ -106,7 +107,7 @@ export const createCrewTools = (deps) => {
         if (migrate.skipped) return { skipped: true };
         log.line("🧪", `inspecting ${file}`);
         const insp = await inspector.inspect({ targetDir, file, testCommand: config.testCommand, detect: config.detect, baseRef: "origin/" + baseBranch });
-        log.line("🧪", `tests ${insp.testsPassed ? "passed" : "FAILED"}, lodash ${insp.stillDetected ? "still there" : "gone"}, only target changed: ${insp.onlyTargetChanged ? "yes" : "no"}`);
+        log.line("🧪", `tests ${insp.testsPassed ? "passed" : "FAILED"}, lodash ${insp.stillDetected ? "still there" : "gone"}, only target changed: ${insp.onlyTargetChanged ? "yes" : "no"}, proof ${insp.proof?.covered?.length ?? 0}/${insp.proof?.executable?.length ?? 0} changed lines executed by tests`);
         return insp;
       }
     }));
@@ -122,7 +123,8 @@ export const createCrewTools = (deps) => {
             file,
             branch: migrate.branch,
             message: "refactor(" + file + "): replace lodash with native JS [undertaker]",
-            body: migrate.plannerReason
+            body: migrate.plannerReason,
+            proof: inspect.proof
         });
         const gateOk = pub.passed ? "OK" : "ERROR";
         log.line("🚦", `PR #${pub.prNumber} opened → SonarQube gate ${gateOk} (${pub.dashboardUrl ?? "no dashboard link"})`);
@@ -138,25 +140,29 @@ export const createCrewTools = (deps) => {
         if (migrate.skipped || (inspect.ok && gate.passed)) return { ran: false };
         if (!migrate.ok) return { ran: false };
         
-        const numIssues = (gate.issues ? gate.issues.length : 0) + (!inspect.ok ? 1 : 0);
+        const effectiveInspect = inspect;
+        const effectiveGate = gate;
+
+        const numIssues = (effectiveGate.issues ? effectiveGate.issues.length : 0) + (!effectiveInspect.ok ? 1 : 0);
         log.line("🩹", `repairing with ${numIssues} Sonar issues / test output`);
         const result = await tirionCall(tirion.repairPrompt({ 
             migration: config, 
             file, 
-            testOutputTail: inspect.testOutputTail ?? "",
-            sonarIssues: gate.issues ?? [] 
+            testOutputTail: effectiveInspect.testOutputTail ?? "",
+            sonarIssues: effectiveGate.issues ?? [] 
         }));
         
-        const newInspect = await inspector.inspect({ targetDir, file, testCommand: config.testCommand, detect: config.detect, baseRef: "origin/" + baseBranch });
+        const newInspect = await inspector.inspect({ targetDir, file, testCommand: config.testCommand, coverageCommand: config.coverageCommand, detect: config.detect, baseRef: "origin/" + baseBranch });
         
         if (newInspect.ok) {
             const pub = await publish({
                 file,
                 branch: migrate.branch,
                 message: "refactor(" + file + "): repair lodash removal",
-                body: "Repair: " + (result.finalText ?? "none")
+                body: "Repair: " + (result.finalText ?? "none"),
+                proof: newInspect.proof
             });
-            return { ...pub, ran: true, inspect: newInspect };
+            return { ...pub, ran: true, inspect: newInspect, gate: pub };
         }
         return { ran: true, passed: false, inspect: newInspect };
       }
@@ -179,11 +185,26 @@ export const createCrewTools = (deps) => {
             }
             
             const isPassed = repair.ran ? (repair.passed !== false) : gate.passed;
-            if (isPassed && finalInspect?.ok === true) {
+            const proofOk = finalInspect?.proof?.ok !== false;
+
+            if (isPassed && finalInspect?.ok === true && proofOk) {
                 await gatekeeper.mergePr({ repo: config.repo, number: final.prNumber, headSha: final.headSha ?? (await git.headSha(targetDir)) });
                 ledger.set(file, { status: "merged", prUrl: final.prUrl, prNumber: final.prNumber, finishedAt: Date.now() });
-                log.line("⚖️", `MERGED PR #${final.prNumber}`);
+                const cov = finalInspect?.proof?.covered?.length ?? 0;
+                const exe = finalInspect?.proof?.executable?.length ?? 0;
+                log.line("⚖️", `MERGED PR #${final.prNumber} — proof ${cov}/${exe} lines`);
                 return { status: "merged", prUrl: final.prUrl };
+            }
+
+            if (isPassed && finalInspect?.ok === true && !proofOk) {
+                const uncoveredLines = finalInspect.proof.uncovered.join(", ");
+                const commentText = `Held for a human: lines ${uncoveredLines} of ${file} changed but no test executes them. Merge manually if you are happy, or add a test.`;
+                if (final.prNumber && final.analyzed !== false) {
+                    await gatekeeper.commentPr({ repo: config.repo, number: final.prNumber, body: commentText });
+                }
+                ledger.set(file, { status: "held", reason: `unproven lines: ${uncoveredLines}`, prUrl: final.prUrl, prNumber: final.prNumber, finishedAt: Date.now() });
+                log.line("🔬", `HELD PR #${final.prNumber}: ${finalInspect.proof.uncovered.length} changed line(s) not executed by any test`);
+                return { status: "held", reason: `unproven lines: ${uncoveredLines}` };
             }
 
             let reason = "Tests failed";
@@ -221,7 +242,7 @@ export const fileWorkflow = (planner) => {
       toolStep("read", "read_file", { arguments: { file: "{{input.file}}" } }),
       agentStep("plan", planner, { input: "Migration: {{input.migrationName}}\nGuidelines:\n{{input.guidelines}}\nFile: {{input.file}}\n\n{{nodes.read.content.source}}" }),
       toolStep("migrate", "migrate", { arguments: { file: "{{input.file}}", brief: "{{nodes.plan.content}}", source: "{{nodes.read.content.source}}" } }),
-      toolStep("inspect", "inspect", { arguments: { file: "{{input.file}}", migrate: "{{nodes.migrate.content}}" } }),
+      toolStep("inspect", "inspect", { arguments: { file: "{{input.file}}", migrate: "{{nodes.migrate.content}}", testCommand: "{{input.testCommand}}", coverageCommand: "{{input.coverageCommand}}", detect: "{{input.detect}}", baseRef: "{{input.baseRef}}" } }),
       toolStep("gate", "gate", { arguments: { file: "{{input.file}}", migrate: "{{nodes.migrate.content}}", inspect: "{{nodes.inspect.content}}" } }),
       toolStep("repair", "repair", { arguments: { file: "{{input.file}}", migrate: "{{nodes.migrate.content}}", inspect: "{{nodes.inspect.content}}", gate: "{{nodes.gate.content}}" } }),
       toolStep("decide", "decide", { arguments: { file: "{{input.file}}", migrate: "{{nodes.migrate.content}}", inspect: "{{nodes.inspect.content}}", gate: "{{nodes.gate.content}}", repair: "{{nodes.repair.content}}" } }),
@@ -247,7 +268,15 @@ export const createFileRunner = ({ deps, model, checkpointFile }) => {
 
   return {
     run: (file) => runner.run(fileWorkflow(plannerSpec(model.id)), { 
-      input: { file, migrationName: deps.config.name, guidelines: deps.config.guidelines.join("\n") } 
+      input: { 
+        file, 
+        migrationName: deps.config.name, 
+        guidelines: deps.config.guidelines.join("\n"),
+        testCommand: deps.config.testCommand,
+        coverageCommand: deps.config.coverageCommand,
+        detect: deps.config.detect,
+        baseRef: "origin/" + deps.config.baseBranch
+      } 
     }),
     resume: (checkpoint) => runner.resume(fileWorkflow(plannerSpec(model.id)), { input: checkpoint.state.input }, { checkpoint })
   };
