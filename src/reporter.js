@@ -169,6 +169,14 @@ function extractNumbersFromFacts(facts) {
   nums.add(facts.resumes || 0);
   nums.add(facts.quotaWaits || 0);
   nums.add(facts.repairs || 0);
+  if (typeof facts.stillUsing === 'number') nums.add(facts.stillUsing);
+  if (facts.decisions) {
+    facts.decisions.forEach(d => {
+      if (d.helperPr) nums.add(d.helperPr);
+      if (d.requeued) nums.add(d.requeued);
+      if (d.mergedAfter) nums.add(d.mergedAfter);
+    });
+  }
   if (facts.silentGaps) {
     facts.silentGaps.forEach(g => nums.add(g.minutes || 0));
   }

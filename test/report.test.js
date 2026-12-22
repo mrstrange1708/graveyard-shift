@@ -41,6 +41,43 @@ test("collectFacts processes ledger and events", () => {
   assert.equal(facts.sonarRefusals.length, 1);
 });
 
+test("collectFacts collects decisions and stillUsing", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gs-report-"));
+  const runsDir = path.join(dir, "runs");
+  fs.mkdirSync(runsDir, { recursive: true });
+
+  const eventsFile = path.join(runsDir, "events.jsonl");
+  const logFile = path.join(runsDir, "night-shift-2026-12-21.log");
+
+  const events = [
+    { ts: "2026-12-21T10:00:00Z", kind: "shift.start" },
+    { ts: "2026-12-21T10:05:00Z", kind: "approval", name: "deep-merge" },
+    { ts: "2026-12-21T10:06:00Z", kind: "line", message: "merging helper deep-merge PR #14" },
+    { ts: "2026-12-21T10:07:00Z", kind: "helper.requeue", files: ["a.js", "b.js"] },
+    { ts: "2026-12-21T10:08:00Z", kind: "line", message: "surveyor: 1 files still use lodash (0 new)" },
+    { ts: "2026-12-21T12:00:00Z", kind: "shift.end" }
+  ];
+  fs.writeFileSync(eventsFile, events.map(e => JSON.stringify(e)).join("\n") + "\n");
+  fs.writeFileSync(logFile, "log\n");
+
+  const ledger = {
+    data: {
+      items: {
+        "a.js": { status: "merged" },
+        "b.js": { status: "pending" }
+      }
+    }
+  };
+
+  const facts = collectFacts({ ledger, eventsFile, logFile });
+  assert.equal(facts.decisions.length, 1);
+  assert.equal(facts.decisions[0].name, "deep-merge");
+  assert.equal(facts.decisions[0].helperPr, 14);
+  assert.equal(facts.decisions[0].requeued, 2);
+  assert.equal(facts.decisions[0].mergedAfter, 1);
+  assert.equal(facts.stillUsing, 1);
+});
+
 test("collectFacts collects hostSleeps and minutesAsleep", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gs-report-"));
   const runsDir = path.join(dir, "runs");

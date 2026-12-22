@@ -23,7 +23,24 @@ export function renderMarkdown({ facts, narrative }) {
   out += `| Hours worked | ${facts.durationHours || 0} |\n`;
   out += `| Crashes survived | ${facts.crashes || 0} |\n\n`;
 
-  out += `## Shipped\n\n`;
+  // 1. Add "The decision you made" if facts.decisions is non-empty
+  if (facts.decisions && facts.decisions.length > 0) {
+    out += `## The decision you made\n\n`;
+    for (const d of facts.decisions) {
+      const dDate = new Date(d.approvedAt);
+      const timeStr = `${String(dDate.getHours()).padStart(2, '0')}:${String(dDate.getMinutes()).padStart(2, '0')}`;
+      let line = `- ✍️ You approved the **${d.name}** helper at ${timeStr}`;
+      if (d.helperPr) {
+        line += ` → built and merged as PR #${d.helperPr}`;
+      }
+      if (d.requeued > 0) {
+        line += ` → ${d.requeued} waiting files re-queued`;
+      }
+      line += ` → ${d.mergedAfter} merged.`;
+      out += `${line}\n`;
+    }
+    out += `\n`;
+  }
   const shipped = (facts.fileRows || []).filter(r => r.status === 'merged');
   if (shipped.length === 0) {
     out += `*None tonight.*\n\n`;
@@ -340,7 +357,22 @@ a { color: inherit; }
 <h2 class="headline">${escapeHtml(narrative.headline)}</h2>
 <div class="standfirst">${escapeHtml(narrative.standfirst)}</div>
 
+  ${facts.decisions && facts.decisions.length > 0 ? `<div class="ww-box"><h3>The decision you made</h3><ul>${facts.decisions.map(d => {
+    const dDate = new Date(d.approvedAt);
+    const timeStr = `${String(dDate.getHours()).padStart(2, '0')}:${String(dDate.getMinutes()).padStart(2, '0')}`;
+    let line = `✍️ You approved the <strong>${escapeHtml(d.name)}</strong> helper at ${timeStr}`;
+    if (d.helperPr) {
+      line += ` &rarr; built and merged as PR #${d.helperPr}`;
+    }
+    if (d.requeued > 0) {
+      line += ` &rarr; ${d.requeued} waiting files re-queued`;
+    }
+    line += ` &rarr; ${d.mergedAfter} merged.`;
+    return `<li>${line}</li>`;
+  }).join('')}</ul></div>` : ''}
+
 <div class="stats-grid">
+    ${typeof facts.stillUsing === 'number' ? `<div class="stat-tile"><span class="num">${facts.stillUsing}</span><span class="label">Files still on lodash</span></div>` : ''}
   <div class="stat-tile"><span class="num">${counts.merged || 0}</span><span class="label">Merged</span></div>
   <div class="stat-tile"><span class="num">${counts.refused || 0}</span><span class="label">Refused</span></div>
   <div class="stat-tile"><span class="num">${counts.held || 0}</span><span class="label">Held</span></div>

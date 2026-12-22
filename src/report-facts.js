@@ -47,6 +47,9 @@ export function collectFacts({ ledger, eventsFile, logFile }) {
 
   const shiftEvents = lastShiftStartIndex >= 0 ? events.slice(lastShiftStartIndex) : events;
 
+  const decisions = collectDecisions(shiftEvents, items);
+  const stillUsing = lastStillUsing(shiftEvents);
+
   if (shiftEvents.length > 0 && shiftEvents[0].kind === 'shift.start') {
     clockIn = shiftEvents[0].ts;
   } else {
@@ -214,52 +217,8 @@ export function collectFacts({ ledger, eventsFile, logFile }) {
     }
   }
 
-  // 4. Timeline: up to 25 entries from this shift's "line" events whose message starts with one of:
-  // "clocked in", "picked up", "planner:", "Tirion", "tests", "PR #", "MERGED", "REFUSED", "SKIPPED", "RESUMED", "stopped by signal", "patrol", "clocked out", "reached the cap"
-  // each as { time: "HH:MM" local, text } — always keep RESUMED and stopped lines even past 25 (drop patrol lines first). Render it in both md and html (html: vertical timeline).
-  const timelinePrefixes = [
-    "clocked in", "picked up", "planner:", "Tirion", "tests", "PR #", "MERGED", "REFUSED", "SKIPPED", "RESUMED", "stopped by signal", "patrol", "clocked out", "reached the cap"
-  ];
-
-  let rawTimeline = [];
-  for (const ev of shiftEvents) {
-    if (ev.kind === 'line' && ev.message) {
-      const msg = ev.message;
-      const matchesPrefix = timelinePrefixes.some(p => msg.startsWith(p));
-      if (matchesPrefix || msg.includes('RESUMED') || msg.startsWith('stopped by signal')) {
-        const d = new Date(ev.ts);
-        const timeStr = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-        rawTimeline.push({
-          time: timeStr,
-          text: msg,
-          isResumed: msg.includes('RESUMED') || msg === 'RESUMED',
-          isStopped: msg.startsWith('stopped by signal'),
-          isPatrol: msg.startsWith('patrol')
-        });
-      }
-    }
-  }
-
-  let timeline = [];
-  const pinned = rawTimeline.filter(t => t.isResumed || t.isStopped);
-  const others = rawTimeline.filter(t => !t.isResumed && !t.isStopped);
-
-  let nonPatrolOthers = others.filter(t => !t.isPatrol);
-  let patrolOthers = others.filter(t => t.isPatrol);
-
-  let combined = [...pinned, ...nonPatrolOthers, ...patrolOthers];
-  if (combined.length > 25) {
-    let withoutPatrol = [...pinned, ...nonPatrolOthers];
-    if (withoutPatrol.length <= 25) {
-      combined = withoutPatrol;
-    } else {
-      combined = [...pinned, ...nonPatrolOthers.slice(0, 25 - pinned.length)];
-    }
-  }
-  timeline = combined.slice(0, 25).map(t => ({ time: t.time, text: t.text }));
-  
-  // Sort timeline entries by their event timestamp ascending (forced-keep entries were previously prepended)
-  timeline.sort((a, b) => (a.time > b.time ? 1 : a.time < b.time ? -1 : 0));
+  // 4. Timeline: the milestones of this shift, oldest first, identical consecutive lines collapsed ("×N").
+  const timeline = buildTimeline(shiftEvents);
 
   // 5. needsYou: group skipped files by reason → [{ reason, files: [...] }] and render it in the "What I need from you"
   // section in both md and html as a bullet per reason with the file count and file names, BEFORE the model's text.
@@ -320,6 +279,58 @@ export function collectFacts({ ledger, eventsFile, logFile }) {
     quotaWaits,
     repairs,
     silentGaps,
+    decisions,
+    stillUsing,
     totalUsage: {}
   };
+}
+
+// The human decisions of this shift: approval → helper PR → files re-queued → how many of those merged.
+function collectDecisions(shiftEvents, items) {
+  const approvals = shiftEvents.filter(ev => ev.kind === 'approval');
+  const requeuedFiles = shiftEvents.filter(ev => ev.kind === 'helper.requeue' && Array.isArray(ev.files)).flatMap(ev => ev.files);
+  return [...new Set(approvals.map(ev => ev.name))].map(name => {
+    const prefix = `merging helper ${name} PR #`;
+    const mergeLine = shiftEvents.find(ev => ev.kind === 'line' && ev.message?.startsWith(prefix));
+    const helperPr = mergeLine ? Number.parseInt(mergeLine.message.slice(prefix.length), 10) : null;
+    return {
+      name,
+      approvedAt: approvals.find(ev => ev.name === name).ts,
+      helperPr: Number.isNaN(helperPr) ? null : helperPr,
+      requeued: requeuedFiles.length,
+      mergedAfter: requeuedFiles.filter(f => items[f]?.status === 'merged').length
+    };
+  });
+}
+
+function lastStillUsing(shiftEvents) {
+  const lines = shiftEvents.filter(ev => ev.kind === 'line' && /^surveyor: \d+ files still use/.test(ev.message ?? ''));
+  return lines.length ? Number.parseInt(lines.at(-1).message.slice('surveyor: '.length), 10) : null;
+}
+
+const MILESTONES = ["clocked in", "human approved", "merging helper", "refusing helper", "the approved", "MERGED",
+  "REFUSED", "HELD", "SKIPPED", "RESUMED", "stopped by signal", "model provider busy", "the computer was asleep",
+  "reached the cap", "3 failures", "clocked out"];
+
+function hhmm(ts) {
+  const d = new Date(ts);
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
+function buildTimeline(shiftEvents, limit = 30) {
+  const entries = [];
+  if (shiftEvents[0]?.kind === 'shift.start') entries.push({ time: hhmm(shiftEvents[0].ts), message: 'clocked in', count: 1 });
+  for (const ev of shiftEvents) {
+    const msg = ev.kind === 'line' ? ev.message ?? '' : '';
+    if (!MILESTONES.some(m => msg.startsWith(m))) continue;
+    const last = entries.at(-1);
+    if (last && last.message === msg) {
+      last.count++;
+    } else {
+      entries.push({ time: hhmm(ev.ts), message: msg, count: 1 });
+    }
+  }
+  // keep the newest entries when there are too many, but always keep the clock-in line
+  const kept = entries.length > limit ? [entries[0], ...entries.slice(-(limit - 1))] : entries;
+  return kept.map(e => ({ time: e.time, text: e.count > 1 ? `${e.message} (×${e.count})` : e.message }));
 }
