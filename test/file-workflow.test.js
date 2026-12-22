@@ -240,3 +240,11 @@ test("helperRequire and mergeHelperFor and plannerSpec tests", () => {
   assert.ok(spec2.instructions.includes("uses _.chain"));
   assert.ok(spec2.instructions.includes("deepMerge"));
 });
+
+test('plannerSpec without lodash rules (another migration) never mentions _.merge or the deep-merge helper', async () => {
+  const { plannerSpec } = await import('../src/file-workflow.js');
+  const generic = plannerSpec('m', null, { lodashRules: false, subject: 'bluebird' }).instructions;
+  assert.doesNotMatch(generic, /_\.merge|_\.chain|deep-merge/);
+  assert.match(generic, /bluebird call/);
+  assert.match(plannerSpec('m').instructions, /deep-merge helper/);
+});

@@ -16,15 +16,25 @@ export function helperRequire(file, helperPath) {
   return rel;
 }
 
-export const plannerSpec = (modelId, mergeHelper = null) => ({
+// The _.merge/_.chain rules belong to the lodash migration: they apply only when the migration declares the
+// deep-merge helper (config.helpers["deep-merge"]); another migration gets the generic planner.
+export const plannerSpec = (modelId, mergeHelper = null, { lodashRules = true, subject = "lodash" } = {}) => ({
   id: "planner",
   name: "Planner",
   model: modelId,
   tools: [],
-  instructions: mergeHelper
-    ? `you are the Planner of a night-shift migration crew; given one file's source and the migration guidelines, reply with ONLY a JSON object {"verdict":"MIGRATE"|"SKIP","risk":"low"|"medium"|"high","reason":"…", "instructions":"concrete notes for the coding agent"}. Files that use _.chain must get verdict SKIP with reason "uses _.chain — needs a human rewrite". Files that use _.merge MAY get MIGRATE: the shared helper ${mergeHelper} (deepMerge, same semantics as _.merge) is already on the base branch; tell the coding agent to use it. Never answer MIGRATE while telling the coding agent to keep a lodash call.`
-    : `you are the Planner of a night-shift migration crew; given one file's source and the migration guidelines, reply with ONLY a JSON object {"verdict":"MIGRATE"|"SKIP","risk":"low"|"medium"|"high","reason":"…", "instructions":"concrete notes for the coding agent"}. Files that use _.merge or _.chain must get verdict SKIP with reason "needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it". Never answer MIGRATE while telling the coding agent to keep a lodash call.`
+  instructions: plannerInstructions(mergeHelper, lodashRules, subject)
 });
+
+function plannerInstructions(mergeHelper, lodashRules, subject) {
+  if (!lodashRules) {
+    return `you are the Planner of a night-shift migration crew; given one file's source and the migration guidelines, reply with ONLY a JSON object {"verdict":"MIGRATE"|"SKIP","risk":"low"|"medium"|"high","reason":"…", "instructions":"concrete notes for the coding agent"} Never answer MIGRATE while telling the coding agent to keep a ${subject} call.`;
+  }
+  if (mergeHelper) {
+    return `you are the Planner of a night-shift migration crew; given one file's source and the migration guidelines, reply with ONLY a JSON object {"verdict":"MIGRATE"|"SKIP","risk":"low"|"medium"|"high","reason":"…", "instructions":"concrete notes for the coding agent"}. Files that use _.chain must get verdict SKIP with reason "uses _.chain — needs a human rewrite". Files that use _.merge MAY get MIGRATE: the shared helper ${mergeHelper} (deepMerge, same semantics as _.merge) is already on the base branch; tell the coding agent to use it. Never answer MIGRATE while telling the coding agent to keep a lodash call.`;
+  }
+  return `you are the Planner of a night-shift migration crew; given one file's source and the migration guidelines, reply with ONLY a JSON object {"verdict":"MIGRATE"|"SKIP","risk":"low"|"medium"|"high","reason":"…", "instructions":"concrete notes for the coding agent"}. Files that use _.merge or _.chain must get verdict SKIP with reason "needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it". Never answer MIGRATE while telling the coding agent to keep a lodash call.`;
+}
 
 export const parseBrief = (text) => {
   try {
@@ -87,8 +97,9 @@ export const createCrewTools = (deps) => {
       execute: async ({ file, brief, source }) => {
         log.event("step", { file, step: "migrate" });
         const parsed = parseBrief(brief);
-        const usesChain = Boolean(source?.includes("_.chain("));
-        const usesMerge = Boolean(source?.includes("_.merge("));
+        const lodashRules = Boolean(config.helpers?.["deep-merge"]);
+        const usesChain = lodashRules && Boolean(source?.includes("_.chain("));
+        const usesMerge = lodashRules && Boolean(source?.includes("_.merge("));
         const mergeHelper = mergeHelperFor(config, fileExists);
         let guardReason = "";
         if (usesChain) guardReason = "uses _.chain — needs a human rewrite";
@@ -288,7 +299,7 @@ export const fileWorkflow = (planner) => {
 
 export const createFileRunner = ({ deps, model, checkpointFile }) => {
   const mergeHelper = mergeHelperFor(deps.config, deps.fileExists ?? fs.existsSync);
-  const currentPlannerSpec = plannerSpec(model.id, mergeHelper);
+  const currentPlannerSpec = plannerSpec(model.id, mergeHelper, { lodashRules: Boolean(deps.config.helpers?.["deep-merge"]), subject: deps.config.subject });
   const tools = createCrewTools(deps);
   const runtime = new OmegaRuntime({ tools, providers: new ProviderRegistry().register(model) });
   
