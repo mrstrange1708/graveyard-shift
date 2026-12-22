@@ -2,6 +2,7 @@ import path from "node:path";
 import { AgentWorkflowRunner, OmegaRuntime, ProviderRegistry, ToolRegistry, agentStep, defineWorkflow,
          inputStep, outputStep, tool, toolStep, createProviderFromModel } from "@future-agi/omega-core";
 import { writeJsonAtomic } from "./state.js";
+import { isQuotaError } from "./errors.js";
 
 export const plannerSpec = (modelId) => ({
   id: "planner",
@@ -84,7 +85,13 @@ export const createCrewTools = (deps) => {
           // Make the change durable in git right away: a crash after this point must not lose Tirion's work.
           await git.commitAll(targetDir, "refactor(" + file + "): replace lodash with native JS [undertaker]");
         } else {
-          log.line("🔧", `Tirion failed: ${String(result.error || result.outcome || "unknown").slice(0, 150)}`);
+          const errText = String(result.error || result.outcome || "unknown");
+          if (isQuotaError(errText)) {
+            log.line("⏳", "model provider unavailable — the Foreman will retry this file later");
+            ledger.set(file, { status: "error", reason: `model unavailable: ${errText.substring(0, 150)}` });
+          } else {
+            log.line("🔧", `Tirion failed: ${errText.slice(0, 150)}`);
+          }
         }
         return { skipped: false, branch, ...result, plannerReason: parsed.reason };
       }

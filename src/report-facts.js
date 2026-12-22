@@ -69,6 +69,7 @@ export function collectFacts({ ledger, eventsFile, logFile }) {
   // Report "crashesSurvived" = resumes; never count "💥" or the word "failed" as a crash — those are file errors, reported separately as `fileErrors` (ledger status "error").
   let resumes = 0;
   const stoppedEventsMap = new Map();
+  const hostSleeps = [];
 
   for (const ev of shiftEvents) {
     if (ev.kind === 'resume' || (ev.message && ev.message.includes('RESUMED')) || (ev.kind === 'line' && ev.message && ev.message.includes('RESUMED'))) {
@@ -78,7 +79,16 @@ export function collectFacts({ ledger, eventsFile, logFile }) {
       const key = `${ev.ts}:${ev.message}`;
       stoppedEventsMap.set(key, ev);
     }
+    if (ev.kind === 'host.sleep') {
+      hostSleeps.push({
+        from: ev.from || '',
+        to: ev.to || '',
+        minutes: ev.minutes || 0
+      });
+    }
   }
+
+  const minutesAsleep = hostSleeps.reduce((sum, s) => sum + (s.minutes || 0), 0);
 
   // Also if logFile had RESUMED or fake test setups without eventsFile shift.start (e.g. logFile has RESUMED)
   if (fs.existsSync(logFile)) {
@@ -226,6 +236,8 @@ export function collectFacts({ ledger, eventsFile, logFile }) {
     remainingFiles,
     timeline,
     needsYouGroups,
+    hostSleeps,
+    minutesAsleep,
     totalUsage: {}
   };
 }

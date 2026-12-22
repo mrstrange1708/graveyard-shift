@@ -67,6 +67,16 @@ export function renderMarkdown({ facts, narrative }) {
   for (const w of ww) {
     out += `- ${w}\n`;
   }
+  if (facts.hostSleeps && facts.hostSleeps.length > 0) {
+    for (const sleepEvent of facts.hostSleeps) {
+      let hhmm = '';
+      if (sleepEvent.from) {
+        const d = new Date(sleepEvent.from);
+        hhmm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      }
+      out += `- 💤 my laptop fell asleep${hhmm ? ` at ${hhmm}` : ''} for ${sleepEvent.minutes} min — no work happened while it slept\n`;
+    }
+  }
   if (facts.crashes > 0 || facts.resumes > 0) {
     out += `- Survived ${facts.crashes} crashes and performed ${facts.resumes} resumptions.\n`;
   }
@@ -312,6 +322,7 @@ a { color: inherit; }
   <div class="stat-tile"><span class="num">${facts.lodashCallsRemoved || 0}</span><span class="label">Lodash Removed</span></div>
   <div class="stat-tile"><span class="num">${facts.durationHours || 0}</span><span class="label">Hours Worked</span></div>
   <div class="stat-tile"><span class="num">${facts.crashes || 0}</span><span class="label">Crashes Survived</span></div>
+  ${facts.minutesAsleep > 0 ? `<div class="stat-tile"><span class="num">${facts.minutesAsleep}</span><span class="label">Minutes Asleep</span></div>` : ''}
 </div>
 
 <div class="columns">
@@ -346,6 +357,14 @@ a { color: inherit; }
   <h3>What Went Wrong</h3>
   <ul>
     ${ww.map(w => `<li>${escapeHtml(w)}</li>`).join('')}
+    ${(facts.hostSleeps || []).map(sleepEvent => {
+      let hhmm = '';
+      if (sleepEvent.from) {
+        const d = new Date(sleepEvent.from);
+        hhmm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      }
+      return `<li>💤 my laptop fell asleep${hhmm ? ` at ${hhmm}` : ''} for ${sleepEvent.minutes} min — no work happened while it slept</li>`;
+    }).join('')}
     ${facts.crashes > 0 ? `<li>Survived ${facts.crashes} unexpected crashes and resumed seamlessly.</li>` : ''}
   </ul>
 </div>

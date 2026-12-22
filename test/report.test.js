@@ -37,7 +37,27 @@ test("collectFacts processes ledger and events", () => {
   assert.equal(facts.counts.refused, 1);
   assert.equal(facts.lodashCallsRemoved, 3);
   assert.equal(facts.resumes, 1);
+  assert.equal(facts.minutesAsleep, 0);
   assert.equal(facts.sonarRefusals.length, 1);
+});
+
+test("collectFacts collects hostSleeps and minutesAsleep", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gs-report-"));
+  const runsDir = path.join(dir, "runs");
+  fs.mkdirSync(runsDir, { recursive: true });
+
+  const eventsFile = path.join(runsDir, "events.jsonl");
+  const logFile = path.join(runsDir, "night-shift-2026-12-21.log");
+
+  fs.writeFileSync(eventsFile, JSON.stringify({ ts: "2026-12-21T10:00:00Z", kind: "shift.start" }) + "\n");
+  fs.writeFileSync(eventsFile, JSON.stringify({ ts: "2026-12-21T10:30:00Z", kind: "host.sleep", minutes: 30, from: "2026-12-21T10:00:00Z", to: "2026-12-21T10:30:00Z" }) + "\n", { flag: "a" });
+  fs.writeFileSync(eventsFile, JSON.stringify({ ts: "2026-12-21T12:00:00Z", kind: "shift.end" }) + "\n", { flag: "a" });
+
+  const ledger = { data: { items: {} } };
+  const facts = collectFacts({ ledger, eventsFile, logFile });
+  assert.equal(facts.minutesAsleep, 30);
+  assert.equal(facts.hostSleeps.length, 1);
+  assert.equal(facts.hostSleeps[0].minutes, 30);
 });
 
 test("collectFacts scopes to latest shift, counts crashesSurvived and handles resume / stopped by signal", () => {
