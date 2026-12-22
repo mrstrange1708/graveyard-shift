@@ -1,0 +1,514 @@
+{
+  "night": "",
+  "startedAt": "2026-12-21T15:14:40.873Z",
+  "items": {
+    "lib/deploy/stepFunctions/iamStrategies/sqs.js": {
+      "status": "merged",
+      "attempts": 1,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/5",
+      "prNumber": 5,
+      "reason": "",
+      "startedAt": "2026-12-21T15:14:44.250Z",
+      "finishedAt": 1797866157282,
+      "durationMs": 73089,
+      "calls": 2,
+      "functions": [
+        "has"
+      ],
+      "updatedAt": "2026-12-21T15:15:57.339Z"
+    },
+    "lib/deploy/stepFunctions/notificationStrategies/kinesis.js": {
+      "status": "merged",
+      "attempts": 3,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/6",
+      "prNumber": 6,
+      "reason": "",
+      "startedAt": "2026-12-21T15:47:37.596Z",
+      "finishedAt": 1797868160038,
+      "durationMs": 102499,
+      "calls": 2,
+      "functions": [
+        "get",
+        "has"
+      ],
+      "updatedAt": "2026-12-21T15:49:20.095Z"
+    },
+    "lib/yamlParser.js": {
+      "status": "merged",
+      "attempts": 2,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/7",
+      "prNumber": 7,
+      "reason": "",
+      "startedAt": "2026-12-21T16:04:33.733Z",
+      "finishedAt": 1797869384975,
+      "durationMs": 311350,
+      "calls": 2,
+      "functions": [
+        "isEmpty"
+      ],
+      "updatedAt": "2026-12-21T16:09:45.083Z"
+    },
+    "lib/deploy/events/apiGateway/requestValidators.js": {
+      "status": "merged",
+      "attempts": 2,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/8",
+      "prNumber": 8,
+      "reason": "",
+      "startedAt": "2026-12-21T16:25:40.213Z",
+      "finishedAt": 1797870426295,
+      "durationMs": 86132,
+      "calls": 3,
+      "functions": [
+        "get",
+        "isObject"
+      ],
+      "updatedAt": "2026-12-21T16:27:06.346Z"
+    },
+    "lib/deploy/stepFunctions/iamStrategies/lambda.js": {
+      "status": "merged",
+      "attempts": 1,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/9",
+      "prNumber": 9,
+      "reason": "",
+      "startedAt": "2026-12-21T16:27:06.346Z",
+      "finishedAt": 1797870528165,
+      "durationMs": 101881,
+      "calls": 4,
+      "functions": [
+        "has",
+        "isString"
+      ],
+      "updatedAt": "2026-12-21T16:28:48.227Z"
+    },
+    "lib/deploy/stepFunctions/notificationStrategies/sqs.js": {
+      "status": "merged",
+      "attempts": 1,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/10",
+      "prNumber": 10,
+      "reason": "",
+      "startedAt": "2026-12-21T16:28:48.228Z",
+      "finishedAt": 1797870639557,
+      "durationMs": 111382,
+      "calls": 4,
+      "functions": [
+        "get",
+        "has",
+        "isString",
+        "last"
+      ],
+      "updatedAt": "2026-12-21T16:30:39.610Z"
+    },
+    "lib/deploy/stepFunctions/iamStrategies/redshiftData.js": {
+      "status": "merged",
+      "attempts": 1,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/11",
+      "prNumber": 11,
+      "reason": "",
+      "startedAt": "2026-12-21T16:30:39.610Z",
+      "finishedAt": 1797870705893,
+      "durationMs": 66360,
+      "calls": 8,
+      "functions": [
+        "has"
+      ],
+      "updatedAt": "2026-12-21T16:31:45.970Z"
+    },
+    "lib/deploy/events/apiGateway/validate.js": {
+      "status": "merged",
+      "attempts": 1,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/12",
+      "prNumber": 12,
+      "reason": "",
+      "startedAt": "2026-12-21T16:31:45.970Z",
+      "finishedAt": 1797870941090,
+      "durationMs": 235186,
+      "calls": 9,
+      "functions": [
+        "forEach",
+        "get",
+        "has",
+        "isString",
+        "union"
+      ],
+      "updatedAt": "2026-12-21T16:35:41.156Z"
+    },
+    "lib/utils/aws.js": {
+      "status": "merged",
+      "attempts": 1,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/13",
+      "prNumber": 13,
+      "reason": "",
+      "startedAt": "2026-12-21T16:35:41.157Z",
+      "finishedAt": 1797871173734,
+      "durationMs": 232664,
+      "calls": 13,
+      "functions": [
+        "get",
+        "has",
+        "isObjectLike"
+      ],
+      "updatedAt": "2026-12-21T16:39:33.821Z"
+    },
+    "lib/deploy/events/apiGateway/authorizers.js": {
+      "status": "skipped",
+      "attempts": 1,
+      "prUrl": "",
+      "prNumber": null,
+      "reason": "needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it",
+      "startedAt": "2026-12-21T16:39:33.823Z",
+      "finishedAt": 1797871186907,
+      "durationMs": 13118,
+      "calls": 1,
+      "functions": [
+        "merge"
+      ],
+      "updatedAt": "2026-12-21T16:39:46.941Z"
+    },
+    "lib/deploy/events/apiGateway/deployment.js": {
+      "status": "skipped",
+      "attempts": 1,
+      "prUrl": "",
+      "prNumber": null,
+      "reason": "needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it",
+      "startedAt": "2026-12-21T16:39:46.942Z",
+      "finishedAt": 1797871191318,
+      "durationMs": 4402,
+      "calls": 2,
+      "functions": [
+        "merge"
+      ],
+      "updatedAt": "2026-12-21T16:39:51.344Z"
+    },
+    "lib/deploy/stepFunctions/compileActivities.js": {
+      "status": "skipped",
+      "attempts": 1,
+      "prUrl": "",
+      "prNumber": null,
+      "reason": "needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it",
+      "startedAt": "2026-12-21T16:39:51.345Z",
+      "finishedAt": 1797871194029,
+      "durationMs": 2712,
+      "calls": 2,
+      "functions": [
+        "merge"
+      ],
+      "updatedAt": "2026-12-21T16:39:54.057Z"
+    },
+    "lib/deploy/events/apiGateway/apiKeys.js": {
+      "status": "skipped",
+      "attempts": 1,
+      "prUrl": "",
+      "prNumber": null,
+      "reason": "needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it",
+      "startedAt": "2026-12-21T16:39:54.057Z",
+      "finishedAt": 1797871256712,
+      "durationMs": 62714,
+      "calls": 3,
+      "functions": [
+        "forEach",
+        "get",
+        "merge"
+      ],
+      "updatedAt": "2026-12-21T16:40:56.771Z"
+    },
+    "lib/deploy/events/apiGateway/usagePlanKeys.js": {
+      "status": "skipped",
+      "attempts": 1,
+      "prUrl": "",
+      "prNumber": null,
+      "reason": "needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it",
+      "startedAt": "2026-12-21T16:40:56.771Z",
+      "finishedAt": 1797871257778,
+      "durationMs": 1033,
+      "calls": 3,
+      "functions": [
+        "forEach",
+        "get",
+        "merge"
+      ],
+      "updatedAt": "2026-12-21T16:40:57.804Z"
+    },
+    "lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js": {
+      "status": "skipped",
+      "attempts": 1,
+      "prUrl": "",
+      "prNumber": null,
+      "reason": "needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it",
+      "startedAt": "2026-12-21T16:40:57.804Z",
+      "finishedAt": 1797871274469,
+      "durationMs": 16701,
+      "calls": 4,
+      "functions": [
+        "forEach",
+        "get",
+        "merge"
+      ],
+      "updatedAt": "2026-12-21T16:41:14.505Z"
+    },
+    "lib/deploy/events/schedule/compileScheduledEvents.js": {
+      "status": "skipped",
+      "attempts": 1,
+      "prUrl": "",
+      "prNumber": null,
+      "reason": "needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it",
+      "startedAt": "2026-12-21T16:41:14.505Z",
+      "finishedAt": 1797871276891,
+      "durationMs": 2414,
+      "calls": 4,
+      "functions": [
+        "forEach",
+        "get",
+        "merge"
+      ],
+      "updatedAt": "2026-12-21T16:41:16.919Z"
+    },
+    "lib/index.js": {
+      "status": "skipped",
+      "attempts": 1,
+      "prUrl": "",
+      "prNumber": null,
+      "reason": "needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it",
+      "startedAt": "2026-12-21T16:41:16.920Z",
+      "finishedAt": 1797871285348,
+      "durationMs": 8453,
+      "calls": 4,
+      "functions": [
+        "forEach",
+        "isArray",
+        "isEmpty",
+        "merge"
+      ],
+      "updatedAt": "2026-12-21T16:41:25.373Z"
+    },
+    "lib/deploy/events/apiGateway/restApi.js": {
+      "status": "skipped",
+      "attempts": 1,
+      "prUrl": "",
+      "prNumber": null,
+      "reason": "needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it",
+      "startedAt": "2026-12-21T16:41:25.373Z",
+      "finishedAt": 1797871300302,
+      "durationMs": 14961,
+      "calls": 5,
+      "functions": [
+        "get",
+        "includes",
+        "isEmpty",
+        "merge"
+      ],
+      "updatedAt": "2026-12-21T16:41:40.334Z"
+    },
+    "lib/deploy/events/apiGateway/iamRole.js": {
+      "status": "skipped",
+      "attempts": 1,
+      "prUrl": "",
+      "prNumber": null,
+      "reason": "needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it",
+      "startedAt": "2026-12-21T16:41:40.335Z",
+      "finishedAt": 1797871317874,
+      "durationMs": 17569,
+      "calls": 6,
+      "functions": [
+        "get",
+        "has",
+        "merge"
+      ],
+      "updatedAt": "2026-12-21T16:41:57.904Z"
+    },
+    "lib/deploy/events/apiGateway/cors.js": {
+      "status": "skipped",
+      "attempts": 1,
+      "prUrl": "",
+      "prNumber": null,
+      "reason": "needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it",
+      "startedAt": "2026-12-21T16:41:57.905Z",
+      "finishedAt": 1797871321791,
+      "durationMs": 3913,
+      "calls": 7,
+      "functions": [
+        "forEach",
+        "has",
+        "includes",
+        "isInteger",
+        "mapKeys",
+        "merge"
+      ],
+      "updatedAt": "2026-12-21T16:42:01.818Z"
+    },
+    "lib/deploy/events/apiGateway/lambdaPermissions.js": {
+      "status": "skipped",
+      "attempts": 1,
+      "prUrl": "",
+      "prNumber": null,
+      "reason": "needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it",
+      "startedAt": "2026-12-21T16:42:01.818Z",
+      "finishedAt": 1797871324054,
+      "durationMs": 2261,
+      "calls": 8,
+      "functions": [
+        "get",
+        "has",
+        "isEmpty",
+        "merge",
+        "uniq",
+        "values",
+        "zipObject"
+      ],
+      "updatedAt": "2026-12-21T16:42:04.079Z"
+    },
+    "lib/deploy/events/apiGateway/usagePlan.js": {
+      "status": "skipped",
+      "attempts": 1,
+      "prUrl": "",
+      "prNumber": null,
+      "reason": "needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it",
+      "startedAt": "2026-12-21T16:42:04.080Z",
+      "finishedAt": 1797871391381,
+      "durationMs": 67343,
+      "calls": 9,
+      "functions": [
+        "get",
+        "has",
+        "merge"
+      ],
+      "updatedAt": "2026-12-21T16:43:11.423Z"
+    },
+    "lib/deploy/events/apiGateway/resources.js": {
+      "status": "skipped",
+      "attempts": 2,
+      "prUrl": "",
+      "prNumber": null,
+      "reason": "needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it",
+      "startedAt": "2026-12-21T16:58:31.718Z",
+      "finishedAt": 1797872314440,
+      "durationMs": 2772,
+      "calls": 12,
+      "functions": [
+        "every",
+        "find",
+        "keys",
+        "merge",
+        "reduce",
+        "some",
+        "sortBy"
+      ],
+      "updatedAt": "2026-12-21T16:58:34.490Z"
+    },
+    "lib/deploy/stepFunctions/compileStateMachines.js": {
+      "status": "skipped",
+      "attempts": 1,
+      "prUrl": "",
+      "prNumber": null,
+      "reason": "needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it",
+      "startedAt": "2026-12-21T16:58:34.491Z",
+      "finishedAt": 1797872319377,
+      "durationMs": 4910,
+      "calls": 14,
+      "functions": [
+        "cloneDeep",
+        "concat",
+        "forEach",
+        "get",
+        "has",
+        "isArray",
+        "isEmpty",
+        "mapValues",
+        "merge"
+      ],
+      "updatedAt": "2026-12-21T16:58:39.401Z"
+    },
+    "lib/deploy/stepFunctions/compileNotifications.js": {
+      "status": "skipped",
+      "attempts": 1,
+      "prUrl": "",
+      "prNumber": null,
+      "reason": "needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it",
+      "startedAt": "2026-12-21T16:58:39.402Z",
+      "finishedAt": 1797872321843,
+      "durationMs": 2465,
+      "calls": 15,
+      "functions": [
+        "cloneDeep",
+        "flatMap",
+        "get",
+        "isArray",
+        "isEmpty",
+        "isObject",
+        "isPlainObject",
+        "mapValues",
+        "merge",
+        "sortBy"
+      ],
+      "updatedAt": "2026-12-21T16:58:41.867Z"
+    },
+    "lib/deploy/stepFunctions/compileIamRole.js": {
+      "status": "skipped",
+      "attempts": 1,
+      "prUrl": "",
+      "prNumber": null,
+      "reason": "needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it",
+      "startedAt": "2026-12-21T16:58:41.868Z",
+      "finishedAt": 1797872323625,
+      "durationMs": 1784,
+      "calls": 16,
+      "functions": [
+        "chain",
+        "flatMap",
+        "get",
+        "includes",
+        "isEmpty",
+        "merge",
+        "uniq",
+        "uniqWith",
+        "values"
+      ],
+      "updatedAt": "2026-12-21T16:58:43.652Z"
+    },
+    "lib/deploy/events/apiGateway/methods.js": {
+      "status": "skipped",
+      "attempts": 1,
+      "prUrl": "",
+      "prNumber": null,
+      "reason": "needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it",
+      "startedAt": "2026-12-21T16:58:43.652Z",
+      "finishedAt": 1797872386318,
+      "durationMs": 62717,
+      "calls": 22,
+      "functions": [
+        "forOwn",
+        "get",
+        "has",
+        "mapKeys",
+        "merge",
+        "toInteger",
+        "toString"
+      ],
+      "updatedAt": "2026-12-21T16:59:46.369Z"
+    },
+    "lib/deploy/stepFunctions/compileAlarms.js": {
+      "status": "skipped",
+      "attempts": 2,
+      "prUrl": "",
+      "prNumber": null,
+      "reason": "needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it",
+      "startedAt": "2026-12-21T17:14:58.713Z",
+      "finishedAt": 1797873300175,
+      "durationMs": 1572,
+      "calls": 23,
+      "functions": [
+        "flatMap",
+        "get",
+        "has",
+        "isEmpty",
+        "isNil",
+        "isObject",
+        "keyBy",
+        "mapValues",
+        "merge",
+        "partition",
+        "uniq"
+      ],
+      "updatedAt": "2026-12-21T17:15:00.285Z"
+    }
+  }
+}

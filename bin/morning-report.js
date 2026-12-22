@@ -30,7 +30,9 @@ async function main() {
   }
 
   const log = createLog({ runsDir: config.runsDir });
-  const ledger = openLedger(config.stateDir);
+  // an archived night keeps its own ledger.json next to its logs
+  const ledgerDir = fs.existsSync(path.join(config.runsDir, 'ledger.json')) ? config.runsDir : config.stateDir;
+  const ledger = openLedger(ledgerDir);
   const model = createProviderFromModel(config.plannerModel, { providerDefaults: false });
 
   await writeMorningReport({ config, ledger, log, model });

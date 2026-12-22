@@ -1,6 +1,6 @@
-# 9 merged, 19 waiting on you, 0 refused
+# Nine Migrations Landed Before Quota Walls and Deep-Merge Bottlenecks Stopped Progress
 
-*Over 15.22 hours of operation, we processed files and removed 47 lodash calls, successfully merging 9 pull requests. Quality gates and test suites maintained absolute rigor.*
+*We successfully merged 9 files while clearing out 47 legacy lodash calls. The remaining 19 files were put on ice due to missing shared helper dependencies.*
 
 ## Night at a glance
 
@@ -11,11 +11,9 @@
 | Held | 0 |
 | Skipped | 19 |
 | Errors | 0 |
-| Lodash calls removed | 47 |
-| Hours worked | 15.22 |
+| lodash calls removed | 47 |
+| Hours worked | 3.66 |
 | Crashes survived | 0 |
-
-## Shipped
 
 - **lib/deploy/stepFunctions/iamStrategies/sqs.js** — PR #5 — 73s — lodash: has
 - **lib/deploy/stepFunctions/notificationStrategies/kinesis.js** — PR #6 — 102s — lodash: get, has
@@ -61,7 +59,7 @@
 
 - The free model quota ran dry 6 time(s); each time I slept 15 minutes and picked the same file back up — nothing was lost.
 - No sign of life from 23:05 to 00:24 (~79 min): the computer was asleep, so I was too.
-- No sign of life from 00:24 to 11:57 (~693 min): the computer was asleep, so I was too.
+- I went silent at 00:24 and never clocked out — the computer went to sleep or I was stopped. 170 minutes of the shift were lost; no work was done or faked while asleep.
 
 ## What I need from you
 
@@ -70,30 +68,26 @@
 
 ## Timeline
 
-- **20:44**: picked up lib/deploy/stepFunctions/iamStrategies/sqs.js (27 left)
-- **20:44**: planner: MIGRATE (low risk) — The file uses only _.has, which can be replaced by optional chaining or native key existence checks.
-- **20:44**: Tirion is migrating lib/deploy/stepFunctions/iamStrategies/sqs.js
-- **20:45**: Tirion finished (completed)
-- **20:45**: tests passed, lodash gone, only target changed: yes
-- **20:45**: PR #5 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=5)
+- **20:44**: clocked in
 - **20:45**: MERGED PR #5
-- **20:45**: picked up lib/deploy/stepFunctions/notificationStrategies/kinesis.js (26 left)
-- **20:46**: planner: MIGRATE (low risk) — The file uses basic lodash utilities (.has and .get) which are easily replaceable with optional chaining and nullish coalescing.
-- **20:46**: Tirion is migrating lib/deploy/stepFunctions/notificationStrategies/kinesis.js
-- **20:47**: Tirion failed: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. Fo
-- **20:47**: tests passed, lodash gone, only target changed: yes
 - **20:47**: REFUSED: Tirion could not complete the change: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please c
-- **21:02**: picked up lib/deploy/stepFunctions/notificationStrategies/kinesis.js (26 left)
-- **21:02**: planner: MIGRATE (low risk) — The file does not use any lodash functions; it is already using native modern JavaScript patterns.
-- **21:02**: Tirion is migrating lib/deploy/stepFunctions/notificationStrategies/kinesis.js
-- **21:02**: Tirion failed: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. Fo
-- **21:02**: tests FAILED, lodash still there, only target changed: no
+- **20:47**: model provider busy or out of free quota — sleeping 15 min, then retrying lib/deploy/stepFunctions/notificationStrategies/kinesis.js
 - **21:02**: REFUSED: Tirion could not complete the change: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please c
-- **21:17**: picked up lib/deploy/stepFunctions/notificationStrategies/kinesis.js (26 left)
-- **21:17**: planner: MIGRATE (low risk) — All lodash calls (_.has and _.get) can be safely replaced with native optional chaining and standard property access patterns.
-- **21:17**: Tirion is migrating lib/deploy/stepFunctions/notificationStrategies/kinesis.js
-- **21:18**: Tirion finished (completed)
-- **21:18**: tests passed, lodash gone, only target changed: yes
-- **21:19**: PR #6 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=6)
+- **21:02**: model provider busy or out of free quota — sleeping 15 min, then retrying lib/deploy/stepFunctions/notificationStrategies/kinesis.js
+- **21:19**: MERGED PR #6
+- **21:19**: model provider busy or out of free quota — sleeping 15 min, then retrying lib/yamlParser.js
+- **21:39**: MERGED PR #7
+- **21:40**: model provider busy or out of free quota — sleeping 15 min, then retrying lib/deploy/events/apiGateway/requestValidators.js
+- **21:57**: MERGED PR #8
+- **21:58**: MERGED PR #9
+- **22:00**: MERGED PR #10
+- **22:01**: MERGED PR #11
+- **22:05**: MERGED PR #12
+- **22:09**: MERGED PR #13
+- **22:09**: SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it (×13)
+- **22:13**: model provider busy or out of free quota — sleeping 15 min, then retrying lib/deploy/events/apiGateway/resources.js
+- **22:28**: SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it (×5)
+- **22:29**: model provider busy or out of free quota — sleeping 15 min, then retrying lib/deploy/stepFunctions/compileAlarms.js
+- **22:45**: SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it
 
-> **Sign-off:** Clocking out. The coffee is yours now.
+> **Sign-off:** Coffee is cold, the quota is dead, but at least the build is still green.

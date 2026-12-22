@@ -22,7 +22,9 @@ export function collectFacts({ ledger, eventsFile, logFile, subject = 'lodash' }
   if (fs.existsSync(eventsFile)) {
     const rawEvents = fs.readFileSync(eventsFile, 'utf8').split('\n').filter(Boolean);
     for (const l of rawEvents) {
-      events.push(JSON.parse(l));
+      const ev = JSON.parse(l);
+      // the reporter's own lines are not part of the night (re-rendering a report must not extend it)
+      if (!/^(generated|posted) morning report|^failed to post morning report|^reporter model unavailable/.test(ev.message ?? '')) events.push(ev);
     }
   }
 

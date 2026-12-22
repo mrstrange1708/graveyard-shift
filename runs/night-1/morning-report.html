@@ -196,16 +196,19 @@ a { color: inherit; }
   <h1 class="gazette-title">The Undertaker's Gazette</h1>
 </header>
 
-<h2 class="headline">9 merged, 19 waiting on you, 0 refused</h2>
-<div class="standfirst">Over 15.22 hours of operation, we processed files and removed 47 lodash calls, successfully merging 9 pull requests. Quality gates and test suites maintained absolute rigor.</div>
+<h2 class="headline">Nine Migrations Landed Before Quota Walls and Deep-Merge Bottlenecks Stopped Progress</h2>
+<div class="standfirst">We successfully merged 9 files while clearing out 47 legacy lodash calls. The remaining 19 files were put on ice due to missing shared helper dependencies.</div>
+
+  
 
 <div class="stats-grid">
+    <div class="stat-tile"><span class="num">19</span><span class="label">Files still on lodash</span></div>
   <div class="stat-tile"><span class="num">9</span><span class="label">Merged</span></div>
   <div class="stat-tile"><span class="num">0</span><span class="label">Refused</span></div>
   <div class="stat-tile"><span class="num">0</span><span class="label">Held</span></div>
   <div class="stat-tile"><span class="num">19</span><span class="label">Skipped</span></div>
-  <div class="stat-tile"><span class="num">47</span><span class="label">Lodash Removed</span></div>
-  <div class="stat-tile"><span class="num">15.22</span><span class="label">Hours Worked</span></div>
+  <div class="stat-tile"><span class="num">47</span><span class="label">lodash calls removed</span></div>
+  <div class="stat-tile"><span class="num">3.66</span><span class="label">Hours Worked</span></div>
   <div class="stat-tile"><span class="num">0</span><span class="label">Crashes Survived</span></div>
   
 </div>
@@ -240,7 +243,7 @@ a { color: inherit; }
 <div class="ww-box">
   <h3>What Went Wrong</h3>
   <ul>
-    <li>The free model quota ran dry 6 time(s); each time I slept 15 minutes and picked the same file back up — nothing was lost.</li><li>No sign of life from 23:05 to 00:24 (~79 min): the computer was asleep, so I was too.</li><li>No sign of life from 00:24 to 11:57 (~693 min): the computer was asleep, so I was too.</li>
+    <li>The free model quota ran dry 6 time(s); each time I slept 15 minutes and picked the same file back up — nothing was lost.</li><li>No sign of life from 23:05 to 00:24 (~79 min): the computer was asleep, so I was too.</li><li>I went silent at 00:24 and never clocked out — the computer went to sleep or I was stopped. 170 minutes of the shift were lost; no work was done or faked while asleep.</li>
     
     
   </ul>
@@ -255,60 +258,52 @@ a { color: inherit; }
 <div class="timeline">
   <h3>Night Timeline</h3>
   
-    <div class="timeline-item"><strong>20:44</strong>: picked up lib/deploy/stepFunctions/iamStrategies/sqs.js (27 left)</div>
-  
-    <div class="timeline-item"><strong>20:44</strong>: planner: MIGRATE (low risk) — The file uses only _.has, which can be replaced by optional chaining or native key existence checks.</div>
-  
-    <div class="timeline-item"><strong>20:44</strong>: Tirion is migrating lib/deploy/stepFunctions/iamStrategies/sqs.js</div>
-  
-    <div class="timeline-item"><strong>20:45</strong>: Tirion finished (completed)</div>
-  
-    <div class="timeline-item"><strong>20:45</strong>: tests passed, lodash gone, only target changed: yes</div>
-  
-    <div class="timeline-item"><strong>20:45</strong>: PR #5 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&amp;pullRequest=5)</div>
+    <div class="timeline-item"><strong>20:44</strong>: clocked in</div>
   
     <div class="timeline-item"><strong>20:45</strong>: MERGED PR #5</div>
   
-    <div class="timeline-item"><strong>20:45</strong>: picked up lib/deploy/stepFunctions/notificationStrategies/kinesis.js (26 left)</div>
-  
-    <div class="timeline-item"><strong>20:46</strong>: planner: MIGRATE (low risk) — The file uses basic lodash utilities (.has and .get) which are easily replaceable with optional chaining and nullish coalescing.</div>
-  
-    <div class="timeline-item"><strong>20:46</strong>: Tirion is migrating lib/deploy/stepFunctions/notificationStrategies/kinesis.js</div>
-  
-    <div class="timeline-item"><strong>20:47</strong>: Tirion failed: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. Fo</div>
-  
-    <div class="timeline-item"><strong>20:47</strong>: tests passed, lodash gone, only target changed: yes</div>
-  
     <div class="timeline-item"><strong>20:47</strong>: REFUSED: Tirion could not complete the change: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please c</div>
   
-    <div class="timeline-item"><strong>21:02</strong>: picked up lib/deploy/stepFunctions/notificationStrategies/kinesis.js (26 left)</div>
-  
-    <div class="timeline-item"><strong>21:02</strong>: planner: MIGRATE (low risk) — The file does not use any lodash functions; it is already using native modern JavaScript patterns.</div>
-  
-    <div class="timeline-item"><strong>21:02</strong>: Tirion is migrating lib/deploy/stepFunctions/notificationStrategies/kinesis.js</div>
-  
-    <div class="timeline-item"><strong>21:02</strong>: Tirion failed: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. Fo</div>
-  
-    <div class="timeline-item"><strong>21:02</strong>: tests FAILED, lodash still there, only target changed: no</div>
+    <div class="timeline-item"><strong>20:47</strong>: model provider busy or out of free quota — sleeping 15 min, then retrying lib/deploy/stepFunctions/notificationStrategies/kinesis.js</div>
   
     <div class="timeline-item"><strong>21:02</strong>: REFUSED: Tirion could not complete the change: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please c</div>
   
-    <div class="timeline-item"><strong>21:17</strong>: picked up lib/deploy/stepFunctions/notificationStrategies/kinesis.js (26 left)</div>
+    <div class="timeline-item"><strong>21:02</strong>: model provider busy or out of free quota — sleeping 15 min, then retrying lib/deploy/stepFunctions/notificationStrategies/kinesis.js</div>
   
-    <div class="timeline-item"><strong>21:17</strong>: planner: MIGRATE (low risk) — All lodash calls (_.has and _.get) can be safely replaced with native optional chaining and standard property access patterns.</div>
+    <div class="timeline-item"><strong>21:19</strong>: MERGED PR #6</div>
   
-    <div class="timeline-item"><strong>21:17</strong>: Tirion is migrating lib/deploy/stepFunctions/notificationStrategies/kinesis.js</div>
+    <div class="timeline-item"><strong>21:19</strong>: model provider busy or out of free quota — sleeping 15 min, then retrying lib/yamlParser.js</div>
   
-    <div class="timeline-item"><strong>21:18</strong>: Tirion finished (completed)</div>
+    <div class="timeline-item"><strong>21:39</strong>: MERGED PR #7</div>
   
-    <div class="timeline-item"><strong>21:18</strong>: tests passed, lodash gone, only target changed: yes</div>
+    <div class="timeline-item"><strong>21:40</strong>: model provider busy or out of free quota — sleeping 15 min, then retrying lib/deploy/events/apiGateway/requestValidators.js</div>
   
-    <div class="timeline-item"><strong>21:19</strong>: PR #6 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&amp;pullRequest=6)</div>
+    <div class="timeline-item"><strong>21:57</strong>: MERGED PR #8</div>
+  
+    <div class="timeline-item"><strong>21:58</strong>: MERGED PR #9</div>
+  
+    <div class="timeline-item"><strong>22:00</strong>: MERGED PR #10</div>
+  
+    <div class="timeline-item"><strong>22:01</strong>: MERGED PR #11</div>
+  
+    <div class="timeline-item"><strong>22:05</strong>: MERGED PR #12</div>
+  
+    <div class="timeline-item"><strong>22:09</strong>: MERGED PR #13</div>
+  
+    <div class="timeline-item"><strong>22:09</strong>: SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it (×13)</div>
+  
+    <div class="timeline-item"><strong>22:13</strong>: model provider busy or out of free quota — sleeping 15 min, then retrying lib/deploy/events/apiGateway/resources.js</div>
+  
+    <div class="timeline-item"><strong>22:28</strong>: SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it (×5)</div>
+  
+    <div class="timeline-item"><strong>22:29</strong>: model provider busy or out of free quota — sleeping 15 min, then retrying lib/deploy/stepFunctions/compileAlarms.js</div>
+  
+    <div class="timeline-item"><strong>22:45</strong>: SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it</div>
   
 </div>
 
 <div class="sign-off">
-  &ldquo;Clocking out. The coffee is yours now.&rdquo;
+  &ldquo;Coffee is cold, the quota is dead, but at least the build is still green.&rdquo;
 </div>
 
 </body>
