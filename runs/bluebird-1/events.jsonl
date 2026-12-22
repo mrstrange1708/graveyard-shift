@@ -1,0 +1,542 @@
+{"ts":"2026-12-22T13:11:45.800Z","kind":"line","message":"Omega tool journal: /Users/shaikjunaidsami/Desktop/NS/undertaker/state/tool-journal — finished steps replay, never repeat"}
+{"ts":"2026-12-22T13:11:45.804Z","kind":"line","message":"clocked in — bluebird → native Promise on mrstrange1708/serverless-step-functions; shift ends at 20:11"}
+{"ts":"2026-12-22T13:11:45.804Z","kind":"shift.start","endAt":1797950505804}
+{"ts":"2026-12-22T13:11:48.807Z","kind":"line","message":"surveyor: 21 files still use bluebird (0 new)"}
+{"ts":"2026-12-22T13:11:48.808Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/authorizers.js (20 left)"}
+{"ts":"2026-12-22T13:11:48.817Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-22T13:11:48.825Z","kind":"step","file":"lib/deploy/events/apiGateway/authorizers.js","step":"read"}
+{"ts":"2026-12-22T13:11:48.825Z","kind":"line","message":"reading lib/deploy/events/apiGateway/authorizers.js"}
+{"ts":"2026-12-22T13:11:48.827Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-22T13:11:51.967Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-22T13:11:51.972Z","kind":"step","file":"lib/deploy/events/apiGateway/authorizers.js","step":"migrate"}
+{"ts":"2026-12-22T13:11:51.972Z","kind":"line","message":"planner: MIGRATE (low risk) — The file uses BbPromise only for BbPromise.resolve(), which has a direct native equivalent. The existing deepMerge usage is a local utility, not a lodash call."}
+{"ts":"2026-12-22T13:11:51.972Z","kind":"line","message":"Tirion is migrating lib/deploy/events/apiGateway/authorizers.js"}
+{"ts":"2026-12-22T13:12:05.054Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-22T13:12:05.230Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-22T13:12:05.240Z","kind":"step","file":"lib/deploy/events/apiGateway/authorizers.js","step":"inspect"}
+{"ts":"2026-12-22T13:12:05.240Z","kind":"line","message":"inspecting lib/deploy/events/apiGateway/authorizers.js"}
+{"ts":"2026-12-22T13:12:08.602Z","kind":"line","message":"tests passed, bluebird gone, only target changed: yes, proof 1/1 changed lines executed by tests"}
+{"ts":"2026-12-22T13:12:08.607Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-22T13:12:08.609Z","kind":"step","file":"lib/deploy/events/apiGateway/authorizers.js","step":"gate"}
+{"ts":"2026-12-22T13:12:08.609Z","kind":"line","message":"gatekeeper checking lib/deploy/events/apiGateway/authorizers.js"}
+{"ts":"2026-12-22T13:12:49.773Z","kind":"line","message":"PR #34 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=34)"}
+{"ts":"2026-12-22T13:12:49.783Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-22T13:12:49.789Z","kind":"step","file":"lib/deploy/events/apiGateway/authorizers.js","step":"repair"}
+{"ts":"2026-12-22T13:12:49.792Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-22T13:12:49.796Z","kind":"step","file":"lib/deploy/events/apiGateway/authorizers.js","step":"decide"}
+{"ts":"2026-12-22T13:12:49.796Z","kind":"line","message":"deciding fate of lib/deploy/events/apiGateway/authorizers.js"}
+{"ts":"2026-12-22T13:12:55.314Z","kind":"line","message":"MERGED PR #34 — proof 1/1 lines"}
+{"ts":"2026-12-22T13:12:55.342Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-22T13:12:55.344Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:12:55.345Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:12:55.346Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/cors.js (19 left)"}
+{"ts":"2026-12-22T13:12:55.349Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-22T13:12:55.350Z","kind":"step","file":"lib/deploy/events/apiGateway/cors.js","step":"read"}
+{"ts":"2026-12-22T13:12:55.350Z","kind":"line","message":"reading lib/deploy/events/apiGateway/cors.js"}
+{"ts":"2026-12-22T13:12:55.352Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-22T13:12:56.168Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-22T13:12:56.173Z","kind":"step","file":"lib/deploy/events/apiGateway/cors.js","step":"migrate"}
+{"ts":"2026-12-22T13:12:56.173Z","kind":"line","message":"planner: MIGRATE (low risk) — The file uses only basic BbPromise.resolve() which can be safely replaced by native Promise.resolve(). No complex Bluebird-specific chains or APIs are present."}
+{"ts":"2026-12-22T13:12:56.173Z","kind":"line","message":"Tirion is migrating lib/deploy/events/apiGateway/cors.js"}
+{"ts":"2026-12-22T13:13:06.032Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-22T13:13:06.094Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-22T13:13:06.096Z","kind":"step","file":"lib/deploy/events/apiGateway/cors.js","step":"inspect"}
+{"ts":"2026-12-22T13:13:06.097Z","kind":"line","message":"inspecting lib/deploy/events/apiGateway/cors.js"}
+{"ts":"2026-12-22T13:13:08.499Z","kind":"line","message":"tests passed, bluebird gone, only target changed: yes, proof 1/1 changed lines executed by tests"}
+{"ts":"2026-12-22T13:13:08.501Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-22T13:13:08.503Z","kind":"step","file":"lib/deploy/events/apiGateway/cors.js","step":"gate"}
+{"ts":"2026-12-22T13:13:08.503Z","kind":"line","message":"gatekeeper checking lib/deploy/events/apiGateway/cors.js"}
+{"ts":"2026-12-22T13:13:49.025Z","kind":"line","message":"PR #35 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=35)"}
+{"ts":"2026-12-22T13:13:49.030Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-22T13:13:49.035Z","kind":"step","file":"lib/deploy/events/apiGateway/cors.js","step":"repair"}
+{"ts":"2026-12-22T13:13:49.039Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-22T13:13:49.041Z","kind":"step","file":"lib/deploy/events/apiGateway/cors.js","step":"decide"}
+{"ts":"2026-12-22T13:13:49.041Z","kind":"line","message":"deciding fate of lib/deploy/events/apiGateway/cors.js"}
+{"ts":"2026-12-22T13:13:54.141Z","kind":"line","message":"MERGED PR #35 — proof 1/1 lines"}
+{"ts":"2026-12-22T13:13:54.170Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-22T13:13:54.172Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:13:54.173Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:13:54.173Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/deployment.js (18 left)"}
+{"ts":"2026-12-22T13:13:54.175Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-22T13:13:54.176Z","kind":"step","file":"lib/deploy/events/apiGateway/deployment.js","step":"read"}
+{"ts":"2026-12-22T13:13:54.176Z","kind":"line","message":"reading lib/deploy/events/apiGateway/deployment.js"}
+{"ts":"2026-12-22T13:13:54.178Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-22T13:13:55.212Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-22T13:13:55.217Z","kind":"step","file":"lib/deploy/events/apiGateway/deployment.js","step":"migrate"}
+{"ts":"2026-12-22T13:13:55.218Z","kind":"line","message":"planner: MIGRATE (low risk) — The file uses BbPromise only for BbPromise.resolve(), which is straightforward to replace with Promise.resolve()."}
+{"ts":"2026-12-22T13:13:55.218Z","kind":"line","message":"Tirion is migrating lib/deploy/events/apiGateway/deployment.js"}
+{"ts":"2026-12-22T13:14:06.226Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-22T13:14:06.280Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-22T13:14:06.282Z","kind":"step","file":"lib/deploy/events/apiGateway/deployment.js","step":"inspect"}
+{"ts":"2026-12-22T13:14:06.282Z","kind":"line","message":"inspecting lib/deploy/events/apiGateway/deployment.js"}
+{"ts":"2026-12-22T13:14:08.592Z","kind":"line","message":"tests passed, bluebird gone, only target changed: yes, proof 1/1 changed lines executed by tests"}
+{"ts":"2026-12-22T13:14:08.595Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-22T13:14:08.597Z","kind":"step","file":"lib/deploy/events/apiGateway/deployment.js","step":"gate"}
+{"ts":"2026-12-22T13:14:08.598Z","kind":"line","message":"gatekeeper checking lib/deploy/events/apiGateway/deployment.js"}
+{"ts":"2026-12-22T13:15:04.886Z","kind":"line","message":"PR #36 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=36)"}
+{"ts":"2026-12-22T13:15:04.893Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-22T13:15:04.898Z","kind":"step","file":"lib/deploy/events/apiGateway/deployment.js","step":"repair"}
+{"ts":"2026-12-22T13:15:04.903Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-22T13:15:04.906Z","kind":"step","file":"lib/deploy/events/apiGateway/deployment.js","step":"decide"}
+{"ts":"2026-12-22T13:15:04.906Z","kind":"line","message":"deciding fate of lib/deploy/events/apiGateway/deployment.js"}
+{"ts":"2026-12-22T13:15:09.916Z","kind":"line","message":"MERGED PR #36 — proof 1/1 lines"}
+{"ts":"2026-12-22T13:15:09.945Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-22T13:15:09.946Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:15:09.947Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:15:09.948Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/endpointInfo.js (17 left)"}
+{"ts":"2026-12-22T13:15:09.949Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-22T13:15:09.951Z","kind":"step","file":"lib/deploy/events/apiGateway/endpointInfo.js","step":"read"}
+{"ts":"2026-12-22T13:15:09.951Z","kind":"line","message":"reading lib/deploy/events/apiGateway/endpointInfo.js"}
+{"ts":"2026-12-22T13:15:09.953Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-22T13:15:10.897Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-22T13:15:10.902Z","kind":"step","file":"lib/deploy/events/apiGateway/endpointInfo.js","step":"migrate"}
+{"ts":"2026-12-22T13:15:10.903Z","kind":"line","message":"planner: MIGRATE (low risk) — The file uses standard Promise chaining which is fully compatible with native Promises. BbPromise.resolve() can be replaced by Promise.resolve()."}
+{"ts":"2026-12-22T13:15:10.903Z","kind":"line","message":"Tirion is migrating lib/deploy/events/apiGateway/endpointInfo.js"}
+{"ts":"2026-12-22T13:15:27.656Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-22T13:15:27.719Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-22T13:15:27.721Z","kind":"step","file":"lib/deploy/events/apiGateway/endpointInfo.js","step":"inspect"}
+{"ts":"2026-12-22T13:15:27.721Z","kind":"line","message":"inspecting lib/deploy/events/apiGateway/endpointInfo.js"}
+{"ts":"2026-12-22T13:15:30.054Z","kind":"line","message":"tests passed, bluebird gone, only target changed: yes, proof 1/1 changed lines executed by tests"}
+{"ts":"2026-12-22T13:15:30.056Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-22T13:15:30.058Z","kind":"step","file":"lib/deploy/events/apiGateway/endpointInfo.js","step":"gate"}
+{"ts":"2026-12-22T13:15:30.058Z","kind":"line","message":"gatekeeper checking lib/deploy/events/apiGateway/endpointInfo.js"}
+{"ts":"2026-12-22T13:16:09.338Z","kind":"line","message":"PR #37 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=37)"}
+{"ts":"2026-12-22T13:16:09.343Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-22T13:16:09.348Z","kind":"step","file":"lib/deploy/events/apiGateway/endpointInfo.js","step":"repair"}
+{"ts":"2026-12-22T13:16:09.352Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-22T13:16:09.355Z","kind":"step","file":"lib/deploy/events/apiGateway/endpointInfo.js","step":"decide"}
+{"ts":"2026-12-22T13:16:09.355Z","kind":"line","message":"deciding fate of lib/deploy/events/apiGateway/endpointInfo.js"}
+{"ts":"2026-12-22T13:16:14.220Z","kind":"line","message":"MERGED PR #37 — proof 1/1 lines"}
+{"ts":"2026-12-22T13:16:14.257Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-22T13:16:14.258Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:16:14.259Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:16:14.260Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/methods.js (16 left)"}
+{"ts":"2026-12-22T13:16:14.261Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-22T13:16:14.263Z","kind":"step","file":"lib/deploy/events/apiGateway/methods.js","step":"read"}
+{"ts":"2026-12-22T13:16:14.263Z","kind":"line","message":"reading lib/deploy/events/apiGateway/methods.js"}
+{"ts":"2026-12-22T13:16:14.266Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-22T13:16:15.390Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-22T13:16:15.396Z","kind":"step","file":"lib/deploy/events/apiGateway/methods.js","step":"migrate"}
+{"ts":"2026-12-22T13:16:15.396Z","kind":"line","message":"planner: MIGRATE (low risk) — The only bluebird usage is 'BbPromise.resolve()' which is a direct mapping to 'Promise.resolve()'."}
+{"ts":"2026-12-22T13:16:15.397Z","kind":"line","message":"Tirion is migrating lib/deploy/events/apiGateway/methods.js"}
+{"ts":"2026-12-22T13:16:28.721Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-22T13:16:28.779Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-22T13:16:28.781Z","kind":"step","file":"lib/deploy/events/apiGateway/methods.js","step":"inspect"}
+{"ts":"2026-12-22T13:16:28.781Z","kind":"line","message":"inspecting lib/deploy/events/apiGateway/methods.js"}
+{"ts":"2026-12-22T13:16:31.139Z","kind":"line","message":"tests passed, bluebird gone, only target changed: yes, proof 1/1 changed lines executed by tests"}
+{"ts":"2026-12-22T13:16:31.142Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-22T13:16:31.145Z","kind":"step","file":"lib/deploy/events/apiGateway/methods.js","step":"gate"}
+{"ts":"2026-12-22T13:16:31.145Z","kind":"line","message":"gatekeeper checking lib/deploy/events/apiGateway/methods.js"}
+{"ts":"2026-12-22T13:17:10.333Z","kind":"line","message":"PR #38 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=38)"}
+{"ts":"2026-12-22T13:17:10.341Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-22T13:17:10.346Z","kind":"step","file":"lib/deploy/events/apiGateway/methods.js","step":"repair"}
+{"ts":"2026-12-22T13:17:10.351Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-22T13:17:10.353Z","kind":"step","file":"lib/deploy/events/apiGateway/methods.js","step":"decide"}
+{"ts":"2026-12-22T13:17:10.353Z","kind":"line","message":"deciding fate of lib/deploy/events/apiGateway/methods.js"}
+{"ts":"2026-12-22T13:17:15.364Z","kind":"line","message":"MERGED PR #38 — proof 1/1 lines"}
+{"ts":"2026-12-22T13:17:15.390Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-22T13:17:15.391Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:17:15.392Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:17:15.393Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/requestValidators.js (15 left)"}
+{"ts":"2026-12-22T13:17:15.394Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-22T13:17:15.395Z","kind":"step","file":"lib/deploy/events/apiGateway/requestValidators.js","step":"read"}
+{"ts":"2026-12-22T13:17:15.396Z","kind":"line","message":"reading lib/deploy/events/apiGateway/requestValidators.js"}
+{"ts":"2026-12-22T13:17:15.397Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-22T13:17:19.874Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-22T13:17:19.885Z","kind":"step","file":"lib/deploy/events/apiGateway/requestValidators.js","step":"migrate"}
+{"ts":"2026-12-22T13:17:19.886Z","kind":"line","message":"planner: MIGRATE (low risk) — The file only uses BbPromise.resolve() at the end of a synchronous method. No other Bluebird-specific features are present."}
+{"ts":"2026-12-22T13:17:19.886Z","kind":"line","message":"Tirion is migrating lib/deploy/events/apiGateway/requestValidators.js"}
+{"ts":"2026-12-22T13:17:31.317Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-22T13:17:31.372Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-22T13:17:31.374Z","kind":"step","file":"lib/deploy/events/apiGateway/requestValidators.js","step":"inspect"}
+{"ts":"2026-12-22T13:17:31.374Z","kind":"line","message":"inspecting lib/deploy/events/apiGateway/requestValidators.js"}
+{"ts":"2026-12-22T13:17:33.786Z","kind":"line","message":"tests passed, bluebird gone, only target changed: yes, proof 2/2 changed lines executed by tests"}
+{"ts":"2026-12-22T13:17:33.788Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-22T13:17:33.790Z","kind":"step","file":"lib/deploy/events/apiGateway/requestValidators.js","step":"gate"}
+{"ts":"2026-12-22T13:17:33.791Z","kind":"line","message":"gatekeeper checking lib/deploy/events/apiGateway/requestValidators.js"}
+{"ts":"2026-12-22T13:18:13.275Z","kind":"line","message":"PR #39 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=39)"}
+{"ts":"2026-12-22T13:18:13.288Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-22T13:18:13.293Z","kind":"step","file":"lib/deploy/events/apiGateway/requestValidators.js","step":"repair"}
+{"ts":"2026-12-22T13:18:13.297Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-22T13:18:13.300Z","kind":"step","file":"lib/deploy/events/apiGateway/requestValidators.js","step":"decide"}
+{"ts":"2026-12-22T13:18:13.300Z","kind":"line","message":"deciding fate of lib/deploy/events/apiGateway/requestValidators.js"}
+{"ts":"2026-12-22T13:18:17.924Z","kind":"line","message":"MERGED PR #39 — proof 2/2 lines"}
+{"ts":"2026-12-22T13:18:17.960Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-22T13:18:17.962Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:18:17.963Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:18:17.964Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/resources.js (14 left)"}
+{"ts":"2026-12-22T13:18:17.966Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-22T13:18:17.967Z","kind":"step","file":"lib/deploy/events/apiGateway/resources.js","step":"read"}
+{"ts":"2026-12-22T13:18:17.967Z","kind":"line","message":"reading lib/deploy/events/apiGateway/resources.js"}
+{"ts":"2026-12-22T13:18:17.970Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-22T13:18:38.751Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-22T13:18:38.757Z","kind":"step","file":"lib/deploy/events/apiGateway/resources.js","step":"migrate"}
+{"ts":"2026-12-22T13:18:38.758Z","kind":"line","message":"planner: MIGRATE (low risk) — The only usage of bluebird in this file is BbPromise.resolve(), which can be safely replaced by Promise.resolve()."}
+{"ts":"2026-12-22T13:18:38.758Z","kind":"line","message":"Tirion is migrating lib/deploy/events/apiGateway/resources.js"}
+{"ts":"2026-12-22T13:19:37.524Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-22T13:19:37.547Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-22T13:19:37.549Z","kind":"step","file":"lib/deploy/events/apiGateway/resources.js","step":"inspect"}
+{"ts":"2026-12-22T13:19:37.550Z","kind":"line","message":"inspecting lib/deploy/events/apiGateway/resources.js"}
+{"ts":"2026-12-22T13:19:39.980Z","kind":"line","message":"tests passed, bluebird gone, only target changed: yes, proof 1/1 changed lines executed by tests"}
+{"ts":"2026-12-22T13:19:39.982Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-22T13:19:39.984Z","kind":"step","file":"lib/deploy/events/apiGateway/resources.js","step":"gate"}
+{"ts":"2026-12-22T13:19:39.984Z","kind":"line","message":"gatekeeper checking lib/deploy/events/apiGateway/resources.js"}
+{"ts":"2026-12-22T13:20:20.839Z","kind":"line","message":"PR #40 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=40)"}
+{"ts":"2026-12-22T13:20:20.848Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-22T13:20:20.855Z","kind":"step","file":"lib/deploy/events/apiGateway/resources.js","step":"repair"}
+{"ts":"2026-12-22T13:20:20.861Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-22T13:20:20.865Z","kind":"step","file":"lib/deploy/events/apiGateway/resources.js","step":"decide"}
+{"ts":"2026-12-22T13:20:20.866Z","kind":"line","message":"deciding fate of lib/deploy/events/apiGateway/resources.js"}
+{"ts":"2026-12-22T13:20:25.862Z","kind":"line","message":"MERGED PR #40 — proof 1/1 lines"}
+{"ts":"2026-12-22T13:20:25.910Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-22T13:20:25.913Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:20:25.914Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:20:25.915Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/usagePlan.js (13 left)"}
+{"ts":"2026-12-22T13:20:25.917Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-22T13:20:25.918Z","kind":"step","file":"lib/deploy/events/apiGateway/usagePlan.js","step":"read"}
+{"ts":"2026-12-22T13:20:25.919Z","kind":"line","message":"reading lib/deploy/events/apiGateway/usagePlan.js"}
+{"ts":"2026-12-22T13:20:25.920Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-22T13:20:26.817Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-22T13:20:26.823Z","kind":"step","file":"lib/deploy/events/apiGateway/usagePlan.js","step":"migrate"}
+{"ts":"2026-12-22T13:20:26.823Z","kind":"line","message":"planner: SKIP (medium risk) — needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-22T13:20:26.826Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-22T13:20:26.830Z","kind":"step","file":"lib/deploy/events/apiGateway/usagePlan.js","step":"inspect"}
+{"ts":"2026-12-22T13:20:26.832Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-22T13:20:26.834Z","kind":"step","file":"lib/deploy/events/apiGateway/usagePlan.js","step":"gate"}
+{"ts":"2026-12-22T13:20:26.837Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-22T13:20:26.839Z","kind":"step","file":"lib/deploy/events/apiGateway/usagePlan.js","step":"repair"}
+{"ts":"2026-12-22T13:20:26.841Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-22T13:20:26.843Z","kind":"step","file":"lib/deploy/events/apiGateway/usagePlan.js","step":"decide"}
+{"ts":"2026-12-22T13:20:26.843Z","kind":"line","message":"deciding fate of lib/deploy/events/apiGateway/usagePlan.js"}
+{"ts":"2026-12-22T13:20:26.843Z","kind":"line","message":"SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-22T13:20:26.862Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-22T13:20:26.863Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:20:26.863Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:20:26.864Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/usagePlanKeys.js (12 left)"}
+{"ts":"2026-12-22T13:20:26.866Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-22T13:20:26.867Z","kind":"step","file":"lib/deploy/events/apiGateway/usagePlanKeys.js","step":"read"}
+{"ts":"2026-12-22T13:20:26.867Z","kind":"line","message":"reading lib/deploy/events/apiGateway/usagePlanKeys.js"}
+{"ts":"2026-12-22T13:20:26.869Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-22T13:20:28.077Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-22T13:20:28.085Z","kind":"step","file":"lib/deploy/events/apiGateway/usagePlanKeys.js","step":"migrate"}
+{"ts":"2026-12-22T13:20:28.085Z","kind":"line","message":"planner: MIGRATE (low risk) — The file only uses BbPromise.resolve() which can be replaced by Promise.resolve()."}
+{"ts":"2026-12-22T13:20:28.085Z","kind":"line","message":"Tirion is migrating lib/deploy/events/apiGateway/usagePlanKeys.js"}
+{"ts":"2026-12-22T13:21:02.127Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-22T13:21:02.147Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-22T13:21:02.149Z","kind":"step","file":"lib/deploy/events/apiGateway/usagePlanKeys.js","step":"inspect"}
+{"ts":"2026-12-22T13:21:02.149Z","kind":"line","message":"inspecting lib/deploy/events/apiGateway/usagePlanKeys.js"}
+{"ts":"2026-12-22T13:21:04.694Z","kind":"line","message":"tests passed, bluebird gone, only target changed: yes, proof 1/1 changed lines executed by tests"}
+{"ts":"2026-12-22T13:21:04.696Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-22T13:21:04.698Z","kind":"step","file":"lib/deploy/events/apiGateway/usagePlanKeys.js","step":"gate"}
+{"ts":"2026-12-22T13:21:04.698Z","kind":"line","message":"gatekeeper checking lib/deploy/events/apiGateway/usagePlanKeys.js"}
+{"ts":"2026-12-22T13:22:00.344Z","kind":"line","message":"PR #41 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=41)"}
+{"ts":"2026-12-22T13:22:00.358Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-22T13:22:00.363Z","kind":"step","file":"lib/deploy/events/apiGateway/usagePlanKeys.js","step":"repair"}
+{"ts":"2026-12-22T13:22:00.371Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-22T13:22:00.374Z","kind":"step","file":"lib/deploy/events/apiGateway/usagePlanKeys.js","step":"decide"}
+{"ts":"2026-12-22T13:22:00.375Z","kind":"line","message":"deciding fate of lib/deploy/events/apiGateway/usagePlanKeys.js"}
+{"ts":"2026-12-22T13:22:05.443Z","kind":"line","message":"MERGED PR #41 — proof 1/1 lines"}
+{"ts":"2026-12-22T13:22:05.514Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-22T13:22:05.515Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:22:05.516Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:22:05.517Z","kind":"line","message":"picked up lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js (11 left)"}
+{"ts":"2026-12-22T13:22:05.520Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-22T13:22:05.522Z","kind":"step","file":"lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js","step":"read"}
+{"ts":"2026-12-22T13:22:05.522Z","kind":"line","message":"reading lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js"}
+{"ts":"2026-12-22T13:22:05.524Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-22T13:22:08.841Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-22T13:22:08.846Z","kind":"step","file":"lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js","step":"migrate"}
+{"ts":"2026-12-22T13:22:08.847Z","kind":"line","message":"planner: MIGRATE (low risk) — The file uses Bluebird only for returning a resolved promise at the end of a synchronous operation. This is trivial to replace with Promise.resolve()."}
+{"ts":"2026-12-22T13:22:08.847Z","kind":"line","message":"Tirion is migrating lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js"}
+{"ts":"2026-12-22T13:22:40.587Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-22T13:22:40.666Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-22T13:22:40.668Z","kind":"step","file":"lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js","step":"inspect"}
+{"ts":"2026-12-22T13:22:40.668Z","kind":"line","message":"inspecting lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js"}
+{"ts":"2026-12-22T13:22:43.182Z","kind":"line","message":"tests passed, bluebird gone, only target changed: yes, proof 2/2 changed lines executed by tests"}
+{"ts":"2026-12-22T13:22:43.185Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-22T13:22:43.187Z","kind":"step","file":"lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js","step":"gate"}
+{"ts":"2026-12-22T13:22:43.187Z","kind":"line","message":"gatekeeper checking lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js"}
+{"ts":"2026-12-22T13:23:38.377Z","kind":"line","message":"PR #42 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=42)"}
+{"ts":"2026-12-22T13:23:38.394Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-22T13:23:38.400Z","kind":"step","file":"lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js","step":"repair"}
+{"ts":"2026-12-22T13:23:38.403Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-22T13:23:38.407Z","kind":"step","file":"lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js","step":"decide"}
+{"ts":"2026-12-22T13:23:38.407Z","kind":"line","message":"deciding fate of lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js"}
+{"ts":"2026-12-22T13:23:43.344Z","kind":"line","message":"MERGED PR #42 — proof 2/2 lines"}
+{"ts":"2026-12-22T13:23:43.421Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-22T13:23:43.423Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:23:43.424Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:23:43.425Z","kind":"line","message":"picked up lib/deploy/events/schedule/compileScheduledEvents.js (10 left)"}
+{"ts":"2026-12-22T13:23:43.427Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-22T13:23:43.429Z","kind":"step","file":"lib/deploy/events/schedule/compileScheduledEvents.js","step":"read"}
+{"ts":"2026-12-22T13:23:43.429Z","kind":"line","message":"reading lib/deploy/events/schedule/compileScheduledEvents.js"}
+{"ts":"2026-12-22T13:23:43.431Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-22T13:23:44.706Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-22T13:23:44.712Z","kind":"step","file":"lib/deploy/events/schedule/compileScheduledEvents.js","step":"migrate"}
+{"ts":"2026-12-22T13:23:44.712Z","kind":"line","message":"planner: MIGRATE (low risk) — The file imports bluebird but does not actually use any of its specific features (only a return of BbPromise.resolve() at the end). It is safe to switch to native Promise."}
+{"ts":"2026-12-22T13:23:44.712Z","kind":"line","message":"Tirion is migrating lib/deploy/events/schedule/compileScheduledEvents.js"}
+{"ts":"2026-12-22T13:25:24.488Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-22T13:25:24.563Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-22T13:25:24.565Z","kind":"step","file":"lib/deploy/events/schedule/compileScheduledEvents.js","step":"inspect"}
+{"ts":"2026-12-22T13:25:24.566Z","kind":"line","message":"inspecting lib/deploy/events/schedule/compileScheduledEvents.js"}
+{"ts":"2026-12-22T13:25:27.015Z","kind":"line","message":"tests passed, bluebird gone, only target changed: yes, proof 1/1 changed lines executed by tests"}
+{"ts":"2026-12-22T13:25:27.018Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-22T13:25:27.020Z","kind":"step","file":"lib/deploy/events/schedule/compileScheduledEvents.js","step":"gate"}
+{"ts":"2026-12-22T13:25:27.020Z","kind":"line","message":"gatekeeper checking lib/deploy/events/schedule/compileScheduledEvents.js"}
+{"ts":"2026-12-22T13:26:08.349Z","kind":"line","message":"PR #43 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=43)"}
+{"ts":"2026-12-22T13:26:08.361Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-22T13:26:08.367Z","kind":"step","file":"lib/deploy/events/schedule/compileScheduledEvents.js","step":"repair"}
+{"ts":"2026-12-22T13:26:08.372Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-22T13:26:08.375Z","kind":"step","file":"lib/deploy/events/schedule/compileScheduledEvents.js","step":"decide"}
+{"ts":"2026-12-22T13:26:08.375Z","kind":"line","message":"deciding fate of lib/deploy/events/schedule/compileScheduledEvents.js"}
+{"ts":"2026-12-22T13:26:13.291Z","kind":"line","message":"MERGED PR #43 — proof 1/1 lines"}
+{"ts":"2026-12-22T13:26:13.346Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-22T13:26:13.348Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:26:13.350Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:26:13.351Z","kind":"line","message":"picked up lib/deploy/stepFunctions/compileActivities.js (9 left)"}
+{"ts":"2026-12-22T13:26:13.353Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-22T13:26:13.355Z","kind":"step","file":"lib/deploy/stepFunctions/compileActivities.js","step":"read"}
+{"ts":"2026-12-22T13:26:13.355Z","kind":"line","message":"reading lib/deploy/stepFunctions/compileActivities.js"}
+{"ts":"2026-12-22T13:26:13.357Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-22T13:26:14.433Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-22T13:26:14.442Z","kind":"step","file":"lib/deploy/stepFunctions/compileActivities.js","step":"migrate"}
+{"ts":"2026-12-22T13:26:14.443Z","kind":"line","message":"planner: MIGRATE (low risk) — The file uses BbPromise only for a redundant Promise.resolve() at the end of a synchronous iteration."}
+{"ts":"2026-12-22T13:26:14.443Z","kind":"line","message":"Tirion is migrating lib/deploy/stepFunctions/compileActivities.js"}
+{"ts":"2026-12-22T13:26:32.031Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-22T13:26:32.052Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-22T13:26:32.054Z","kind":"step","file":"lib/deploy/stepFunctions/compileActivities.js","step":"inspect"}
+{"ts":"2026-12-22T13:26:32.055Z","kind":"line","message":"inspecting lib/deploy/stepFunctions/compileActivities.js"}
+{"ts":"2026-12-22T13:26:34.221Z","kind":"line","message":"tests passed, bluebird gone, only target changed: yes, proof 1/1 changed lines executed by tests"}
+{"ts":"2026-12-22T13:26:34.223Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-22T13:26:34.225Z","kind":"step","file":"lib/deploy/stepFunctions/compileActivities.js","step":"gate"}
+{"ts":"2026-12-22T13:26:34.225Z","kind":"line","message":"gatekeeper checking lib/deploy/stepFunctions/compileActivities.js"}
+{"ts":"2026-12-22T13:27:13.629Z","kind":"line","message":"PR #44 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=44)"}
+{"ts":"2026-12-22T13:27:13.641Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-22T13:27:13.648Z","kind":"step","file":"lib/deploy/stepFunctions/compileActivities.js","step":"repair"}
+{"ts":"2026-12-22T13:27:13.653Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-22T13:27:13.657Z","kind":"step","file":"lib/deploy/stepFunctions/compileActivities.js","step":"decide"}
+{"ts":"2026-12-22T13:27:13.657Z","kind":"line","message":"deciding fate of lib/deploy/stepFunctions/compileActivities.js"}
+{"ts":"2026-12-22T13:27:18.550Z","kind":"line","message":"MERGED PR #44 — proof 1/1 lines"}
+{"ts":"2026-12-22T13:27:18.588Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-22T13:27:18.590Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:27:18.591Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:27:18.591Z","kind":"line","message":"picked up lib/deploy/stepFunctions/compileAlarms.js (8 left)"}
+{"ts":"2026-12-22T13:27:18.593Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-22T13:27:18.595Z","kind":"step","file":"lib/deploy/stepFunctions/compileAlarms.js","step":"read"}
+{"ts":"2026-12-22T13:27:18.595Z","kind":"line","message":"reading lib/deploy/stepFunctions/compileAlarms.js"}
+{"ts":"2026-12-22T13:27:18.597Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-22T13:27:27.054Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-22T13:27:27.064Z","kind":"step","file":"lib/deploy/stepFunctions/compileAlarms.js","step":"migrate"}
+{"ts":"2026-12-22T13:27:27.064Z","kind":"line","message":"planner: MIGRATE (low risk) — The file uses BbPromise only for BbPromise.resolve(), which is a trivial replacement. No complex bluebird-specific APIs are in use."}
+{"ts":"2026-12-22T13:27:27.064Z","kind":"line","message":"Tirion is migrating lib/deploy/stepFunctions/compileAlarms.js"}
+{"ts":"2026-12-22T13:27:55.789Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-22T13:27:55.853Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-22T13:27:55.856Z","kind":"step","file":"lib/deploy/stepFunctions/compileAlarms.js","step":"inspect"}
+{"ts":"2026-12-22T13:27:55.856Z","kind":"line","message":"inspecting lib/deploy/stepFunctions/compileAlarms.js"}
+{"ts":"2026-12-22T13:27:58.316Z","kind":"line","message":"tests passed, bluebird gone, only target changed: yes, proof 1/1 changed lines executed by tests"}
+{"ts":"2026-12-22T13:27:58.319Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-22T13:27:58.321Z","kind":"step","file":"lib/deploy/stepFunctions/compileAlarms.js","step":"gate"}
+{"ts":"2026-12-22T13:27:58.321Z","kind":"line","message":"gatekeeper checking lib/deploy/stepFunctions/compileAlarms.js"}
+{"ts":"2026-12-22T13:28:53.751Z","kind":"line","message":"PR #45 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=45)"}
+{"ts":"2026-12-22T13:28:53.762Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-22T13:28:53.767Z","kind":"step","file":"lib/deploy/stepFunctions/compileAlarms.js","step":"repair"}
+{"ts":"2026-12-22T13:28:53.772Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-22T13:28:53.775Z","kind":"step","file":"lib/deploy/stepFunctions/compileAlarms.js","step":"decide"}
+{"ts":"2026-12-22T13:28:53.775Z","kind":"line","message":"deciding fate of lib/deploy/stepFunctions/compileAlarms.js"}
+{"ts":"2026-12-22T13:28:58.747Z","kind":"line","message":"MERGED PR #45 — proof 1/1 lines"}
+{"ts":"2026-12-22T13:28:58.790Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-22T13:28:58.792Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:28:58.793Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:28:58.794Z","kind":"line","message":"picked up lib/deploy/stepFunctions/compileIamRole.js (7 left)"}
+{"ts":"2026-12-22T13:28:58.796Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-22T13:28:58.797Z","kind":"step","file":"lib/deploy/stepFunctions/compileIamRole.js","step":"read"}
+{"ts":"2026-12-22T13:28:58.797Z","kind":"line","message":"reading lib/deploy/stepFunctions/compileIamRole.js"}
+{"ts":"2026-12-22T13:28:58.799Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-22T13:28:59.835Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-22T13:28:59.844Z","kind":"step","file":"lib/deploy/stepFunctions/compileIamRole.js","step":"migrate"}
+{"ts":"2026-12-22T13:28:59.844Z","kind":"line","message":"planner: SKIP (high risk) — uses _.chain — needs a human rewrite"}
+{"ts":"2026-12-22T13:28:59.850Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-22T13:28:59.853Z","kind":"step","file":"lib/deploy/stepFunctions/compileIamRole.js","step":"inspect"}
+{"ts":"2026-12-22T13:28:59.855Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-22T13:28:59.858Z","kind":"step","file":"lib/deploy/stepFunctions/compileIamRole.js","step":"gate"}
+{"ts":"2026-12-22T13:28:59.861Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-22T13:28:59.863Z","kind":"step","file":"lib/deploy/stepFunctions/compileIamRole.js","step":"repair"}
+{"ts":"2026-12-22T13:28:59.865Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-22T13:28:59.868Z","kind":"step","file":"lib/deploy/stepFunctions/compileIamRole.js","step":"decide"}
+{"ts":"2026-12-22T13:28:59.868Z","kind":"line","message":"deciding fate of lib/deploy/stepFunctions/compileIamRole.js"}
+{"ts":"2026-12-22T13:28:59.869Z","kind":"line","message":"SKIPPED: uses _.chain — needs a human rewrite"}
+{"ts":"2026-12-22T13:28:59.889Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-22T13:28:59.890Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:28:59.890Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:28:59.891Z","kind":"line","message":"picked up lib/deploy/stepFunctions/compileNotifications.js (6 left)"}
+{"ts":"2026-12-22T13:28:59.892Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-22T13:28:59.893Z","kind":"step","file":"lib/deploy/stepFunctions/compileNotifications.js","step":"read"}
+{"ts":"2026-12-22T13:28:59.893Z","kind":"line","message":"reading lib/deploy/stepFunctions/compileNotifications.js"}
+{"ts":"2026-12-22T13:28:59.895Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-22T13:29:01.060Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-22T13:29:01.068Z","kind":"step","file":"lib/deploy/stepFunctions/compileNotifications.js","step":"migrate"}
+{"ts":"2026-12-22T13:29:01.069Z","kind":"line","message":"planner: MIGRATE (low risk) — The file imports 'bluebird' but only uses it to return a resolved promise at the end of the compileNotifications function. No other bluebird-specific features are utilized."}
+{"ts":"2026-12-22T13:29:01.069Z","kind":"line","message":"Tirion is migrating lib/deploy/stepFunctions/compileNotifications.js"}
+{"ts":"2026-12-22T13:31:05.853Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-22T13:31:05.980Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-22T13:31:05.983Z","kind":"step","file":"lib/deploy/stepFunctions/compileNotifications.js","step":"inspect"}
+{"ts":"2026-12-22T13:31:05.983Z","kind":"line","message":"inspecting lib/deploy/stepFunctions/compileNotifications.js"}
+{"ts":"2026-12-22T13:31:08.532Z","kind":"line","message":"tests passed, bluebird gone, only target changed: yes, proof 1/1 changed lines executed by tests"}
+{"ts":"2026-12-22T13:31:08.534Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-22T13:31:08.537Z","kind":"step","file":"lib/deploy/stepFunctions/compileNotifications.js","step":"gate"}
+{"ts":"2026-12-22T13:31:08.537Z","kind":"line","message":"gatekeeper checking lib/deploy/stepFunctions/compileNotifications.js"}
+{"ts":"2026-12-22T13:31:47.550Z","kind":"line","message":"PR #46 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=46)"}
+{"ts":"2026-12-22T13:31:47.562Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-22T13:31:47.567Z","kind":"step","file":"lib/deploy/stepFunctions/compileNotifications.js","step":"repair"}
+{"ts":"2026-12-22T13:31:47.571Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-22T13:31:47.575Z","kind":"step","file":"lib/deploy/stepFunctions/compileNotifications.js","step":"decide"}
+{"ts":"2026-12-22T13:31:47.575Z","kind":"line","message":"deciding fate of lib/deploy/stepFunctions/compileNotifications.js"}
+{"ts":"2026-12-22T13:31:53.028Z","kind":"line","message":"MERGED PR #46 — proof 1/1 lines"}
+{"ts":"2026-12-22T13:31:53.073Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-22T13:31:53.075Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:31:53.078Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:31:53.079Z","kind":"line","message":"picked up lib/deploy/stepFunctions/compileStateMachines.js (5 left)"}
+{"ts":"2026-12-22T13:31:53.080Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-22T13:31:53.082Z","kind":"step","file":"lib/deploy/stepFunctions/compileStateMachines.js","step":"read"}
+{"ts":"2026-12-22T13:31:53.082Z","kind":"line","message":"reading lib/deploy/stepFunctions/compileStateMachines.js"}
+{"ts":"2026-12-22T13:31:53.085Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-22T13:31:54.599Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-22T13:31:54.603Z","kind":"step","file":"lib/deploy/stepFunctions/compileStateMachines.js","step":"migrate"}
+{"ts":"2026-12-22T13:31:54.603Z","kind":"line","message":"planner: MIGRATE (low risk) — The file uses `BbPromise` only for the final return value. There are no other Bluebird-specific methods used."}
+{"ts":"2026-12-22T13:31:54.604Z","kind":"line","message":"Tirion is migrating lib/deploy/stepFunctions/compileStateMachines.js"}
+{"ts":"2026-12-22T13:35:34.587Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-22T13:35:34.660Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-22T13:35:34.662Z","kind":"step","file":"lib/deploy/stepFunctions/compileStateMachines.js","step":"inspect"}
+{"ts":"2026-12-22T13:35:34.663Z","kind":"line","message":"inspecting lib/deploy/stepFunctions/compileStateMachines.js"}
+{"ts":"2026-12-22T13:35:36.823Z","kind":"line","message":"tests passed, bluebird gone, only target changed: yes, proof 2/2 changed lines executed by tests"}
+{"ts":"2026-12-22T13:35:36.827Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-22T13:35:36.829Z","kind":"step","file":"lib/deploy/stepFunctions/compileStateMachines.js","step":"gate"}
+{"ts":"2026-12-22T13:35:36.829Z","kind":"line","message":"gatekeeper checking lib/deploy/stepFunctions/compileStateMachines.js"}
+{"ts":"2026-12-22T13:36:32.481Z","kind":"line","message":"PR #47 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=47)"}
+{"ts":"2026-12-22T13:36:32.494Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-22T13:36:32.501Z","kind":"step","file":"lib/deploy/stepFunctions/compileStateMachines.js","step":"repair"}
+{"ts":"2026-12-22T13:36:32.506Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-22T13:36:32.511Z","kind":"step","file":"lib/deploy/stepFunctions/compileStateMachines.js","step":"decide"}
+{"ts":"2026-12-22T13:36:32.511Z","kind":"line","message":"deciding fate of lib/deploy/stepFunctions/compileStateMachines.js"}
+{"ts":"2026-12-22T13:36:37.732Z","kind":"line","message":"MERGED PR #47 — proof 2/2 lines"}
+{"ts":"2026-12-22T13:36:37.804Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-22T13:36:37.807Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:36:37.810Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:36:37.812Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/iamRole.js (4 left)"}
+{"ts":"2026-12-22T13:36:37.819Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-22T13:36:37.821Z","kind":"step","file":"lib/deploy/events/apiGateway/iamRole.js","step":"read"}
+{"ts":"2026-12-22T13:36:37.821Z","kind":"line","message":"reading lib/deploy/events/apiGateway/iamRole.js"}
+{"ts":"2026-12-22T13:36:37.823Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-22T13:38:38.937Z","kind":"line","message":"checkpoint: done [input,read] next []"}
+{"ts":"2026-12-22T13:38:38.939Z","kind":"line","message":"lib/deploy/events/apiGateway/iamRole.js: plan step failed — Model stream stalled: Model provider google:gemini-3.1-flash-lite sent no first byte of its streamed answer within 60 s (firstByteTimeoutMs; 2 attempts, each stalled). Send the turn again, or pick ano"}
+{"ts":"2026-12-22T13:38:38.941Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/lambdaPermissions.js (3 left)"}
+{"ts":"2026-12-22T13:38:38.943Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-22T13:38:38.947Z","kind":"step","file":"lib/deploy/events/apiGateway/lambdaPermissions.js","step":"read"}
+{"ts":"2026-12-22T13:38:38.947Z","kind":"line","message":"reading lib/deploy/events/apiGateway/lambdaPermissions.js"}
+{"ts":"2026-12-22T13:38:38.949Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-22T13:38:40.143Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-22T13:38:40.150Z","kind":"step","file":"lib/deploy/events/apiGateway/lambdaPermissions.js","step":"migrate"}
+{"ts":"2026-12-22T13:38:40.150Z","kind":"line","message":"planner: MIGRATE (low risk) — Bluebird usage is limited to BbPromise.resolve(), which maps directly to Promise.resolve(). No complex Bluebird features are used."}
+{"ts":"2026-12-22T13:38:40.150Z","kind":"line","message":"Tirion is migrating lib/deploy/events/apiGateway/lambdaPermissions.js"}
+{"ts":"2026-12-22T13:39:28.581Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-22T13:39:28.647Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-22T13:39:28.649Z","kind":"step","file":"lib/deploy/events/apiGateway/lambdaPermissions.js","step":"inspect"}
+{"ts":"2026-12-22T13:39:28.649Z","kind":"line","message":"inspecting lib/deploy/events/apiGateway/lambdaPermissions.js"}
+{"ts":"2026-12-22T13:39:31.178Z","kind":"line","message":"tests passed, bluebird gone, only target changed: yes, proof 2/2 changed lines executed by tests"}
+{"ts":"2026-12-22T13:39:31.181Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-22T13:39:31.183Z","kind":"step","file":"lib/deploy/events/apiGateway/lambdaPermissions.js","step":"gate"}
+{"ts":"2026-12-22T13:39:31.183Z","kind":"line","message":"gatekeeper checking lib/deploy/events/apiGateway/lambdaPermissions.js"}
+{"ts":"2026-12-22T13:40:12.334Z","kind":"line","message":"PR #48 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=48)"}
+{"ts":"2026-12-22T13:40:12.349Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-22T13:40:12.354Z","kind":"step","file":"lib/deploy/events/apiGateway/lambdaPermissions.js","step":"repair"}
+{"ts":"2026-12-22T13:40:12.358Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-22T13:40:12.361Z","kind":"step","file":"lib/deploy/events/apiGateway/lambdaPermissions.js","step":"decide"}
+{"ts":"2026-12-22T13:40:12.362Z","kind":"line","message":"deciding fate of lib/deploy/events/apiGateway/lambdaPermissions.js"}
+{"ts":"2026-12-22T13:40:17.709Z","kind":"line","message":"MERGED PR #48 — proof 2/2 lines"}
+{"ts":"2026-12-22T13:40:17.759Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-22T13:40:17.760Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:40:17.761Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:40:17.762Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/restApi.js (2 left)"}
+{"ts":"2026-12-22T13:40:17.764Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-22T13:40:17.765Z","kind":"step","file":"lib/deploy/events/apiGateway/restApi.js","step":"read"}
+{"ts":"2026-12-22T13:40:17.765Z","kind":"line","message":"reading lib/deploy/events/apiGateway/restApi.js"}
+{"ts":"2026-12-22T13:40:17.767Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-22T13:40:18.969Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-22T13:40:18.973Z","kind":"step","file":"lib/deploy/events/apiGateway/restApi.js","step":"migrate"}
+{"ts":"2026-12-22T13:40:18.974Z","kind":"line","message":"planner: MIGRATE (low risk) — The file uses standard Bluebird promise resolution methods and does not rely on complex Bluebird-specific chainable APIs (like .bind or .tap). The usage of deepMerge is already imported from a local utility, not lodash."}
+{"ts":"2026-12-22T13:40:18.974Z","kind":"line","message":"Tirion is migrating lib/deploy/events/apiGateway/restApi.js"}
+{"ts":"2026-12-22T13:40:42.431Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-22T13:40:42.451Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-22T13:40:42.453Z","kind":"step","file":"lib/deploy/events/apiGateway/restApi.js","step":"inspect"}
+{"ts":"2026-12-22T13:40:42.454Z","kind":"line","message":"inspecting lib/deploy/events/apiGateway/restApi.js"}
+{"ts":"2026-12-22T13:40:44.903Z","kind":"line","message":"tests passed, bluebird gone, only target changed: yes, proof 2/2 changed lines executed by tests"}
+{"ts":"2026-12-22T13:40:44.905Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-22T13:40:44.907Z","kind":"step","file":"lib/deploy/events/apiGateway/restApi.js","step":"gate"}
+{"ts":"2026-12-22T13:40:44.907Z","kind":"line","message":"gatekeeper checking lib/deploy/events/apiGateway/restApi.js"}
+{"ts":"2026-12-22T13:41:26.267Z","kind":"line","message":"PR #49 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=49)"}
+{"ts":"2026-12-22T13:41:26.282Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-22T13:41:26.286Z","kind":"step","file":"lib/deploy/events/apiGateway/restApi.js","step":"repair"}
+{"ts":"2026-12-22T13:41:26.291Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-22T13:41:26.294Z","kind":"step","file":"lib/deploy/events/apiGateway/restApi.js","step":"decide"}
+{"ts":"2026-12-22T13:41:26.295Z","kind":"line","message":"deciding fate of lib/deploy/events/apiGateway/restApi.js"}
+{"ts":"2026-12-22T13:41:31.606Z","kind":"line","message":"MERGED PR #49 — proof 2/2 lines"}
+{"ts":"2026-12-22T13:41:31.653Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-22T13:41:31.655Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:41:31.657Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:41:31.658Z","kind":"line","message":"picked up lib/invoke/invoke.js (1 left)"}
+{"ts":"2026-12-22T13:41:31.659Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-22T13:41:31.661Z","kind":"step","file":"lib/invoke/invoke.js","step":"read"}
+{"ts":"2026-12-22T13:41:31.661Z","kind":"line","message":"reading lib/invoke/invoke.js"}
+{"ts":"2026-12-22T13:41:31.663Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-22T13:41:33.090Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-22T13:41:33.099Z","kind":"step","file":"lib/invoke/invoke.js","step":"migrate"}
+{"ts":"2026-12-22T13:41:33.100Z","kind":"line","message":"planner: MIGRATE (low risk) — The file uses standard Promise patterns (resolve/reject, constructor) which map directly to native Promise equivalents without the need for complex refactoring."}
+{"ts":"2026-12-22T13:41:33.100Z","kind":"line","message":"Tirion is migrating lib/invoke/invoke.js"}
+{"ts":"2026-12-22T13:42:02.908Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-22T13:42:02.968Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-22T13:42:02.970Z","kind":"step","file":"lib/invoke/invoke.js","step":"inspect"}
+{"ts":"2026-12-22T13:42:02.970Z","kind":"line","message":"inspecting lib/invoke/invoke.js"}
+{"ts":"2026-12-22T13:42:05.060Z","kind":"line","message":"tests passed, bluebird gone, only target changed: yes, proof 5/5 changed lines executed by tests"}
+{"ts":"2026-12-22T13:42:05.062Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-22T13:42:05.064Z","kind":"step","file":"lib/invoke/invoke.js","step":"gate"}
+{"ts":"2026-12-22T13:42:05.064Z","kind":"line","message":"gatekeeper checking lib/invoke/invoke.js"}
+{"ts":"2026-12-22T13:43:00.693Z","kind":"line","message":"PR #50 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=50)"}
+{"ts":"2026-12-22T13:43:00.710Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-22T13:43:00.716Z","kind":"step","file":"lib/invoke/invoke.js","step":"repair"}
+{"ts":"2026-12-22T13:43:00.720Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-22T13:43:00.723Z","kind":"step","file":"lib/invoke/invoke.js","step":"decide"}
+{"ts":"2026-12-22T13:43:00.723Z","kind":"line","message":"deciding fate of lib/invoke/invoke.js"}
+{"ts":"2026-12-22T13:43:05.811Z","kind":"line","message":"MERGED PR #50 — proof 5/5 lines"}
+{"ts":"2026-12-22T13:43:05.863Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-22T13:43:05.864Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:43:05.865Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:43:05.866Z","kind":"line","message":"picked up lib/index.js (0 left)"}
+{"ts":"2026-12-22T13:43:05.867Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-22T13:43:05.869Z","kind":"step","file":"lib/index.js","step":"read"}
+{"ts":"2026-12-22T13:43:05.869Z","kind":"line","message":"reading lib/index.js"}
+{"ts":"2026-12-22T13:43:05.871Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-22T13:43:07.964Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-22T13:43:07.974Z","kind":"step","file":"lib/index.js","step":"migrate"}
+{"ts":"2026-12-22T13:43:07.974Z","kind":"line","message":"planner: MIGRATE (medium risk) — The file relies heavily on `BbPromise.bind(this)` to maintain execution context across promise chains. This requires refactoring into native Promise chains using arrow functions or explicit `this` binding to preserve the context correctly."}
+{"ts":"2026-12-22T13:43:07.974Z","kind":"line","message":"Tirion is migrating lib/index.js"}
+{"ts":"2026-12-22T13:44:30.186Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-22T13:44:30.290Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-22T13:44:30.292Z","kind":"step","file":"lib/index.js","step":"inspect"}
+{"ts":"2026-12-22T13:44:30.292Z","kind":"line","message":"inspecting lib/index.js"}
+{"ts":"2026-12-22T13:44:30.315Z","kind":"line","message":"tests FAILED, bluebird still there, only target changed: no, proof 0/0 changed lines executed by tests"}
+{"ts":"2026-12-22T13:44:30.317Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-22T13:44:30.320Z","kind":"step","file":"lib/index.js","step":"gate"}
+{"ts":"2026-12-22T13:44:30.322Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-22T13:44:30.324Z","kind":"step","file":"lib/index.js","step":"repair"}
+{"ts":"2026-12-22T13:44:30.324Z","kind":"line","message":"repairing with 1 Sonar issues / test output","file":"lib/index.js"}
+{"ts":"2026-12-22T13:47:07.741Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-22T13:47:07.745Z","kind":"step","file":"lib/index.js","step":"decide"}
+{"ts":"2026-12-22T13:47:07.745Z","kind":"line","message":"deciding fate of lib/index.js"}
+{"ts":"2026-12-22T13:47:07.746Z","kind":"line","message":"REFUSED: Sonar checks failed:\n\nIssues:\n"}
+{"ts":"2026-12-22T13:47:07.771Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-22T13:47:07.773Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:47:07.775Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:47:07.781Z","kind":"line","message":"patrol: all quiet — 18 merged, 1 refused, 2 skipped"}
+{"ts":"2026-12-22T13:48:04.698Z","kind":"line","message":"stopped by signal — progress is saved, next start resumes"}
+{"ts":"2026-12-22T13:48:16.157Z","kind":"line","message":"generated morning report (markdown, HTML)"}
+{"ts":"2026-12-22T13:49:53.659Z","kind":"line","message":"generated morning report (markdown, HTML)"}

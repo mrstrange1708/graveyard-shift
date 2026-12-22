@@ -50,7 +50,8 @@ export function collectFacts({ ledger, eventsFile, logFile, subject = 'lodash' }
   const shiftEvents = lastShiftStartIndex >= 0 ? events.slice(lastShiftStartIndex) : events;
 
   const decisions = collectDecisions(shiftEvents, items);
-  const stillUsing = lastStillUsing(shiftEvents);
+  // a fresh shift's ledger lists every file that still used the old API at clock-in, so what is not merged is still on it
+  const stillUsing = files.length ? files.filter(f => items[f].status !== 'merged').length : lastStillUsing(shiftEvents);
 
   if (shiftEvents.length > 0 && shiftEvents[0].kind === 'shift.start') {
     clockIn = shiftEvents[0].ts;

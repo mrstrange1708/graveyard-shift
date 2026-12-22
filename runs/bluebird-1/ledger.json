@@ -1,0 +1,337 @@
+{
+  "night": "",
+  "startedAt": "2026-12-22T13:10:06.024Z",
+  "items": {
+    "lib/deploy/events/apiGateway/apiKeys.js": {
+      "status": "merged",
+      "attempts": 1,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/33",
+      "prNumber": 33,
+      "reason": "",
+      "startedAt": "2026-12-22T13:10:09.497Z",
+      "finishedAt": 1797945081249,
+      "durationMs": 71793,
+      "calls": 1,
+      "functions": [
+        "resolve"
+      ],
+      "updatedAt": "2026-12-22T13:11:21.290Z"
+    },
+    "lib/deploy/events/apiGateway/authorizers.js": {
+      "status": "merged",
+      "attempts": 1,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/34",
+      "prNumber": 34,
+      "reason": "",
+      "startedAt": "2026-12-22T13:11:48.807Z",
+      "finishedAt": 1797945175313,
+      "durationMs": 66539,
+      "calls": 1,
+      "functions": [
+        "resolve"
+      ],
+      "updatedAt": "2026-12-22T13:12:55.346Z"
+    },
+    "lib/deploy/events/apiGateway/cors.js": {
+      "status": "merged",
+      "attempts": 1,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/35",
+      "prNumber": 35,
+      "reason": "",
+      "startedAt": "2026-12-22T13:12:55.346Z",
+      "finishedAt": 1797945234140,
+      "durationMs": 58827,
+      "calls": 1,
+      "functions": [
+        "resolve"
+      ],
+      "updatedAt": "2026-12-22T13:13:54.173Z"
+    },
+    "lib/deploy/events/apiGateway/deployment.js": {
+      "status": "merged",
+      "attempts": 1,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/36",
+      "prNumber": 36,
+      "reason": "",
+      "startedAt": "2026-12-22T13:13:54.173Z",
+      "finishedAt": 1797945309915,
+      "durationMs": 75774,
+      "calls": 1,
+      "functions": [
+        "resolve"
+      ],
+      "updatedAt": "2026-12-22T13:15:09.947Z"
+    },
+    "lib/deploy/events/apiGateway/endpointInfo.js": {
+      "status": "merged",
+      "attempts": 1,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/37",
+      "prNumber": 37,
+      "reason": "",
+      "startedAt": "2026-12-22T13:15:09.947Z",
+      "finishedAt": 1797945374219,
+      "durationMs": 64312,
+      "calls": 1,
+      "functions": [
+        "resolve"
+      ],
+      "updatedAt": "2026-12-22T13:16:14.259Z"
+    },
+    "lib/deploy/events/apiGateway/methods.js": {
+      "status": "merged",
+      "attempts": 1,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/38",
+      "prNumber": 38,
+      "reason": "",
+      "startedAt": "2026-12-22T13:16:14.259Z",
+      "finishedAt": 1797945435362,
+      "durationMs": 61134,
+      "calls": 1,
+      "functions": [
+        "resolve"
+      ],
+      "updatedAt": "2026-12-22T13:17:15.393Z"
+    },
+    "lib/deploy/events/apiGateway/requestValidators.js": {
+      "status": "merged",
+      "attempts": 1,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/39",
+      "prNumber": 39,
+      "reason": "",
+      "startedAt": "2026-12-22T13:17:15.393Z",
+      "finishedAt": 1797945497922,
+      "durationMs": 62570,
+      "calls": 1,
+      "functions": [
+        "resolve"
+      ],
+      "updatedAt": "2026-12-22T13:18:17.963Z"
+    },
+    "lib/deploy/events/apiGateway/resources.js": {
+      "status": "merged",
+      "attempts": 1,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/40",
+      "prNumber": 40,
+      "reason": "",
+      "startedAt": "2026-12-22T13:18:17.964Z",
+      "finishedAt": 1797945625859,
+      "durationMs": 127951,
+      "calls": 1,
+      "functions": [
+        "resolve"
+      ],
+      "updatedAt": "2026-12-22T13:20:25.915Z"
+    },
+    "lib/deploy/events/apiGateway/usagePlan.js": {
+      "status": "skipped",
+      "attempts": 1,
+      "prUrl": "",
+      "prNumber": null,
+      "reason": "needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it",
+      "startedAt": "2026-12-22T13:20:25.915Z",
+      "finishedAt": 1797945626843,
+      "durationMs": 948,
+      "calls": 1,
+      "functions": [
+        "resolve"
+      ],
+      "updatedAt": "2026-12-22T13:20:26.863Z"
+    },
+    "lib/deploy/events/apiGateway/usagePlanKeys.js": {
+      "status": "merged",
+      "attempts": 1,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/41",
+      "prNumber": 41,
+      "reason": "",
+      "startedAt": "2026-12-22T13:20:26.864Z",
+      "finishedAt": 1797945725438,
+      "durationMs": 98652,
+      "calls": 1,
+      "functions": [
+        "resolve"
+      ],
+      "updatedAt": "2026-12-22T13:22:05.516Z"
+    },
+    "lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js": {
+      "status": "merged",
+      "attempts": 1,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/42",
+      "prNumber": 42,
+      "reason": "",
+      "startedAt": "2026-12-22T13:22:05.517Z",
+      "finishedAt": 1797945823340,
+      "durationMs": 97907,
+      "calls": 1,
+      "functions": [
+        "resolve"
+      ],
+      "updatedAt": "2026-12-22T13:23:43.424Z"
+    },
+    "lib/deploy/events/schedule/compileScheduledEvents.js": {
+      "status": "merged",
+      "attempts": 1,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/43",
+      "prNumber": 43,
+      "reason": "",
+      "startedAt": "2026-12-22T13:23:43.425Z",
+      "finishedAt": 1797945973287,
+      "durationMs": 149925,
+      "calls": 1,
+      "functions": [
+        "resolve"
+      ],
+      "updatedAt": "2026-12-22T13:26:13.350Z"
+    },
+    "lib/deploy/stepFunctions/compileActivities.js": {
+      "status": "merged",
+      "attempts": 1,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/44",
+      "prNumber": 44,
+      "reason": "",
+      "startedAt": "2026-12-22T13:26:13.351Z",
+      "finishedAt": 1797946038549,
+      "durationMs": 65240,
+      "calls": 1,
+      "functions": [
+        "resolve"
+      ],
+      "updatedAt": "2026-12-22T13:27:18.591Z"
+    },
+    "lib/deploy/stepFunctions/compileAlarms.js": {
+      "status": "merged",
+      "attempts": 1,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/45",
+      "prNumber": 45,
+      "reason": "",
+      "startedAt": "2026-12-22T13:27:18.591Z",
+      "finishedAt": 1797946138743,
+      "durationMs": 100202,
+      "calls": 1,
+      "functions": [
+        "resolve"
+      ],
+      "updatedAt": "2026-12-22T13:28:58.793Z"
+    },
+    "lib/deploy/stepFunctions/compileIamRole.js": {
+      "status": "skipped",
+      "attempts": 1,
+      "prUrl": "",
+      "prNumber": null,
+      "reason": "uses _.chain — needs a human rewrite",
+      "startedAt": "2026-12-22T13:28:58.793Z",
+      "finishedAt": 1797946139868,
+      "durationMs": 1097,
+      "calls": 1,
+      "functions": [
+        "resolve"
+      ],
+      "updatedAt": "2026-12-22T13:28:59.890Z"
+    },
+    "lib/deploy/stepFunctions/compileNotifications.js": {
+      "status": "merged",
+      "attempts": 1,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/46",
+      "prNumber": 46,
+      "reason": "",
+      "startedAt": "2026-12-22T13:28:59.891Z",
+      "finishedAt": 1797946313026,
+      "durationMs": 173187,
+      "calls": 1,
+      "functions": [
+        "resolve"
+      ],
+      "updatedAt": "2026-12-22T13:31:53.078Z"
+    },
+    "lib/deploy/stepFunctions/compileStateMachines.js": {
+      "status": "merged",
+      "attempts": 1,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/47",
+      "prNumber": 47,
+      "reason": "",
+      "startedAt": "2026-12-22T13:31:53.078Z",
+      "finishedAt": 1797946597729,
+      "durationMs": 284732,
+      "calls": 1,
+      "functions": [
+        "resolve"
+      ],
+      "updatedAt": "2026-12-22T13:36:37.810Z"
+    },
+    "lib/deploy/events/apiGateway/iamRole.js": {
+      "status": "error",
+      "attempts": 1,
+      "prUrl": "",
+      "prNumber": null,
+      "reason": "plan step failed: Model stream stalled: Model provider google:gemini-3.1-flash-lite sent no first byte of its streamed answer within 60 s (firstByteTimeoutMs; 2 attempts, each stalled). Send the turn again, or pick another model. To wait longer, raise firstByteTimeoutMs on the provider or set OMEGA_",
+      "startedAt": "2026-12-22T13:36:37.811Z",
+      "finishedAt": null,
+      "durationMs": 121129,
+      "calls": 2,
+      "functions": [
+        "resolve"
+      ],
+      "updatedAt": "2026-12-22T13:38:38.940Z"
+    },
+    "lib/deploy/events/apiGateway/lambdaPermissions.js": {
+      "status": "merged",
+      "attempts": 1,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/48",
+      "prNumber": 48,
+      "reason": "",
+      "startedAt": "2026-12-22T13:38:38.940Z",
+      "finishedAt": 1797946817707,
+      "durationMs": 98822,
+      "calls": 2,
+      "functions": [
+        "resolve"
+      ],
+      "updatedAt": "2026-12-22T13:40:17.762Z"
+    },
+    "lib/deploy/events/apiGateway/restApi.js": {
+      "status": "merged",
+      "attempts": 1,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/49",
+      "prNumber": 49,
+      "reason": "",
+      "startedAt": "2026-12-22T13:40:17.762Z",
+      "finishedAt": 1797946891604,
+      "durationMs": 73895,
+      "calls": 2,
+      "functions": [
+        "resolve"
+      ],
+      "updatedAt": "2026-12-22T13:41:31.657Z"
+    },
+    "lib/invoke/invoke.js": {
+      "status": "merged",
+      "attempts": 1,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/50",
+      "prNumber": 50,
+      "reason": "",
+      "startedAt": "2026-12-22T13:41:31.657Z",
+      "finishedAt": 1797946985806,
+      "durationMs": 94208,
+      "calls": 4,
+      "functions": [
+        "resolve"
+      ],
+      "updatedAt": "2026-12-22T13:43:05.865Z"
+    },
+    "lib/index.js": {
+      "status": "refused",
+      "attempts": 1,
+      "prUrl": "",
+      "prNumber": null,
+      "reason": "Sonar checks failed:\n\nIssues:\n",
+      "startedAt": "2026-12-22T13:43:05.866Z",
+      "finishedAt": 1797947227745,
+      "durationMs": 241915,
+      "calls": 7,
+      "functions": [
+        "bind",
+        "resolve"
+      ],
+      "updatedAt": "2026-12-22T13:47:07.781Z"
+    }
+  }
+}

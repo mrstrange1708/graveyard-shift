@@ -1,0 +1,421 @@
+[18:41:45] 📒 Omega tool journal: /Users/shaikjunaidsami/Desktop/NS/undertaker/state/tool-journal — finished steps replay, never repeat
+[18:41:45] 🌙 clocked in — bluebird → native Promise on mrstrange1708/serverless-step-functions; shift ends at 20:11
+[18:41:48] 🗺️ surveyor: 21 files still use bluebird (0 new)
+[18:41:48] 📂 picked up lib/deploy/events/apiGateway/authorizers.js (20 left)
+[18:41:48] 💾 checkpoint: done [input] next [read]
+[18:41:48] 🧭 reading lib/deploy/events/apiGateway/authorizers.js
+[18:41:48] 💾 checkpoint: done [input,read] next [plan]
+[18:41:51] 💾 checkpoint: done [input,read,plan] next [migrate]
+[18:41:51] 🧭 planner: MIGRATE (low risk) — The file uses BbPromise only for BbPromise.resolve(), which has a direct native equivalent. The existing deepMerge usage is a local utility, not a lodash call.
+[18:41:51] 🔧 Tirion is migrating lib/deploy/events/apiGateway/authorizers.js
+[18:42:05] 🔧 Tirion finished (completed)
+[18:42:05] 💾 checkpoint: done [input,read,plan,migrate] next [inspect]
+[18:42:05] 🧪 inspecting lib/deploy/events/apiGateway/authorizers.js
+[18:42:08] 🧪 tests passed, bluebird gone, only target changed: yes, proof 1/1 changed lines executed by tests
+[18:42:08] 💾 checkpoint: done [input,read,plan,migrate,inspect] next [gate]
+[18:42:08] 🚦 gatekeeper checking lib/deploy/events/apiGateway/authorizers.js
+[18:42:49] 🚦 PR #34 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=34)
+[18:42:49] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]
+[18:42:49] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]
+[18:42:49] ⚖️ deciding fate of lib/deploy/events/apiGateway/authorizers.js
+[18:42:55] ⚖️ MERGED PR #34 — proof 1/1 lines
+[18:42:55] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]
+[18:42:55] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:42:55] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:42:55] 📂 picked up lib/deploy/events/apiGateway/cors.js (19 left)
+[18:42:55] 💾 checkpoint: done [input] next [read]
+[18:42:55] 🧭 reading lib/deploy/events/apiGateway/cors.js
+[18:42:55] 💾 checkpoint: done [input,read] next [plan]
+[18:42:56] 💾 checkpoint: done [input,read,plan] next [migrate]
+[18:42:56] 🧭 planner: MIGRATE (low risk) — The file uses only basic BbPromise.resolve() which can be safely replaced by native Promise.resolve(). No complex Bluebird-specific chains or APIs are present.
+[18:42:56] 🔧 Tirion is migrating lib/deploy/events/apiGateway/cors.js
+[18:43:06] 🔧 Tirion finished (completed)
+[18:43:06] 💾 checkpoint: done [input,read,plan,migrate] next [inspect]
+[18:43:06] 🧪 inspecting lib/deploy/events/apiGateway/cors.js
+[18:43:08] 🧪 tests passed, bluebird gone, only target changed: yes, proof 1/1 changed lines executed by tests
+[18:43:08] 💾 checkpoint: done [input,read,plan,migrate,inspect] next [gate]
+[18:43:08] 🚦 gatekeeper checking lib/deploy/events/apiGateway/cors.js
+[18:43:49] 🚦 PR #35 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=35)
+[18:43:49] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]
+[18:43:49] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]
+[18:43:49] ⚖️ deciding fate of lib/deploy/events/apiGateway/cors.js
+[18:43:54] ⚖️ MERGED PR #35 — proof 1/1 lines
+[18:43:54] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]
+[18:43:54] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:43:54] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:43:54] 📂 picked up lib/deploy/events/apiGateway/deployment.js (18 left)
+[18:43:54] 💾 checkpoint: done [input] next [read]
+[18:43:54] 🧭 reading lib/deploy/events/apiGateway/deployment.js
+[18:43:54] 💾 checkpoint: done [input,read] next [plan]
+[18:43:55] 💾 checkpoint: done [input,read,plan] next [migrate]
+[18:43:55] 🧭 planner: MIGRATE (low risk) — The file uses BbPromise only for BbPromise.resolve(), which is straightforward to replace with Promise.resolve().
+[18:43:55] 🔧 Tirion is migrating lib/deploy/events/apiGateway/deployment.js
+[18:44:06] 🔧 Tirion finished (completed)
+[18:44:06] 💾 checkpoint: done [input,read,plan,migrate] next [inspect]
+[18:44:06] 🧪 inspecting lib/deploy/events/apiGateway/deployment.js
+[18:44:08] 🧪 tests passed, bluebird gone, only target changed: yes, proof 1/1 changed lines executed by tests
+[18:44:08] 💾 checkpoint: done [input,read,plan,migrate,inspect] next [gate]
+[18:44:08] 🚦 gatekeeper checking lib/deploy/events/apiGateway/deployment.js
+[18:45:04] 🚦 PR #36 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=36)
+[18:45:04] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]
+[18:45:04] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]
+[18:45:04] ⚖️ deciding fate of lib/deploy/events/apiGateway/deployment.js
+[18:45:09] ⚖️ MERGED PR #36 — proof 1/1 lines
+[18:45:09] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]
+[18:45:09] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:45:09] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:45:09] 📂 picked up lib/deploy/events/apiGateway/endpointInfo.js (17 left)
+[18:45:09] 💾 checkpoint: done [input] next [read]
+[18:45:09] 🧭 reading lib/deploy/events/apiGateway/endpointInfo.js
+[18:45:09] 💾 checkpoint: done [input,read] next [plan]
+[18:45:10] 💾 checkpoint: done [input,read,plan] next [migrate]
+[18:45:10] 🧭 planner: MIGRATE (low risk) — The file uses standard Promise chaining which is fully compatible with native Promises. BbPromise.resolve() can be replaced by Promise.resolve().
+[18:45:10] 🔧 Tirion is migrating lib/deploy/events/apiGateway/endpointInfo.js
+[18:45:27] 🔧 Tirion finished (completed)
+[18:45:27] 💾 checkpoint: done [input,read,plan,migrate] next [inspect]
+[18:45:27] 🧪 inspecting lib/deploy/events/apiGateway/endpointInfo.js
+[18:45:30] 🧪 tests passed, bluebird gone, only target changed: yes, proof 1/1 changed lines executed by tests
+[18:45:30] 💾 checkpoint: done [input,read,plan,migrate,inspect] next [gate]
+[18:45:30] 🚦 gatekeeper checking lib/deploy/events/apiGateway/endpointInfo.js
+[18:46:09] 🚦 PR #37 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=37)
+[18:46:09] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]
+[18:46:09] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]
+[18:46:09] ⚖️ deciding fate of lib/deploy/events/apiGateway/endpointInfo.js
+[18:46:14] ⚖️ MERGED PR #37 — proof 1/1 lines
+[18:46:14] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]
+[18:46:14] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:46:14] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:46:14] 📂 picked up lib/deploy/events/apiGateway/methods.js (16 left)
+[18:46:14] 💾 checkpoint: done [input] next [read]
+[18:46:14] 🧭 reading lib/deploy/events/apiGateway/methods.js
+[18:46:14] 💾 checkpoint: done [input,read] next [plan]
+[18:46:15] 💾 checkpoint: done [input,read,plan] next [migrate]
+[18:46:15] 🧭 planner: MIGRATE (low risk) — The only bluebird usage is 'BbPromise.resolve()' which is a direct mapping to 'Promise.resolve()'.
+[18:46:15] 🔧 Tirion is migrating lib/deploy/events/apiGateway/methods.js
+[18:46:28] 🔧 Tirion finished (completed)
+[18:46:28] 💾 checkpoint: done [input,read,plan,migrate] next [inspect]
+[18:46:28] 🧪 inspecting lib/deploy/events/apiGateway/methods.js
+[18:46:31] 🧪 tests passed, bluebird gone, only target changed: yes, proof 1/1 changed lines executed by tests
+[18:46:31] 💾 checkpoint: done [input,read,plan,migrate,inspect] next [gate]
+[18:46:31] 🚦 gatekeeper checking lib/deploy/events/apiGateway/methods.js
+[18:47:10] 🚦 PR #38 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=38)
+[18:47:10] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]
+[18:47:10] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]
+[18:47:10] ⚖️ deciding fate of lib/deploy/events/apiGateway/methods.js
+[18:47:15] ⚖️ MERGED PR #38 — proof 1/1 lines
+[18:47:15] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]
+[18:47:15] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:47:15] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:47:15] 📂 picked up lib/deploy/events/apiGateway/requestValidators.js (15 left)
+[18:47:15] 💾 checkpoint: done [input] next [read]
+[18:47:15] 🧭 reading lib/deploy/events/apiGateway/requestValidators.js
+[18:47:15] 💾 checkpoint: done [input,read] next [plan]
+[18:47:19] 💾 checkpoint: done [input,read,plan] next [migrate]
+[18:47:19] 🧭 planner: MIGRATE (low risk) — The file only uses BbPromise.resolve() at the end of a synchronous method. No other Bluebird-specific features are present.
+[18:47:19] 🔧 Tirion is migrating lib/deploy/events/apiGateway/requestValidators.js
+[18:47:31] 🔧 Tirion finished (completed)
+[18:47:31] 💾 checkpoint: done [input,read,plan,migrate] next [inspect]
+[18:47:31] 🧪 inspecting lib/deploy/events/apiGateway/requestValidators.js
+[18:47:33] 🧪 tests passed, bluebird gone, only target changed: yes, proof 2/2 changed lines executed by tests
+[18:47:33] 💾 checkpoint: done [input,read,plan,migrate,inspect] next [gate]
+[18:47:33] 🚦 gatekeeper checking lib/deploy/events/apiGateway/requestValidators.js
+[18:48:13] 🚦 PR #39 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=39)
+[18:48:13] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]
+[18:48:13] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]
+[18:48:13] ⚖️ deciding fate of lib/deploy/events/apiGateway/requestValidators.js
+[18:48:17] ⚖️ MERGED PR #39 — proof 2/2 lines
+[18:48:17] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]
+[18:48:17] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:48:17] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:48:17] 📂 picked up lib/deploy/events/apiGateway/resources.js (14 left)
+[18:48:17] 💾 checkpoint: done [input] next [read]
+[18:48:17] 🧭 reading lib/deploy/events/apiGateway/resources.js
+[18:48:17] 💾 checkpoint: done [input,read] next [plan]
+[18:48:38] 💾 checkpoint: done [input,read,plan] next [migrate]
+[18:48:38] 🧭 planner: MIGRATE (low risk) — The only usage of bluebird in this file is BbPromise.resolve(), which can be safely replaced by Promise.resolve().
+[18:48:38] 🔧 Tirion is migrating lib/deploy/events/apiGateway/resources.js
+[18:49:37] 🔧 Tirion finished (completed)
+[18:49:37] 💾 checkpoint: done [input,read,plan,migrate] next [inspect]
+[18:49:37] 🧪 inspecting lib/deploy/events/apiGateway/resources.js
+[18:49:39] 🧪 tests passed, bluebird gone, only target changed: yes, proof 1/1 changed lines executed by tests
+[18:49:39] 💾 checkpoint: done [input,read,plan,migrate,inspect] next [gate]
+[18:49:39] 🚦 gatekeeper checking lib/deploy/events/apiGateway/resources.js
+[18:50:20] 🚦 PR #40 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=40)
+[18:50:20] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]
+[18:50:20] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]
+[18:50:20] ⚖️ deciding fate of lib/deploy/events/apiGateway/resources.js
+[18:50:25] ⚖️ MERGED PR #40 — proof 1/1 lines
+[18:50:25] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]
+[18:50:25] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:50:25] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:50:25] 📂 picked up lib/deploy/events/apiGateway/usagePlan.js (13 left)
+[18:50:25] 💾 checkpoint: done [input] next [read]
+[18:50:25] 🧭 reading lib/deploy/events/apiGateway/usagePlan.js
+[18:50:25] 💾 checkpoint: done [input,read] next [plan]
+[18:50:26] 💾 checkpoint: done [input,read,plan] next [migrate]
+[18:50:26] 🧭 planner: SKIP (medium risk) — needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it
+[18:50:26] 💾 checkpoint: done [input,read,plan,migrate] next [inspect]
+[18:50:26] 💾 checkpoint: done [input,read,plan,migrate,inspect] next [gate]
+[18:50:26] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]
+[18:50:26] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]
+[18:50:26] ⚖️ deciding fate of lib/deploy/events/apiGateway/usagePlan.js
+[18:50:26] ⚖️ SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it
+[18:50:26] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]
+[18:50:26] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:50:26] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:50:26] 📂 picked up lib/deploy/events/apiGateway/usagePlanKeys.js (12 left)
+[18:50:26] 💾 checkpoint: done [input] next [read]
+[18:50:26] 🧭 reading lib/deploy/events/apiGateway/usagePlanKeys.js
+[18:50:26] 💾 checkpoint: done [input,read] next [plan]
+[18:50:28] 💾 checkpoint: done [input,read,plan] next [migrate]
+[18:50:28] 🧭 planner: MIGRATE (low risk) — The file only uses BbPromise.resolve() which can be replaced by Promise.resolve().
+[18:50:28] 🔧 Tirion is migrating lib/deploy/events/apiGateway/usagePlanKeys.js
+[18:51:02] 🔧 Tirion finished (completed)
+[18:51:02] 💾 checkpoint: done [input,read,plan,migrate] next [inspect]
+[18:51:02] 🧪 inspecting lib/deploy/events/apiGateway/usagePlanKeys.js
+[18:51:04] 🧪 tests passed, bluebird gone, only target changed: yes, proof 1/1 changed lines executed by tests
+[18:51:04] 💾 checkpoint: done [input,read,plan,migrate,inspect] next [gate]
+[18:51:04] 🚦 gatekeeper checking lib/deploy/events/apiGateway/usagePlanKeys.js
+[18:52:00] 🚦 PR #41 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=41)
+[18:52:00] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]
+[18:52:00] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]
+[18:52:00] ⚖️ deciding fate of lib/deploy/events/apiGateway/usagePlanKeys.js
+[18:52:05] ⚖️ MERGED PR #41 — proof 1/1 lines
+[18:52:05] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]
+[18:52:05] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:52:05] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:52:05] 📂 picked up lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js (11 left)
+[18:52:05] 💾 checkpoint: done [input] next [read]
+[18:52:05] 🧭 reading lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js
+[18:52:05] 💾 checkpoint: done [input,read] next [plan]
+[18:52:08] 💾 checkpoint: done [input,read,plan] next [migrate]
+[18:52:08] 🧭 planner: MIGRATE (low risk) — The file uses Bluebird only for returning a resolved promise at the end of a synchronous operation. This is trivial to replace with Promise.resolve().
+[18:52:08] 🔧 Tirion is migrating lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js
+[18:52:40] 🔧 Tirion finished (completed)
+[18:52:40] 💾 checkpoint: done [input,read,plan,migrate] next [inspect]
+[18:52:40] 🧪 inspecting lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js
+[18:52:43] 🧪 tests passed, bluebird gone, only target changed: yes, proof 2/2 changed lines executed by tests
+[18:52:43] 💾 checkpoint: done [input,read,plan,migrate,inspect] next [gate]
+[18:52:43] 🚦 gatekeeper checking lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js
+[18:53:38] 🚦 PR #42 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=42)
+[18:53:38] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]
+[18:53:38] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]
+[18:53:38] ⚖️ deciding fate of lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js
+[18:53:43] ⚖️ MERGED PR #42 — proof 2/2 lines
+[18:53:43] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]
+[18:53:43] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:53:43] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:53:43] 📂 picked up lib/deploy/events/schedule/compileScheduledEvents.js (10 left)
+[18:53:43] 💾 checkpoint: done [input] next [read]
+[18:53:43] 🧭 reading lib/deploy/events/schedule/compileScheduledEvents.js
+[18:53:43] 💾 checkpoint: done [input,read] next [plan]
+[18:53:44] 💾 checkpoint: done [input,read,plan] next [migrate]
+[18:53:44] 🧭 planner: MIGRATE (low risk) — The file imports bluebird but does not actually use any of its specific features (only a return of BbPromise.resolve() at the end). It is safe to switch to native Promise.
+[18:53:44] 🔧 Tirion is migrating lib/deploy/events/schedule/compileScheduledEvents.js
+[18:55:24] 🔧 Tirion finished (completed)
+[18:55:24] 💾 checkpoint: done [input,read,plan,migrate] next [inspect]
+[18:55:24] 🧪 inspecting lib/deploy/events/schedule/compileScheduledEvents.js
+[18:55:27] 🧪 tests passed, bluebird gone, only target changed: yes, proof 1/1 changed lines executed by tests
+[18:55:27] 💾 checkpoint: done [input,read,plan,migrate,inspect] next [gate]
+[18:55:27] 🚦 gatekeeper checking lib/deploy/events/schedule/compileScheduledEvents.js
+[18:56:08] 🚦 PR #43 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=43)
+[18:56:08] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]
+[18:56:08] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]
+[18:56:08] ⚖️ deciding fate of lib/deploy/events/schedule/compileScheduledEvents.js
+[18:56:13] ⚖️ MERGED PR #43 — proof 1/1 lines
+[18:56:13] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]
+[18:56:13] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:56:13] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:56:13] 📂 picked up lib/deploy/stepFunctions/compileActivities.js (9 left)
+[18:56:13] 💾 checkpoint: done [input] next [read]
+[18:56:13] 🧭 reading lib/deploy/stepFunctions/compileActivities.js
+[18:56:13] 💾 checkpoint: done [input,read] next [plan]
+[18:56:14] 💾 checkpoint: done [input,read,plan] next [migrate]
+[18:56:14] 🧭 planner: MIGRATE (low risk) — The file uses BbPromise only for a redundant Promise.resolve() at the end of a synchronous iteration.
+[18:56:14] 🔧 Tirion is migrating lib/deploy/stepFunctions/compileActivities.js
+[18:56:32] 🔧 Tirion finished (completed)
+[18:56:32] 💾 checkpoint: done [input,read,plan,migrate] next [inspect]
+[18:56:32] 🧪 inspecting lib/deploy/stepFunctions/compileActivities.js
+[18:56:34] 🧪 tests passed, bluebird gone, only target changed: yes, proof 1/1 changed lines executed by tests
+[18:56:34] 💾 checkpoint: done [input,read,plan,migrate,inspect] next [gate]
+[18:56:34] 🚦 gatekeeper checking lib/deploy/stepFunctions/compileActivities.js
+[18:57:13] 🚦 PR #44 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=44)
+[18:57:13] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]
+[18:57:13] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]
+[18:57:13] ⚖️ deciding fate of lib/deploy/stepFunctions/compileActivities.js
+[18:57:18] ⚖️ MERGED PR #44 — proof 1/1 lines
+[18:57:18] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]
+[18:57:18] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:57:18] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:57:18] 📂 picked up lib/deploy/stepFunctions/compileAlarms.js (8 left)
+[18:57:18] 💾 checkpoint: done [input] next [read]
+[18:57:18] 🧭 reading lib/deploy/stepFunctions/compileAlarms.js
+[18:57:18] 💾 checkpoint: done [input,read] next [plan]
+[18:57:27] 💾 checkpoint: done [input,read,plan] next [migrate]
+[18:57:27] 🧭 planner: MIGRATE (low risk) — The file uses BbPromise only for BbPromise.resolve(), which is a trivial replacement. No complex bluebird-specific APIs are in use.
+[18:57:27] 🔧 Tirion is migrating lib/deploy/stepFunctions/compileAlarms.js
+[18:57:55] 🔧 Tirion finished (completed)
+[18:57:55] 💾 checkpoint: done [input,read,plan,migrate] next [inspect]
+[18:57:55] 🧪 inspecting lib/deploy/stepFunctions/compileAlarms.js
+[18:57:58] 🧪 tests passed, bluebird gone, only target changed: yes, proof 1/1 changed lines executed by tests
+[18:57:58] 💾 checkpoint: done [input,read,plan,migrate,inspect] next [gate]
+[18:57:58] 🚦 gatekeeper checking lib/deploy/stepFunctions/compileAlarms.js
+[18:58:53] 🚦 PR #45 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=45)
+[18:58:53] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]
+[18:58:53] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]
+[18:58:53] ⚖️ deciding fate of lib/deploy/stepFunctions/compileAlarms.js
+[18:58:58] ⚖️ MERGED PR #45 — proof 1/1 lines
+[18:58:58] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]
+[18:58:58] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:58:58] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:58:58] 📂 picked up lib/deploy/stepFunctions/compileIamRole.js (7 left)
+[18:58:58] 💾 checkpoint: done [input] next [read]
+[18:58:58] 🧭 reading lib/deploy/stepFunctions/compileIamRole.js
+[18:58:58] 💾 checkpoint: done [input,read] next [plan]
+[18:58:59] 💾 checkpoint: done [input,read,plan] next [migrate]
+[18:58:59] 🧭 planner: SKIP (high risk) — uses _.chain — needs a human rewrite
+[18:58:59] 💾 checkpoint: done [input,read,plan,migrate] next [inspect]
+[18:58:59] 💾 checkpoint: done [input,read,plan,migrate,inspect] next [gate]
+[18:58:59] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]
+[18:58:59] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]
+[18:58:59] ⚖️ deciding fate of lib/deploy/stepFunctions/compileIamRole.js
+[18:58:59] ⚖️ SKIPPED: uses _.chain — needs a human rewrite
+[18:58:59] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]
+[18:58:59] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:58:59] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[18:58:59] 📂 picked up lib/deploy/stepFunctions/compileNotifications.js (6 left)
+[18:58:59] 💾 checkpoint: done [input] next [read]
+[18:58:59] 🧭 reading lib/deploy/stepFunctions/compileNotifications.js
+[18:58:59] 💾 checkpoint: done [input,read] next [plan]
+[18:59:01] 💾 checkpoint: done [input,read,plan] next [migrate]
+[18:59:01] 🧭 planner: MIGRATE (low risk) — The file imports 'bluebird' but only uses it to return a resolved promise at the end of the compileNotifications function. No other bluebird-specific features are utilized.
+[18:59:01] 🔧 Tirion is migrating lib/deploy/stepFunctions/compileNotifications.js
+[19:01:05] 🔧 Tirion finished (completed)
+[19:01:05] 💾 checkpoint: done [input,read,plan,migrate] next [inspect]
+[19:01:05] 🧪 inspecting lib/deploy/stepFunctions/compileNotifications.js
+[19:01:08] 🧪 tests passed, bluebird gone, only target changed: yes, proof 1/1 changed lines executed by tests
+[19:01:08] 💾 checkpoint: done [input,read,plan,migrate,inspect] next [gate]
+[19:01:08] 🚦 gatekeeper checking lib/deploy/stepFunctions/compileNotifications.js
+[19:01:47] 🚦 PR #46 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=46)
+[19:01:47] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]
+[19:01:47] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]
+[19:01:47] ⚖️ deciding fate of lib/deploy/stepFunctions/compileNotifications.js
+[19:01:53] ⚖️ MERGED PR #46 — proof 1/1 lines
+[19:01:53] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]
+[19:01:53] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[19:01:53] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[19:01:53] 📂 picked up lib/deploy/stepFunctions/compileStateMachines.js (5 left)
+[19:01:53] 💾 checkpoint: done [input] next [read]
+[19:01:53] 🧭 reading lib/deploy/stepFunctions/compileStateMachines.js
+[19:01:53] 💾 checkpoint: done [input,read] next [plan]
+[19:01:54] 💾 checkpoint: done [input,read,plan] next [migrate]
+[19:01:54] 🧭 planner: MIGRATE (low risk) — The file uses `BbPromise` only for the final return value. There are no other Bluebird-specific methods used.
+[19:01:54] 🔧 Tirion is migrating lib/deploy/stepFunctions/compileStateMachines.js
+[19:05:34] 🔧 Tirion finished (completed)
+[19:05:34] 💾 checkpoint: done [input,read,plan,migrate] next [inspect]
+[19:05:34] 🧪 inspecting lib/deploy/stepFunctions/compileStateMachines.js
+[19:05:36] 🧪 tests passed, bluebird gone, only target changed: yes, proof 2/2 changed lines executed by tests
+[19:05:36] 💾 checkpoint: done [input,read,plan,migrate,inspect] next [gate]
+[19:05:36] 🚦 gatekeeper checking lib/deploy/stepFunctions/compileStateMachines.js
+[19:06:32] 🚦 PR #47 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=47)
+[19:06:32] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]
+[19:06:32] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]
+[19:06:32] ⚖️ deciding fate of lib/deploy/stepFunctions/compileStateMachines.js
+[19:06:37] ⚖️ MERGED PR #47 — proof 2/2 lines
+[19:06:37] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]
+[19:06:37] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[19:06:37] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[19:06:37] 📂 picked up lib/deploy/events/apiGateway/iamRole.js (4 left)
+[19:06:37] 💾 checkpoint: done [input] next [read]
+[19:06:37] 🧭 reading lib/deploy/events/apiGateway/iamRole.js
+[19:06:37] 💾 checkpoint: done [input,read] next [plan]
+[19:08:38] 💾 checkpoint: done [input,read] next []
+[19:08:38] 💥 lib/deploy/events/apiGateway/iamRole.js: plan step failed — Model stream stalled: Model provider google:gemini-3.1-flash-lite sent no first byte of its streamed answer within 60 s (firstByteTimeoutMs; 2 attempts, each stalled). Send the turn again, or pick ano
+[19:08:38] 📂 picked up lib/deploy/events/apiGateway/lambdaPermissions.js (3 left)
+[19:08:38] 💾 checkpoint: done [input] next [read]
+[19:08:38] 🧭 reading lib/deploy/events/apiGateway/lambdaPermissions.js
+[19:08:38] 💾 checkpoint: done [input,read] next [plan]
+[19:08:40] 💾 checkpoint: done [input,read,plan] next [migrate]
+[19:08:40] 🧭 planner: MIGRATE (low risk) — Bluebird usage is limited to BbPromise.resolve(), which maps directly to Promise.resolve(). No complex Bluebird features are used.
+[19:08:40] 🔧 Tirion is migrating lib/deploy/events/apiGateway/lambdaPermissions.js
+[19:09:28] 🔧 Tirion finished (completed)
+[19:09:28] 💾 checkpoint: done [input,read,plan,migrate] next [inspect]
+[19:09:28] 🧪 inspecting lib/deploy/events/apiGateway/lambdaPermissions.js
+[19:09:31] 🧪 tests passed, bluebird gone, only target changed: yes, proof 2/2 changed lines executed by tests
+[19:09:31] 💾 checkpoint: done [input,read,plan,migrate,inspect] next [gate]
+[19:09:31] 🚦 gatekeeper checking lib/deploy/events/apiGateway/lambdaPermissions.js
+[19:10:12] 🚦 PR #48 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=48)
+[19:10:12] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]
+[19:10:12] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]
+[19:10:12] ⚖️ deciding fate of lib/deploy/events/apiGateway/lambdaPermissions.js
+[19:10:17] ⚖️ MERGED PR #48 — proof 2/2 lines
+[19:10:17] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]
+[19:10:17] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[19:10:17] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[19:10:17] 📂 picked up lib/deploy/events/apiGateway/restApi.js (2 left)
+[19:10:17] 💾 checkpoint: done [input] next [read]
+[19:10:17] 🧭 reading lib/deploy/events/apiGateway/restApi.js
+[19:10:17] 💾 checkpoint: done [input,read] next [plan]
+[19:10:18] 💾 checkpoint: done [input,read,plan] next [migrate]
+[19:10:18] 🧭 planner: MIGRATE (low risk) — The file uses standard Bluebird promise resolution methods and does not rely on complex Bluebird-specific chainable APIs (like .bind or .tap). The usage of deepMerge is already imported from a local utility, not lodash.
+[19:10:18] 🔧 Tirion is migrating lib/deploy/events/apiGateway/restApi.js
+[19:10:42] 🔧 Tirion finished (completed)
+[19:10:42] 💾 checkpoint: done [input,read,plan,migrate] next [inspect]
+[19:10:42] 🧪 inspecting lib/deploy/events/apiGateway/restApi.js
+[19:10:44] 🧪 tests passed, bluebird gone, only target changed: yes, proof 2/2 changed lines executed by tests
+[19:10:44] 💾 checkpoint: done [input,read,plan,migrate,inspect] next [gate]
+[19:10:44] 🚦 gatekeeper checking lib/deploy/events/apiGateway/restApi.js
+[19:11:26] 🚦 PR #49 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=49)
+[19:11:26] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]
+[19:11:26] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]
+[19:11:26] ⚖️ deciding fate of lib/deploy/events/apiGateway/restApi.js
+[19:11:31] ⚖️ MERGED PR #49 — proof 2/2 lines
+[19:11:31] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]
+[19:11:31] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[19:11:31] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[19:11:31] 📂 picked up lib/invoke/invoke.js (1 left)
+[19:11:31] 💾 checkpoint: done [input] next [read]
+[19:11:31] 🧭 reading lib/invoke/invoke.js
+[19:11:31] 💾 checkpoint: done [input,read] next [plan]
+[19:11:33] 💾 checkpoint: done [input,read,plan] next [migrate]
+[19:11:33] 🧭 planner: MIGRATE (low risk) — The file uses standard Promise patterns (resolve/reject, constructor) which map directly to native Promise equivalents without the need for complex refactoring.
+[19:11:33] 🔧 Tirion is migrating lib/invoke/invoke.js
+[19:12:02] 🔧 Tirion finished (completed)
+[19:12:02] 💾 checkpoint: done [input,read,plan,migrate] next [inspect]
+[19:12:02] 🧪 inspecting lib/invoke/invoke.js
+[19:12:05] 🧪 tests passed, bluebird gone, only target changed: yes, proof 5/5 changed lines executed by tests
+[19:12:05] 💾 checkpoint: done [input,read,plan,migrate,inspect] next [gate]
+[19:12:05] 🚦 gatekeeper checking lib/invoke/invoke.js
+[19:13:00] 🚦 PR #50 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=50)
+[19:13:00] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]
+[19:13:00] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]
+[19:13:00] ⚖️ deciding fate of lib/invoke/invoke.js
+[19:13:05] ⚖️ MERGED PR #50 — proof 5/5 lines
+[19:13:05] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]
+[19:13:05] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[19:13:05] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[19:13:05] 📂 picked up lib/index.js (0 left)
+[19:13:05] 💾 checkpoint: done [input] next [read]
+[19:13:05] 🧭 reading lib/index.js
+[19:13:05] 💾 checkpoint: done [input,read] next [plan]
+[19:13:07] 💾 checkpoint: done [input,read,plan] next [migrate]
+[19:13:07] 🧭 planner: MIGRATE (medium risk) — The file relies heavily on `BbPromise.bind(this)` to maintain execution context across promise chains. This requires refactoring into native Promise chains using arrow functions or explicit `this` binding to preserve the context correctly.
+[19:13:07] 🔧 Tirion is migrating lib/index.js
+[19:14:30] 🔧 Tirion finished (completed)
+[19:14:30] 💾 checkpoint: done [input,read,plan,migrate] next [inspect]
+[19:14:30] 🧪 inspecting lib/index.js
+[19:14:30] 🧪 tests FAILED, bluebird still there, only target changed: no, proof 0/0 changed lines executed by tests
+[19:14:30] 💾 checkpoint: done [input,read,plan,migrate,inspect] next [gate]
+[19:14:30] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]
+[19:14:30] 🩹 repairing with 1 Sonar issues / test output
+[19:17:07] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]
+[19:17:07] ⚖️ deciding fate of lib/index.js
+[19:17:07] ⚖️ REFUSED: Sonar checks failed:
+
+Issues:
+
+[19:17:07] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]
+[19:17:07] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[19:17:07] 💾 checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []
+[19:17:07] 👀 patrol: all quiet — 18 merged, 1 refused, 2 skipped
+[19:18:04] 🛑 stopped by signal — progress is saved, next start resumes

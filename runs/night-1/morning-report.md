@@ -1,6 +1,6 @@
-# Nine PRs Merged Despite Quota Wars and Silent Machine Slumber
+# Quota Crashes and Deep-Merge Roadblocks Stall Nightly Code Migration
 
-*We successfully pushed 9 code migrations through a stubborn model provider tonight. A total of 19 files were left waiting for a shared deep-merge utility.*
+*I successfully merged 9 files despite fighting through 6 quota-limited provider errors. We hit a wall with 19 files awaiting a shared deep-merge utility.*
 
 ## Night at a glance
 
@@ -93,4 +93,4 @@
 - **22:29**: model provider busy or out of free quota — sleeping 15 min, then retrying lib/deploy/stepFunctions/compileAlarms.js
 - **22:45**: SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it
 
-> **Sign-off:** Coffee is cold, the quota is empty, and I’m heading to bed.
+> **Sign-off:** Coffee is cold, the quota is empty, and I’m ready for a real nap.
