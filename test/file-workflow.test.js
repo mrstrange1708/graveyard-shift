@@ -189,6 +189,35 @@ test("5. crash + resume", async () => {
   assert.ok(deps.effects.find(e => e.kind === "merge" && e.number === 7));
 });
 
+test("tool annotations and journal replay", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gs-wf-"));
+  const toolJournalDir = path.join(dir, "tool-journal");
+  const oldJournalDir = process.env.OMEGA_TOOL_JOURNAL_DIR;
+  process.env.OMEGA_TOOL_JOURNAL_DIR = toolJournalDir;
+  try {
+    const checkpointFile = path.join(dir, "cp.json");
+    const deps = mockDeps(dir);
+    let mergeCount = 0;
+    deps.gatekeeper.mergePr = async (args) => {
+      mergeCount++;
+      deps.effects.push({ kind: "merge", number: args.number, headSha: args.headSha });
+    };
+
+    const model = liveOrScripted({
+      scripted: { id: "scripted-planner", turns: [() => ({ content: BRIEF })] },
+      maxCalls: 5
+    });
+
+    const runner = createFileRunner({ deps, model, checkpointFile });
+    await runner.run("fj1.js");
+    assert.equal(mergeCount, 1);
+    assert.ok(fs.existsSync(toolJournalDir));
+  } finally {
+    if (oldJournalDir === undefined) delete process.env.OMEGA_TOOL_JOURNAL_DIR;
+    else process.env.OMEGA_TOOL_JOURNAL_DIR = oldJournalDir;
+  }
+});
+
 test("helperRequire and mergeHelperFor and plannerSpec tests", () => {
   assert.equal(helperRequire("lib/deploy/stepFunctions/compileX.js", "lib/utils/deep-merge.js"), "../../utils/deep-merge");
   assert.equal(helperRequire("lib/index.js", "lib/utils/deep-merge.js"), "./utils/deep-merge");

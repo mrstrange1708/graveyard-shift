@@ -71,6 +71,7 @@ export const createCrewTools = (deps) => {
   registry.register(tool({
       name: "read_file",
       description: "Read a file",
+      annotations: { readOnly: true },
       inputSchema: { type: "object", properties: { file: { type: "string" } }, required: ["file"] },
       execute: async ({ file }) => {
         log.event("step", { file, step: "read" });
@@ -81,6 +82,7 @@ export const createCrewTools = (deps) => {
   registry.register(tool({
       name: "migrate",
       description: "Migrate a file",
+      annotations: { idempotent: true }, // each resets/reuses its branch or PR, so running it again is safe
       inputSchema: { type: "object", properties: { file: { type: "string" }, brief: { type: "string" }, source: { type: "string" } }, required: ["file", "brief"] },
       execute: async ({ file, brief, source }) => {
         log.event("step", { file, step: "migrate" });
@@ -126,6 +128,7 @@ export const createCrewTools = (deps) => {
   registry.register(tool({
       name: "inspect",
       description: "Inspect migrated file",
+      annotations: { idempotent: true }, // each resets/reuses its branch or PR, so running it again is safe
       inputSchema: { type: "object", properties: { file: { type: "string" }, migrate: { type: "object" } }, required: ["file", "migrate"] },
       execute: async ({ file, migrate }) => {
         log.event("step", { file, step: "inspect" });
@@ -139,6 +142,7 @@ export const createCrewTools = (deps) => {
   registry.register(tool({
       name: "gate",
       description: "Gatekeeper check",
+      annotations: { idempotent: true }, // each resets/reuses its branch or PR, so running it again is safe
       inputSchema: { type: "object", properties: { file: { type: "string" }, migrate: { type: "object" }, inspect: { type: "object" } }, required: ["file", "migrate", "inspect"] },
       execute: async ({ file, migrate, inspect }) => {
         log.event("step", { file, step: "gate" });
@@ -159,6 +163,7 @@ export const createCrewTools = (deps) => {
   registry.register(tool({
       name: "repair",
       description: "Repair if needed",
+      annotations: { idempotent: true }, // each resets/reuses its branch or PR, so running it again is safe
       inputSchema: { type: "object", properties: { file: { type: "string" }, migrate: { type: "object" }, inspect: { type: "object" }, gate: { type: "object" } }, required: ["file", "migrate", "inspect", "gate"] },
       execute: async ({ file, migrate, inspect, gate }) => {
         log.event("step", { file, step: "repair" });
@@ -195,6 +200,11 @@ export const createCrewTools = (deps) => {
   registry.register(tool({
       name: "decide",
       description: "Final decision",
+      annotations: {
+        idempotent: false,
+        destructive: true,
+        approval: { mode: "never" }
+      }, // it merges or closes a PR, so Omega's journal must replay it, never repeat it
       inputSchema: { type: "object", properties: { file: { type: "string" }, migrate: { type: "object" }, inspect: { type: "object" }, gate: { type: "object" }, repair: { type: "object" } }, required: ["file", "migrate", "inspect", "gate", "repair"] },
       execute: async ({ file, migrate, inspect, gate, repair }) => {
         log.event("step", { file, step: "decide" });

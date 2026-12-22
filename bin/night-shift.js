@@ -60,7 +60,12 @@ async function main() {
       }
       fs.renameSync(ledgerFile, path.join(archiveDir, `ledger-${ts}.json`));
     }
+    const toolJournalDir = process.env.OMEGA_TOOL_JOURNAL_DIR ?? path.resolve(config.stateDir, "tool-journal");
+    fs.rmSync(toolJournalDir, { recursive: true, force: true });
   }
+
+  process.env.OMEGA_TOOL_JOURNAL_DIR ??= path.resolve(config.stateDir, "tool-journal");
+  log.line("📒", `Omega tool journal: ${process.env.OMEGA_TOOL_JOURNAL_DIR} — finished steps replay, never repeat`);
 
   const ledger = openLedger(config.stateDir);
   const model = createProviderFromModel(config.plannerModel, { providerDefaults: false });
