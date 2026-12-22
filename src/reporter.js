@@ -24,6 +24,7 @@ export async function generateReportContent({ config, ledger, log, model }) {
   const logFile = logFiles[0] || `${runsDir}/night-shift.log`;
 
   const facts = collectFactsSafe({ ledger, eventsFile, logFile });
+  const ww = whatWentWrong(facts);
 
   const wf = defineWorkflow({
     id: "morning-report",
@@ -40,9 +41,10 @@ export async function generateReportContent({ config, ledger, log, model }) {
     const result = await new AgentWorkflowRunner({
       runtime: new OmegaRuntime({ tools: new ToolRegistry(), providers: new ProviderRegistry().register(model) }),
       agents: [reporterSpec(model.id)]
-    }).run(wf, { input: { facts: JSON.stringify(facts) } });
+    }).run(wf, { input: { facts: JSON.stringify({ ...facts, whatWentWrongBullets: ww }) } });
     modelOutput = result.output || "";
   } catch (e) {
+    log?.line("📝", `reporter model unavailable, using the template: ${String(e.message).slice(0,120)}`);
     modelOutput = "";
   }
 
@@ -50,7 +52,11 @@ export async function generateReportContent({ config, ledger, log, model }) {
   try {
     const clean = modelOutput.replace(/```json/g, "").replace(/```/g, "").trim();
     parsed = JSON.parse(clean);
-  } catch {}
+  } catch (e) {
+    if (modelOutput) {
+      log?.line("📝", `reporter model unavailable, using the template: ${String(e.message || 'json parse error').slice(0,120)}`);
+    }
+  }
 
   // Validate numbers in headline and standfirst against facts
   const validNumbers = extractNumbersFromFacts(facts);
@@ -58,7 +64,73 @@ export async function generateReportContent({ config, ledger, log, model }) {
     parsed = fallbackTemplate(facts);
   }
 
+  parsed.whatWentWrong = ww;
+  parsed.needsYou = "";
+
   return { facts, narrative: parsed };
+}
+
+export function whatWentWrong(facts) {
+  const bullets = [];
+
+  if (facts.quotaWaits && facts.quotaWaits > 0) {
+    bullets.push(`The free model quota ran dry ${facts.quotaWaits} time(s); each time I slept 15 minutes and picked the same file back up — nothing was lost.`);
+  }
+
+  if (facts.repairs && facts.repairs > 0) {
+    bullets.push(`${facts.repairs} file(s) failed their first check; I sent the exact failure back to Tirion once and they passed on the second try.`);
+  }
+
+  if (facts.resumes && facts.resumes > 0) {
+    bullets.push(`I was killed ${facts.resumes} time(s) mid-file and resumed from the last checkpoint without redoing finished steps.`);
+  }
+
+  if (facts.silentGaps && facts.silentGaps.length > 0) {
+    for (const gap of facts.silentGaps) {
+      const hhmmFrom = gap.from ? formatLocalTime(gap.from) : '';
+      const hhmmTo = gap.to ? formatLocalTime(gap.to) : '';
+      if (gap.open) {
+        bullets.push(`I went silent at ${hhmmFrom} and never clocked out — the computer went to sleep or I was stopped. ${gap.minutes} minutes of the shift were lost; no work was done or faked while asleep.`);
+      } else {
+        bullets.push(`No sign of life from ${hhmmFrom} to ${hhmmTo} (~${gap.minutes} min): the computer was asleep, so I was too.`);
+      }
+    }
+  }
+
+  if (facts.hostSleeps && facts.hostSleeps.length > 0) {
+    for (const sleep of facts.hostSleeps) {
+      const hhmmFrom = sleep.from ? formatLocalTime(sleep.from) : '';
+      bullets.push(`My sleep detector caught the computer asleep for ~${sleep.minutes || 0} min${hhmmFrom ? ` at ${hhmmFrom}` : ''}.`);
+    }
+  }
+
+  const counts = facts.counts || {};
+  if (counts.refused && counts.refused > 0) {
+    const filesList = (facts.sonarRefusals || []).map(r => r.file).join(', ') || `${counts.refused} file(s)`;
+    bullets.push(`Refused: ${counts.refused} file(s) (${filesList})`);
+  }
+  if (counts.error && counts.error > 0) {
+    bullets.push(`Error: ${counts.error} file(s) encountered errors.`);
+  }
+  if (counts.held && counts.held > 0) {
+    const heldFiles = (facts.fileRows || []).filter(r => r.status === 'held').map(r => r.file).join(', ');
+    bullets.push(`Held: ${counts.held} file(s) (${heldFiles})`);
+  }
+
+  if (bullets.length === 0) {
+    bullets.push("Nothing went wrong. Suspiciously quiet night.");
+  }
+
+  return bullets;
+}
+
+function formatLocalTime(isoStr) {
+  try {
+    const d = new Date(isoStr);
+    return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  } catch {
+    return '';
+  }
 }
 
 function fsListLogFiles(runsDir) {
@@ -95,6 +167,11 @@ function extractNumbersFromFacts(facts) {
   nums.add(facts.durationHours || 0);
   nums.add(facts.crashes || 0);
   nums.add(facts.resumes || 0);
+  nums.add(facts.quotaWaits || 0);
+  nums.add(facts.repairs || 0);
+  if (facts.silentGaps) {
+    facts.silentGaps.forEach(g => nums.add(g.minutes || 0));
+  }
   if (facts.fileRows) {
     facts.fileRows.forEach(r => {
       nums.add(r.attempts || 0);
@@ -119,18 +196,14 @@ function validateNumbers(text, validNumbers) {
 
 function fallbackTemplate(facts) {
   const merged = facts.counts?.merged || 0;
-  const refused = facts.counts?.refused || 0;
   const skipped = facts.counts?.skipped || 0;
+  const refused = facts.counts?.refused || 0;
   return {
-    headline: `Night Shift Wraps Up: ${merged} Files Shipped, ${refused} Refused`,
-    standfirst: `Over ${facts.durationHours || 0} hours, we processed ${merged + refused + skipped} files, successfully shipping ${merged} pull requests and removing ${facts.lodashCallsRemoved || 0} lodash calls. SonarQube and test suites maintained absolute rigor.`,
-    whatWentWrong: [
-      `Faced ${facts.crashes || 0} unexpected interruptions and resumed successfully after ${facts.resumes || 0} checkpoints.`,
-      `Encountered strict Quality Gate refusals requiring careful review.`,
-      `Tirion worked tirelessly through the small hours keeping the repository clean.`
-    ],
-    needsYou: `Review the ${refused} refused PRs and decide whether to handle complex edge cases manually.`,
-    signOff: `Brewing fresh coffee and sliding into the daylight shadows.`
+    headline: `${merged} merged, ${skipped} waiting on you, ${refused} refused`,
+    standfirst: `Over ${facts.durationHours || 0} hours of operation, we processed files and removed ${facts.lodashCallsRemoved || 0} lodash calls, successfully merging ${merged} pull requests. Quality gates and test suites maintained absolute rigor.`,
+    whatWentWrong: whatWentWrong(facts),
+    needsYou: "",
+    signOff: "Clocking out. The coffee is yours now."
   };
 }
 

@@ -55,13 +55,24 @@ export function collectFacts({ ledger, eventsFile, logFile }) {
   }
 
   const shiftEndEv = shiftEvents.find(ev => ev.kind === 'shift.end');
-  clockOut = shiftEndEv ? shiftEndEv.ts : null;
+  let clockedOut = Boolean(shiftEndEv);
+  if (shiftEndEv) {
+    clockOut = shiftEndEv.ts;
+  } else {
+    // a. clockOut fallback: if there is no shift.end event, clockOut = ts of the LAST event of this shift (not Date.now()), and set clockedOut: false (true when a shift.end exists).
+    const lastEvWithTs = [...shiftEvents].reverse().find(e => e.ts);
+    clockOut = lastEvWithTs ? lastEvWithTs.ts : (clockIn || new Date().toISOString());
+    clockedOut = false;
+  }
+
+  let plannedEnd = null;
+  if (shiftEvents.length > 0 && shiftEvents[0].kind === 'shift.start' && typeof shiftEvents[0].endAt === 'number') {
+    plannedEnd = new Date(shiftEvents[0].endAt).toISOString();
+  }
 
   let durationMs = 0;
   if (clockIn && clockOut) {
     durationMs = Math.max(0, new Date(clockOut).getTime() - new Date(clockIn).getTime());
-  } else if (clockIn) {
-    durationMs = Math.max(0, Date.now() - new Date(clockIn).getTime());
   }
 
   // 2. crashes = number of distinct "resume" events in this shift (crashesSurvived = resumes)
@@ -70,10 +81,14 @@ export function collectFacts({ ledger, eventsFile, logFile }) {
   let resumes = 0;
   const stoppedEventsMap = new Map();
   const hostSleeps = [];
+  let quotaWaits = 0;
 
   for (const ev of shiftEvents) {
     if (ev.kind === 'resume' || (ev.message && ev.message.includes('RESUMED')) || (ev.kind === 'line' && ev.message && ev.message.includes('RESUMED'))) {
       resumes++;
+    }
+    if (ev.kind === 'quota.wait' || (ev.message && ev.message.includes('quota.wait'))) {
+      quotaWaits++;
     }
     if (ev.message && ev.message.startsWith('stopped by signal')) {
       const key = `${ev.ts}:${ev.message}`;
@@ -137,6 +152,7 @@ export function collectFacts({ ledger, eventsFile, logFile }) {
 
     // 3. Per-file rows include: file, status, reason, prUrl, prNumber, durationMs, attempts, functions (lodash functions used), calls, repaired (true when a "line" event in this shift for that file mentions "repairing").
     const fileRepaired = shiftEvents.some(ev => ev.file === f && ev.message && ev.message.toLowerCase().includes('repairing'));
+    const repaired = fileRepaired; // attempts > 1 also counts quota retries, which are not repairs
 
     fileRows.push({
       file: f,
@@ -148,8 +164,54 @@ export function collectFacts({ ledger, eventsFile, logFile }) {
       attempts: item.attempts || 0,
       functions: item.functions || [],
       calls: item.calls || 0,
-      repaired: fileRepaired || (item.attempts || 0) > 1
+      repaired
     });
+  }
+
+  const repairs = fileRows.filter(r => r.repaired).length;
+
+  // c. New silentGaps
+  const silentGaps = [];
+  // sort shiftEvents by ts
+  const timedEvents = shiftEvents.filter(e => e.ts).sort((a, b) => new Date(a.ts).getTime() - new Date(b.ts).getTime());
+  for (let i = 0; i < timedEvents.length - 1; i++) {
+    const fromEv = timedEvents[i];
+    const toEv = timedEvents[i + 1];
+    const fromTs = new Date(fromEv.ts).getTime();
+    const toTs = new Date(toEv.ts).getTime();
+    const diffMin = Math.round((toTs - fromTs) / 60000);
+    if (diffMin > 40) {
+      // check if host.sleep event inside interval explains it
+      const coveredBySleep = hostSleeps.some(s => {
+        const sFrom = s.from ? new Date(s.from).getTime() : 0;
+        const sTo = s.to ? new Date(s.to).getTime() : 0;
+        return sFrom <= fromTs + 5000 && sTo >= toTs - 5000;
+      });
+      if (!coveredBySleep) {
+        silentGaps.push({
+          from: fromEv.ts,
+          to: toEv.ts,
+          minutes: diffMin
+        });
+      }
+    }
+  }
+
+  if (!clockedOut && plannedEnd && timedEvents.length > 0) {
+    const lastEv = timedEvents[timedEvents.length - 1];
+    const lastTs = new Date(lastEv.ts).getTime();
+    const plannedTs = new Date(plannedEnd).getTime();
+    if (plannedTs > lastTs) {
+      const diffMin = Math.round((plannedTs - lastTs) / 60000);
+      if (diffMin > 0) {
+        silentGaps.push({
+          from: lastEv.ts,
+          to: plannedEnd,
+          minutes: diffMin,
+          open: true
+        });
+      }
+    }
   }
 
   // 4. Timeline: up to 25 entries from this shift's "line" events whose message starts with one of:
@@ -212,7 +274,22 @@ export function collectFacts({ ledger, eventsFile, logFile }) {
   }
   const needsYouGroups = [];
   for (const [reason, filesArr] of skippedByReasonMap.entries()) {
-    needsYouGroups.push({ reason, files: filesArr });
+    let action = "Read the planner's reason and decide whether to migrate by hand.";
+    if (reason.includes("deep-merge helper")) {
+      action = "Approve the shared deep-merge helper with `npm run approve -- deep-merge`; the next shift builds it as its own gated PR, then migrates these files.";
+    } else if (reason.includes("_.chain")) {
+      action = "Rewrite by hand: _.chain pipelines have no safe one-to-one native replacement.";
+    }
+    needsYouGroups.push({ reason, files: filesArr, action });
+  }
+
+  // Additionally add a group for every HELD file (status "held"): reason "held — tests do not execute every changed line", files [file], action `Review ${prUrl}: add a test for the unproven lines, or merge it yourself.`
+  const heldFiles = fileRows.filter(r => r.status === 'held');
+  for (const h of heldFiles) {
+    const heldReason = h.reason || "held — tests do not execute every changed line";
+    const prPart = h.prUrl ? h.prUrl : 'the PR';
+    const action = `Review ${prPart}: add a test for the unproven lines, or merge it yourself.`;
+    needsYouGroups.push({ reason: heldReason, files: [h.file], action });
   }
 
   const remainingFiles = files.filter(f => items[f].status === 'pending' || items[f].status === 'in_progress');
@@ -221,6 +298,8 @@ export function collectFacts({ ledger, eventsFile, logFile }) {
     nightDate,
     clockIn,
     clockOut,
+    clockedOut,
+    plannedEnd,
     durationMs,
     durationHours: Number((durationMs / 3600e3).toFixed(2)),
     counts,
@@ -238,6 +317,9 @@ export function collectFacts({ ledger, eventsFile, logFile }) {
     needsYouGroups,
     hostSleeps,
     minutesAsleep,
+    quotaWaits,
+    repairs,
+    silentGaps,
     totalUsage: {}
   };
 }

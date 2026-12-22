@@ -169,7 +169,7 @@ export const createCrewTools = (deps) => {
         const effectiveGate = gate;
 
         const numIssues = (effectiveGate.issues ? effectiveGate.issues.length : 0) + (!effectiveInspect.ok ? 1 : 0);
-        log.line("🩹", `repairing with ${numIssues} Sonar issues / test output`);
+        log.line("🩹", `repairing with ${numIssues} Sonar issues / test output`, { file });
         const result = await tirionCall(tirion.repairPrompt({ 
             migration: config, 
             file, 

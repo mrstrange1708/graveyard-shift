@@ -16,6 +16,19 @@ async function main() {
   }
 
   const config = loadConfig({});
+  // accept an optional `--runs <dir>` argument that overrides config.runsDir (so an archived night like runs/night-1 can be reported). Outputs land in that dir.
+  const args = process.argv.slice(2);
+  let runsOverride = null;
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === '--runs' && args[i + 1]) {
+      runsOverride = args[i + 1];
+      break;
+    }
+  }
+  if (runsOverride) {
+    config.runsDir = runsOverride;
+  }
+
   const log = createLog({ runsDir: config.runsDir });
   const ledger = openLedger(config.stateDir);
   const model = createProviderFromModel(config.plannerModel, { providerDefaults: false });

@@ -102,10 +102,15 @@ export function renderMarkdown({ facts, narrative }) {
   if (facts.needsYouGroups && facts.needsYouGroups.length > 0) {
     for (const group of facts.needsYouGroups) {
       out += `- **${escapeHtml(group.reason)}** (${group.files.length} files: ${group.files.map(f => escapeHtml(f)).join(', ')})\n`;
+      if (group.action) {
+        out += `  → ${group.action}\n`;
+      }
     }
     out += `\n`;
   }
-  out += `${narrative.needsYou}\n\n`;
+  if (narrative.needsYou) {
+    out += `${narrative.needsYou}\n\n`;
+  }
 
   // 4. Timeline: up to 25 entries... render in both md and html (html: vertical timeline)
   out += `## Timeline\n\n`;
@@ -314,6 +319,11 @@ h2.headline {
   padding-top: 15px;
   margin-top: 20px;
 }
+p.action {
+  margin: 5px 0 0 0;
+  color: var(--accent);
+  font-style: italic;
+}
 a { color: inherit; }
 </style>
 </head>
@@ -397,8 +407,8 @@ a { color: inherit; }
 
 <div class="needs-you-box">
   <h3>What I Need From You</h3>
-  ${needsYouGroups.length > 0 ? `<ul>${needsYouGroups.map(g => `<li><strong>${escapeHtml(g.reason)}</strong> (${g.files.length} files: ${g.files.map(f => escapeHtml(f)).join(', ')})</li>`).join('')}</ul>` : ''}
-  <p>${escapeHtml(narrative.needsYou)}</p>
+  ${needsYouGroups.length > 0 ? `<ul>${needsYouGroups.map(g => `<li><strong>${escapeHtml(g.reason)}</strong> (${g.files.length} files: ${g.files.map(f => escapeHtml(f)).join(', ')})<br>${g.action ? `<p class="action">&rarr; ${escapeHtml(g.action)}</p>` : ''}</li>`).join('')}</ul>` : ''}
+  ${narrative.needsYou ? `<p>${escapeHtml(narrative.needsYou)}</p>` : ''}
 </div>
 
 <div class="timeline">

@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { collectFacts } from "../src/report-facts.js";
 import { renderHtml, renderMarkdown } from "../src/render-report.js";
-import { reporterSpec, writeMorningReport } from "../src/reporter.js";
+import { reporterSpec, writeMorningReport, whatWentWrong } from "../src/reporter.js";
 import { liveOrScripted } from "@future-agi/omega-core/testing";
 
 test("collectFacts processes ledger and events", () => {
@@ -137,6 +137,64 @@ test("renderMarkdown and renderHtml escape HTML and include every file row", () 
   assert.ok(html.includes("lib/foo.js"));
   assert.ok(html.includes("lib/bar.js"));
   assert.ok(html.includes("needs human approval"));
+});
+
+test("collectFacts collectFacts features (clockOut fallback, silentGaps, needsYouGroups actions)", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gs-report-"));
+  const runsDir = path.join(dir, "runs");
+  fs.mkdirSync(runsDir, { recursive: true });
+
+  const eventsFile = path.join(runsDir, "events.jsonl");
+  const logFile = path.join(runsDir, "night-shift-2026-12-21.log");
+
+  const events = [
+    { ts: "2026-12-21T10:00:00Z", kind: "shift.start", endAt: new Date("2026-12-21T13:00:00Z").getTime() },
+    { ts: "2026-12-21T10:10:00Z", kind: "quota.wait" },
+    { ts: "2026-12-21T11:00:00Z", kind: "line", message: "resumed" },
+    // 79 minute gap without sleep
+    { ts: "2026-12-21T12:20:00Z", kind: "line", message: "finished" }
+  ];
+  fs.writeFileSync(eventsFile, events.map(e => JSON.stringify(e)).join("\n") + "\n");
+  fs.writeFileSync(logFile, "log\n");
+
+  const ledger = {
+    data: {
+      night: "2026-12-21",
+      startedAt: "2026-12-21T10:00:00Z",
+      items: {
+        "lib/deep.js": { status: "skipped", reason: "reason mentions deep-merge helper" },
+        "lib/chain.js": { status: "skipped", reason: "reason mentions _.chain pipeline" },
+        "lib/held.js": { status: "held", reason: "held — tests do not execute every changed line", prUrl: "https://github.com/o/r/pull/99" }
+      }
+    }
+  };
+
+  const facts = collectFacts({ ledger, eventsFile, logFile });
+  assert.equal(facts.clockedOut, false);
+  assert.equal(facts.quotaWaits, 1);
+  assert.ok(facts.plannedEnd);
+  assert.ok(facts.silentGaps.length >= 1);
+  // open gap check
+  assert.ok(facts.silentGaps.some(g => g.open));
+
+  const groupDeep = facts.needsYouGroups.find(g => g.reason.includes("deep-merge helper"));
+  assert.ok(groupDeep);
+  assert.ok(groupDeep.action.includes("Approve the shared deep-merge helper"));
+
+  const groupChain = facts.needsYouGroups.find(g => g.reason.includes("_.chain"));
+  assert.ok(groupChain);
+  assert.ok(groupChain.action.includes("Rewrite by hand"));
+
+  const groupHeld = facts.needsYouGroups.find(g => g.reason.includes("held"));
+  assert.ok(groupHeld);
+  assert.ok(groupHeld.action.includes("Review https://github.com/o/r/pull/99"));
+
+  const wwBullets = whatWentWrong(facts);
+  assert.ok(wwBullets.some(b => b.includes("free model quota ran dry")));
+
+  const quietFacts = { counts: { merged: 0, refused: 0, skipped: 0 }, fileRows: [], lodashCallsRemoved: 0 };
+  const quietBullets = whatWentWrong(quietFacts);
+  assert.ok(quietBullets.some(b => b.includes("Suspiciously quiet night")));
 });
 
 test("reporter falls back to template when scripted model invents a number", async () => {
