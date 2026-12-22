@@ -105,7 +105,11 @@ bash scripts/plug-test.sh
 | Plug test | 21 Dec 18:55 | ✅ PASS — killed mid-file, resumed at `gate`, PR #3 merged; Tirion ran once |
 | Night 1 | 21 Dec 20:44 → laptop slept 23:24 | 9 merged (PRs #5–#13), 19 skipped for a human, 0 refused; survived 6 quota exhaustions. Report: [`runs/night-1/morning-report.md`](runs/night-1/morning-report.md) |
 | Helper | 22 Dec 12:17 | deep-merge helper merged after contract 13/13 + proof + SonarQube (PR #14) |
-| Night 2 | 22 Dec 12:08 → 18:38 | see `runs/` and the morning report |
+| Night 2 (qualifying) | 22 Dec 12:08 → 18:38, 6.5 h unattended | 18 merged (PRs #15–#32) after the helper, 0 refused, 0 errors; lodash left in 1 of 30 files (`_.chain`, for a human). Report: [`runs/night-2/morning-report.md`](runs/night-2/morning-report.md) |
+| Plug test 2 | 22 Dec 18:40 | ✅ PASS on a second migration (bluebird → native Promise) with the Omega tool journal on — killed mid-file, resumed at `gate`, Tirion ran once, PR #33 merged ([`runs/plug-test-2026-12-22/`](runs/plug-test-2026-12-22/)) |
+| Bluebird | 22 Dec 18:41 → 19:32 | 21 of 22 files merged (PRs #33–#53) from `migration-bluebird.json` alone; `lib/index.js` refused twice — Tirion also edited test files, and the only-this-file check stopped it |
+
+**Totals: 51 pull requests merged on the fork, $0.**
 
 ## Run it
 
@@ -115,7 +119,7 @@ configured, `gh` authenticated, a SonarQube Cloud project for the target repo, a
 ```bash
 npm install
 cp .env.example .env          # TARGET_DIR, SONAR_TOKEN, GEMINI_API_KEY, optional REPORT_WEBHOOK_URL
-npm test                      # 65 unit tests, all with fakes — no network
+npm test                      # 70 unit tests, all with fakes — no network
 node bin/night-shift.js --hours 6            # a real night (--fresh starts a new ledger)
 node bin/morning-report.js [--runs runs/night-1]
 npm run approve -- deep-merge                # the one human decision
@@ -130,7 +134,8 @@ base branch · PRs only on the fork (`--repo` on every `gh` call) · tests run w
 `--prompt-permission-mode fail-on-ask` · secrets live outside the repo.
 
 ## Honest limitations
-- `_.chain` files are left for a human.
+- `_.chain` files are left for a human. So is `lib/index.js` on the bluebird job: its `BbPromise.bind(this)` chains made
+  Tirion edit test files twice, and the crew refused both attempts.
 - Proof = every changed line *executed*, not every behaviour *asserted*.
 - The helper contract runs in the same process as the helper and uses the target's installed lodash as the oracle. It
   catches an agent's mistakes, not deliberate sabotage; Tirion is confined to the target workspace by its permission

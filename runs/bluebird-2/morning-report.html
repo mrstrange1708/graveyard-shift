@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Undertaker's Gazette - Night Edition</title>
+<style>
+:root {
+  --bg: #fdfbf7;
+  --text: #1a1a1a;
+  --accent: #8b0000;
+  --border: #2c2c2c;
+  --card-bg: #f4f0eb;
+  --tile-bg: #ece6df;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212;
+    --text: #e0e0e0;
+    --accent: #ff6b6b;
+    --border: #444;
+    --card-bg: #1e1e1e;
+    --tile-bg: #2a2a2a;
+  }
+}
+body {
+  font-family: "Georgia", serif;
+  background-color: var(--bg);
+  color: var(--text);
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  line-height: 1.5;
+}
+header {
+  text-align: center;
+  border-bottom: 3px double var(--border);
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+.masthead-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  padding: 5px 0;
+  margin-bottom: 15px;
+}
+h1.gazette-title {
+  font-size: 3rem;
+  font-family: "Times New Roman", serif;
+  text-transform: uppercase;
+  margin: 10px 0;
+  letter-spacing: 2px;
+}
+h2.headline {
+  font-size: 1.8rem;
+  line-height: 1.2;
+  margin: 15px 0;
+  color: var(--accent);
+  text-align: center;
+}
+.standfirst {
+  font-size: 1.1rem;
+  font-style: italic;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 25px auto;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 15px;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 30px;
+}
+.stat-tile {
+  background: var(--tile-bg);
+  border: 1px solid var(--border);
+  padding: 12px;
+  text-align: center;
+}
+.stat-tile .num {
+  font-size: 1.8rem;
+  font-weight: bold;
+  display: block;
+}
+.stat-tile .label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+@media (max-width: 768px) {
+  .columns { grid-template-columns: 1fr; }
+}
+.column {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 15px;
+}
+.column h3 {
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 5px;
+  margin-top: 0;
+  text-transform: uppercase;
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+.ww-box {
+  background: var(--card-bg);
+  border-left: 5px solid var(--accent);
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 20px;
+  margin-bottom: 30px;
+}
+.ww-box h3 {
+  margin-top: 0;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.needs-you-box {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 20px;
+  margin-bottom: 30px;
+}
+.needs-you-box h3 {
+  margin-top: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 5px;
+}
+.timeline {
+  margin-bottom: 30px;
+  border-left: 3px solid var(--accent);
+  padding-left: 20px;
+  position: relative;
+}
+.timeline h3 {
+  margin-top: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.timeline-item {
+  margin-bottom: 15px;
+  position: relative;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -26.5px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+}
+.sign-off {
+  text-align: center;
+  font-style: italic;
+  font-size: 1.1rem;
+  border-top: 1px solid var(--border);
+  padding-top: 15px;
+  margin-top: 20px;
+}
+p.action {
+  margin: 5px 0 0 0;
+  color: var(--accent);
+  font-style: italic;
+}
+a { color: inherit; }
+</style>
+</head>
+<body>
+<header>
+  <div class="masthead-info">
+    <span>Date: 2026-12-22</span>
+    <span>The Undertaker</span>
+    <span>Night Edition</span>
+  </div>
+  <h1 class="gazette-title">The Undertaker's Gazette</h1>
+</header>
+
+<h2 class="headline">Three Merged, One Refused: The Night Shift Holds the Line</h2>
+<div class="standfirst">We successfully pushed three deployment PRs before the system hit a snag. One file hit a hard wall when Tirion tried to sneak in extra baggage.</div>
+
+  
+
+<div class="stats-grid">
+    <div class="stat-tile"><span class="num">1</span><span class="label">Files still on bluebird</span></div>
+  <div class="stat-tile"><span class="num">3</span><span class="label">Merged</span></div>
+  <div class="stat-tile"><span class="num">1</span><span class="label">Refused</span></div>
+  <div class="stat-tile"><span class="num">0</span><span class="label">Held</span></div>
+  <div class="stat-tile"><span class="num">0</span><span class="label">Skipped</span></div>
+  <div class="stat-tile"><span class="num">4</span><span class="label">bluebird calls removed</span></div>
+  <div class="stat-tile"><span class="num">0.21</span><span class="label">Hours Worked</span></div>
+  <div class="stat-tile"><span class="num">0</span><span class="label">Crashes Survived</span></div>
+  
+</div>
+
+<div class="columns">
+  <div class="column">
+    <h3>Shipped (3)</h3>
+    <ul>
+      <li><strong>lib/deploy/events/apiGateway/usagePlan.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/51" target="_blank">PR #51</a> — 133s — bluebird: resolve</li><li><strong>lib/deploy/stepFunctions/compileIamRole.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/52" target="_blank">PR #52</a> — 144s — bluebird: resolve</li><li><strong>lib/deploy/events/apiGateway/iamRole.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/53" target="_blank">PR #53</a> — 93s — bluebird: resolve</li>
+    </ul>
+  </div>
+  <div class="column">
+    <h3>Held (0)</h3>
+    <ul>
+      <li>None tonight.</li>
+    </ul>
+  </div>
+  <div class="column">
+    <h3>Refused (1)</h3>
+    <ul>
+      <li><strong>lib/index.js</strong>: Tirion changed files other than lib/index.js: lib/deploy/events/apiGateway/endpointInfo.test.js, lib/index.js, lib/index.test.js, lib/invoke/invoke.test.js, package.json, test_output.txt — refused without running the tests</li>
+    </ul>
+  </div>
+  <div class="column">
+    <h3>Skipped (0)</h3>
+    <ul>
+      <li>None tonight.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ww-box">
+  <h3>What Went Wrong</h3>
+  <ul>
+    <li>1 file failed their first check; I sent the exact failure back to Tirion once and they passed on the second try.</li><li>I went silent at 19:32 and never clocked out — the computer went to sleep or I was stopped. 32 minutes of the shift were lost; no work was done or faked while asleep.</li><li>Refused: 1 file (lib/index.js)</li>
+    
+    
+  </ul>
+</div>
+
+<div class="needs-you-box">
+  <h3>What I Need From You</h3>
+  
+  
+</div>
+
+<div class="timeline">
+  <h3>Night Timeline</h3>
+  
+    <div class="timeline-item"><strong>19:19</strong>: clocked in</div>
+  
+    <div class="timeline-item"><strong>19:22</strong>: MERGED PR #51 — proof 1/1 lines</div>
+  
+    <div class="timeline-item"><strong>19:24</strong>: MERGED PR #52 — proof 1/1 lines</div>
+  
+    <div class="timeline-item"><strong>19:26</strong>: MERGED PR #53 — proof 2/2 lines</div>
+  
+    <div class="timeline-item"><strong>19:32</strong>: REFUSED: Tirion changed files other than lib/index.js: lib/deploy/events/apiGateway/endpointInfo.test.js, lib/index.js, lib/index.test.js, lib/invoke/invoke.te</div>
+  
+    <div class="timeline-item"><strong>19:32</strong>: stopped by signal — progress is saved, next start resumes</div>
+  
+</div>
+
+<div class="sign-off">
+  &ldquo;Off to find some coffee, or at least a stable power connection.&rdquo;
+</div>
+
+</body>
+</html>
