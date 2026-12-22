@@ -209,3 +209,46 @@ test('buildHelper - refuses when proof not ok', async () => {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+function repairDeps(proofs, prompts, merged) {
+  const helperPath = 'lib/utils/deep-merge.js';
+  const testPath = 'lib/utils/deep-merge.test.js';
+  return {
+    config: { targetDir: '/tmp/x', baseBranch: 'master', repo: 't/r', stateDir: '/tmp/x/state',
+      helpers: { 'deep-merge': { path: helperPath, test: testPath, spec: 'spec' } } },
+    deps: {
+      log: { line: () => {}, event: () => {} },
+      git: { syncBase: async () => {}, freshBranch: async () => {}, commitAll: async () => {},
+        filesChangedSince: async () => [helperPath, testPath], pushBranch: async () => {},
+        headSha: async () => 'sha1', checkoutBase: async () => {} },
+      tirion: { runTirion: async ({ prompt }) => { prompts.push(prompt); return { ok: true }; } },
+      inspector: { proveChange: async () => proofs.shift() },
+      gatekeeper: { openOrReusePr: async () => ({ number: 7, url: 'u' }),
+        waitForSonar: async () => ({ analyzed: true, passed: true, status: 'OK' }),
+        mergePr: async () => { merged.push(true); } },
+      fileExists: () => false
+    }
+  };
+}
+
+test('buildHelper - one repair covers unproven lines, then merges', async () => {
+  const prompts = []; const merged = [];
+  const { config, deps } = repairDeps([
+    { testsPassed: true, ok: false, uncovered: [11, 12], covered: [1], executable: [1, 11, 12] },
+    { testsPassed: true, ok: true, uncovered: [], covered: [1, 11, 12], executable: [1, 11, 12] }
+  ], prompts, merged);
+  const res = await buildHelper({ name: 'deep-merge', config, deps });
+  assert.equal(res.status, 'merged');
+  assert.equal(prompts.length, 2);
+  assert.match(prompts[1], /\[11,12\]/);
+  assert.match(prompts[1], /deep-merge\.test\.js/);
+  assert.equal(merged.length, 1);
+});
+
+test('buildHelper - refuses naming the unproven lines when the repair does not help', async () => {
+  const unproven = { testsPassed: true, ok: false, uncovered: [11, 12], covered: [1], executable: [1, 11, 12] };
+  const { config, deps } = repairDeps([unproven, { ...unproven }], [], []);
+  const res = await buildHelper({ name: 'deep-merge', config, deps });
+  assert.equal(res.status, 'refused');
+  assert.match(res.reason, /\[11,12\]/);
+});
