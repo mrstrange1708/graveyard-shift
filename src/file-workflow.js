@@ -106,7 +106,7 @@ export const createCrewTools = (deps) => {
         log.event("step", { file, step: "inspect" });
         if (migrate.skipped) return { skipped: true };
         log.line("🧪", `inspecting ${file}`);
-        const insp = await inspector.inspect({ targetDir, file, testCommand: config.testCommand, detect: config.detect, baseRef: "origin/" + baseBranch });
+        const insp = await inspector.inspect({ targetDir, file, testCommand: config.testCommand, coverageCommand: config.coverageCommand, detect: config.detect, baseRef: "origin/" + baseBranch });
         log.line("🧪", `tests ${insp.testsPassed ? "passed" : "FAILED"}, lodash ${insp.stillDetected ? "still there" : "gone"}, only target changed: ${insp.onlyTargetChanged ? "yes" : "no"}, proof ${insp.proof?.covered?.length ?? 0}/${insp.proof?.executable?.length ?? 0} changed lines executed by tests`);
         return insp;
       }

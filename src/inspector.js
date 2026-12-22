@@ -18,7 +18,11 @@ export async function inspect({ targetDir, file, testCommand, coverageCommand, d
     };
   }
 
-  const proofRes = await proveChange({ targetDir, file, baseRef, coverageCommand: coverageCommand || testCommand });
+  if (!coverageCommand) {
+    // Without a coverage command nothing can be proven: hold rather than silently pass.
+    throw new Error('coverageCommand is not configured — the proof gate cannot run');
+  }
+  const proofRes = await proveChange({ targetDir, file, baseRef, coverageCommand });
   
   const content = readFileSync(join(targetDir, file), 'utf8');
   const stillDetected = new RegExp(detect).test(content);

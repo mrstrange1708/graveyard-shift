@@ -70,3 +70,22 @@ test('judge computes covered, uncovered, and ok correctly', () => {
   assert.equal(resNoExec.executable.length, 0);
   assert.equal(resNoExec.ok, true);
 });
+
+test('parseLcov fails closed: no section, or an ambiguous suffix match, proves nothing', () => {
+  const lcov = 'SF:lib/a.js\nDA:1,1\nend_of_record\nSF:other/lib/a.js\nDA:1,0\nend_of_record\n';
+  assert.equal(parseLcov(lcov, 'lib/missing.js'), null);
+  assert.equal(parseLcov('', 'lib/a.js'), null);
+  assert.equal(parseLcov(lcov, 'lib/a.js').get(1), 1, 'exact path wins; a suffix lookalike is ignored');
+  const dup = 'SF:lib/a.js\nDA:1,1\nend_of_record\nSF:./lib/a.js\nDA:1,0\nend_of_record\n';
+  assert.equal(parseLcov(dup, 'lib/a.js'), null, 'two sections for one file is ambiguous');
+});
+
+test('proveChange fails closed when the coverage run produces no lcov file', async () => {
+  const { proveChange } = await import('../src/proof.js');
+  const runFn = async (cmd) => (cmd === 'git'
+    ? { code: 0, stdout: '@@ -3 +3 @@\n', stderr: '' }
+    : { code: 0, stdout: 'tests passed', stderr: '' });
+  const r = await proveChange({ targetDir: '.', file: 'lib/a.js', baseRef: 'origin/master', coverageCommand: 'true {dir}', runFn });
+  assert.equal(r.ok, false);
+  assert.match(r.reason, /coverage unavailable/);
+});

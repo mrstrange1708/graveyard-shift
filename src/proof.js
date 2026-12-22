@@ -1,6 +1,6 @@
 import { run } from './run.js';
 import { existsSync, readFileSync, mkdtempSync, rmSync } from 'node:fs';
-import { join } from 'node:path';
+import path, { join } from 'node:path';
 import { tmpdir } from 'node:os';
 
 export function parseChangedLines(diffText) {
@@ -21,38 +21,19 @@ export function parseChangedLines(diffText) {
   return Array.from(changed).sort((a, b) => a - b);
 }
 
+// Returns the DA hit map of the ONE lcov section whose SF path is exactly `targetFile` (after normalising), or
+// null when there is no such section or more than one — an ambiguous or missing section proves nothing.
 export function parseLcov(lcovText, targetFile) {
-  const hitsMap = new Map();
-  const sections = lcovText.split('end_of_record');
-  const posixTarget = targetFile.replace(/\\/g, '/');
-
-  for (const section of sections) {
-    const lines = section.split('\n');
-    let currentSf = null;
-    const sectionDa = new Map();
-
-    for (const l of lines) {
-      if (l.startsWith('SF:')) {
-        currentSf = l.slice(3).trim().replace(/\\/g, '/');
-      } else if (l.startsWith('DA:')) {
-        const parts = l.slice(3).split(',');
-        if (parts.length >= 2) {
-          const lineNum = parseInt(parts[0], 10);
-          const hits = parseInt(parts[1], 10);
-          sectionDa.set(lineNum, hits);
-        }
-      }
-    }
-
-    if (currentSf && (currentSf === posixTarget || currentSf.endsWith('/' + posixTarget) || posixTarget.endsWith('/' + currentSf))) {
-      for (const [k, v] of sectionDa.entries()) {
-        hitsMap.set(k, v);
-      }
-      break; // found our section
-    }
+  const want = path.posix.normalize(targetFile.replace(/\\/g, '/'));
+  const matches = [];
+  for (const section of lcovText.split('end_of_record')) {
+    const sf = section.match(/^SF:(.+)$/m)?.[1]?.trim().replace(/\\/g, '/');
+    if (!sf || path.posix.normalize(sf) !== want) continue;
+    const hits = new Map();
+    for (const [, line, count] of section.matchAll(/^DA:(\d+),(\d+)/gm)) hits.set(Number(line), Number(count));
+    matches.push(hits);
   }
-
-  return hitsMap;
+  return matches.length === 1 ? matches[0] : null;
 }
 
 export function judge(changedLines, hitsMap) {
@@ -100,7 +81,10 @@ export async function proveChange({ targetDir, file, baseRef, coverageCommand, r
     const diffText = diffRes.stdout || '';
     const changedLines = parseChangedLines(diffText);
 
-    const judgment = judge(changedLines, hitsMap);
+    // Fail closed: no coverage data for this exact file means nothing is proven.
+    const judgment = hitsMap
+      ? judge(changedLines, hitsMap)
+      : { changed: changedLines.length, executable: [], covered: [], uncovered: changedLines, ok: false, reason: `coverage unavailable for ${file}` };
 
     return {
       testsPassed: code === 0,
