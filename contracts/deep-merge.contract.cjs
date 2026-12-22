@@ -9,6 +9,11 @@ const { isDeepStrictEqual, inspect } = require('node:util');
 
 const targetDir = path.resolve(process.argv[2] || '.');
 const deepMerge = require(path.join(targetDir, 'lib/utils/deep-merge.js'));
+if (typeof deepMerge !== 'function') {
+  console.log("✗ export shape: the module must export the function itself — `module.exports = deepMerge;` — because migrated files use `const deepMerge = require('…/deep-merge')`");
+  console.log('0/13 cases agree with lodash _.merge (wrong export shape)');
+  process.exit(1);
+}
 const lodashMerge = require(path.join(targetDir, 'node_modules/lodash/merge.js'));
 
 class Box { constructor() { this.x = 1; } }
