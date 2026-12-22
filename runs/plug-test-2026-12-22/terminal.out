@@ -1,0 +1,22 @@
+
+[1m🌙 Starting a real night shift (1 file)…   log: runs/plug-test-20261222-184004.log[0m
+
+[1m⏳ Waiting until the crew has migrated and tested a file and is waiting on SonarQube…[0m
+   file:      lib/deploy/events/apiGateway/apiKeys.js
+   done:      read → plan → migrate → inspect
+   next:      gate
+
+[1m🔌 PULLING THE PLUG — kill -9 21128[0m
+
+[1m🔁 Restarting the crew…[0m
+[18:40:33] 🔁 RESUMED lib/deploy/events/apiGateway/apiKeys.js after a crash — already done: [read, plan, migrate, inspect], next: gate
+
+[1m⏳ Letting it finish the file…[0m
+
+[1m🔎 Verdict (from runs/events.jsonl, events since 2026-12-22T13:10:04.931Z)[0m
+   Tirion migrate runs for lib/deploy/events/apiGateway/apiKeys.js: 1 (must be 1)
+   resumed after the crash:  true
+   final status:             merged  https://github.com/mrstrange1708/serverless-step-functions/pull/33
+
+✅ PASS — the crew resumed mid-file and did not redo finished work
+exit 0

@@ -1,0 +1,39 @@
+{"ts":"2026-12-22T13:10:06.024Z","kind":"line","message":"Omega tool journal: /Users/shaikjunaidsami/Desktop/NS/undertaker/state/tool-journal — finished steps replay, never repeat"}
+{"ts":"2026-12-22T13:10:06.027Z","kind":"line","message":"clocked in — bluebird → native Promise on mrstrange1708/serverless-step-functions; shift ends at 19:40"}
+{"ts":"2026-12-22T13:10:06.027Z","kind":"shift.start","endAt":1797948606027}
+{"ts":"2026-12-22T13:10:09.496Z","kind":"line","message":"surveyor: 22 files still use bluebird (22 new)"}
+{"ts":"2026-12-22T13:10:09.498Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/apiKeys.js (21 left)"}
+{"ts":"2026-12-22T13:10:09.541Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-22T13:10:09.552Z","kind":"step","file":"lib/deploy/events/apiGateway/apiKeys.js","step":"read"}
+{"ts":"2026-12-22T13:10:09.552Z","kind":"line","message":"reading lib/deploy/events/apiGateway/apiKeys.js"}
+{"ts":"2026-12-22T13:10:09.557Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-22T13:10:13.325Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-22T13:10:13.331Z","kind":"step","file":"lib/deploy/events/apiGateway/apiKeys.js","step":"migrate"}
+{"ts":"2026-12-22T13:10:13.331Z","kind":"line","message":"planner: MIGRATE (low risk) — The file uses BbPromise only for BbPromise.resolve(), which is straightforward to replace with native Promise.resolve()."}
+{"ts":"2026-12-22T13:10:13.331Z","kind":"line","message":"Tirion is migrating lib/deploy/events/apiGateway/apiKeys.js"}
+{"ts":"2026-12-22T13:10:27.501Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-22T13:10:27.576Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-22T13:10:27.580Z","kind":"step","file":"lib/deploy/events/apiGateway/apiKeys.js","step":"inspect"}
+{"ts":"2026-12-22T13:10:27.580Z","kind":"line","message":"inspecting lib/deploy/events/apiGateway/apiKeys.js"}
+{"ts":"2026-12-22T13:10:30.027Z","kind":"line","message":"tests passed, bluebird gone, only target changed: yes, proof 1/1 changed lines executed by tests"}
+{"ts":"2026-12-22T13:10:30.031Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-22T13:10:30.033Z","kind":"step","file":"lib/deploy/events/apiGateway/apiKeys.js","step":"gate"}
+{"ts":"2026-12-22T13:10:30.033Z","kind":"line","message":"gatekeeper checking lib/deploy/events/apiGateway/apiKeys.js"}
+{"ts":"2026-12-22T13:10:33.285Z","kind":"line","message":"Omega tool journal: /Users/shaikjunaidsami/Desktop/NS/undertaker/state/tool-journal — finished steps replay, never repeat"}
+{"ts":"2026-12-22T13:10:33.289Z","kind":"line","message":"clocked in — bluebird → native Promise on mrstrange1708/serverless-step-functions; shift ends at 19:40"}
+{"ts":"2026-12-22T13:10:33.289Z","kind":"shift.start","endAt":1797948633289}
+{"ts":"2026-12-22T13:10:33.290Z","kind":"line","message":"RESUMED lib/deploy/events/apiGateway/apiKeys.js after a crash — already done: [read, plan, migrate, inspect], next: gate"}
+{"ts":"2026-12-22T13:10:33.290Z","kind":"resume","file":"lib/deploy/events/apiGateway/apiKeys.js","completed":["input","read","plan","migrate","inspect"],"next":["gate"]}
+{"ts":"2026-12-22T13:10:33.303Z","kind":"step","file":"lib/deploy/events/apiGateway/apiKeys.js","step":"gate"}
+{"ts":"2026-12-22T13:10:33.303Z","kind":"line","message":"gatekeeper checking lib/deploy/events/apiGateway/apiKeys.js"}
+{"ts":"2026-12-22T13:11:14.992Z","kind":"line","message":"PR #33 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=33)"}
+{"ts":"2026-12-22T13:11:14.998Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-22T13:11:15.009Z","kind":"step","file":"lib/deploy/events/apiGateway/apiKeys.js","step":"repair"}
+{"ts":"2026-12-22T13:11:15.012Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-22T13:11:15.015Z","kind":"step","file":"lib/deploy/events/apiGateway/apiKeys.js","step":"decide"}
+{"ts":"2026-12-22T13:11:15.015Z","kind":"line","message":"deciding fate of lib/deploy/events/apiGateway/apiKeys.js"}
+{"ts":"2026-12-22T13:11:21.251Z","kind":"line","message":"MERGED PR #33 — proof 1/1 lines"}
+{"ts":"2026-12-22T13:11:21.284Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-22T13:11:21.288Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:11:21.289Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-22T13:11:23.229Z","kind":"line","message":"stopped by signal — progress is saved, next start resumes"}
