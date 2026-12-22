@@ -12,7 +12,10 @@ mkdir -p "$HERE/out"
 NAME=$(basename "$1" .md)
 P="$HERE/out/$NAME.prompt.md"
 { cat "$1"; printf '\n\n---\n# BRIEF.md\n\n'; cat "$HERE/BRIEF.md"; } > "$P"
-BEFORE=$(git -C "$REPO" rev-parse HEAD)
+SAFE_GIT='git --no-pager -c core.fsmonitor=false -c core.pager=cat -c core.hooksPath=/dev/null'
+gitstate() { cat "$REPO/.git/config"; ls -la "$REPO/.git/hooks"; }
+CFG_BEFORE=$(gitstate | shasum)
+BEFORE=$($SAFE_GIT -C "$REPO" rev-parse HEAD)
 # Tirion starts from an empty environment plus the few variables it needs.
 env -i PATH="$PATH" HOME="$HOME" TMPDIR="${TMPDIR:-/tmp}" LANG="${LANG:-en_US.UTF-8}" \
   GOOGLE_API_KEY="$KEY" npm_config_cache="$REPO/.npm-cache" \
@@ -20,8 +23,10 @@ env -i PATH="$PATH" HOME="$HOME" TMPDIR="${TMPDIR:-/tmp}" LANG="${LANG:-en_US.UT
   >"$HERE/out/$NAME.result.json" 2>"$HERE/out/$NAME.stderr.txt"
 code=$?
 # the parent reviews and commits; a session that committed on its own is flagged for review
-AFTER=$(git -C "$REPO" rev-parse HEAD)
-[ "$BEFORE" = "$AFTER" ] || { echo "⚠️  Tirion committed by itself — review before pushing:"; git -C "$REPO" log --oneline "$BEFORE..$AFTER"; }
+# the agent must not touch git's own config or hooks: those would run programs in the parent's next git command
+[ "$(gitstate | shasum)" = "$CFG_BEFORE" ] || { echo "🛑 .git/config or .git/hooks changed during the session — do NOT run git here until reviewed"; exit 3; }
+AFTER=$($SAFE_GIT -C "$REPO" rev-parse HEAD)
+[ "$BEFORE" = "$AFTER" ] || { echo "⚠️  Tirion committed by itself — review before pushing:"; $SAFE_GIT -C "$REPO" log --no-show-signature --oneline "$BEFORE..$AFTER"; }
 python3 -c "
 import json,sys
 try:
