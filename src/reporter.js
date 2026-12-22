@@ -74,7 +74,7 @@ export function whatWentWrong(facts) {
   const bullets = [];
 
   if (facts.quotaWaits && facts.quotaWaits > 0) {
-    bullets.push(`The free model quota ran dry ${times(facts.quotaWaits)}; each time I slept 15 minutes and picked the same file back up — nothing was lost.`);
+    bullets.push(`The free model quota ran dry ${times(facts.quotaWaits)}; ${facts.quotaWaits === 1 ? 'I' : 'each time I'} slept 15 minutes and picked the same file back up — nothing was lost.`);
   }
 
   if (facts.repairs && facts.repairs > 0) {
