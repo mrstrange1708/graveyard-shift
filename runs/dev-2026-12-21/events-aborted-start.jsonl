@@ -35,3 +35,31 @@
 {"ts":"2026-12-21T13:26:46.404Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
 {"ts":"2026-12-21T13:26:46.406Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
 {"ts":"2026-12-21T13:26:47.093Z","kind":"line","message":"stopped by signal — progress is saved, next start resumes"}
+{"ts":"2026-12-21T15:13:29.857Z","kind":"line","message":"clocked in — lodash → native JavaScript on mrstrange1708/serverless-step-functions; shift ends at 03:13"}
+{"ts":"2026-12-21T15:13:29.857Z","kind":"shift.start","endAt":1797889409856}
+{"ts":"2026-12-21T15:13:33.115Z","kind":"line","message":"surveyor: 28 files still use lodash (28 new)"}
+{"ts":"2026-12-21T15:13:33.116Z","kind":"line","message":"picked up lib/deploy/stepFunctions/iamStrategies/sqs.js (27 left)"}
+{"ts":"2026-12-21T15:13:33.125Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T15:13:33.126Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/sqs.js","step":"read"}
+{"ts":"2026-12-21T15:13:33.126Z","kind":"line","message":"reading lib/deploy/stepFunctions/iamStrategies/sqs.js"}
+{"ts":"2026-12-21T15:13:33.128Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T15:13:48.909Z","kind":"line","message":"checkpoint: done [input,read] next []"}
+{"ts":"2026-12-21T15:13:48.912Z","kind":"line","message":"lib/deploy/stepFunctions/iamStrategies/sqs.js: plan step failed — Model provider google:gemini-3.1-flash-lite failed: 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Pleas"}
+{"ts":"2026-12-21T15:13:48.919Z","kind":"line","message":"picked up lib/deploy/stepFunctions/notificationStrategies/kinesis.js (26 left)"}
+{"ts":"2026-12-21T15:13:48.929Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T15:13:48.930Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/kinesis.js","step":"read"}
+{"ts":"2026-12-21T15:13:48.930Z","kind":"line","message":"reading lib/deploy/stepFunctions/notificationStrategies/kinesis.js"}
+{"ts":"2026-12-21T15:13:48.944Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T15:14:10.429Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T15:14:10.433Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/kinesis.js","step":"migrate"}
+{"ts":"2026-12-21T15:14:10.433Z","kind":"line","message":"planner: MIGRATE (low risk) — All lodash methods (.has, .get) can be safely replaced with optional chaining and nullish coalescing."}
+{"ts":"2026-12-21T15:14:10.433Z","kind":"line","message":"Tirion is migrating lib/deploy/stepFunctions/notificationStrategies/kinesis.js"}
+{"ts":"2026-12-21T15:14:33.060Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-21T15:14:33.137Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T15:14:33.151Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/kinesis.js","step":"inspect"}
+{"ts":"2026-12-21T15:14:33.152Z","kind":"line","message":"inspecting lib/deploy/stepFunctions/notificationStrategies/kinesis.js"}
+{"ts":"2026-12-21T15:14:34.611Z","kind":"line","message":"tests passed, lodash gone, only target changed: yes"}
+{"ts":"2026-12-21T15:14:34.612Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T15:14:34.614Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/kinesis.js","step":"gate"}
+{"ts":"2026-12-21T15:14:34.614Z","kind":"line","message":"gatekeeper checking lib/deploy/stepFunctions/notificationStrategies/kinesis.js"}
+{"ts":"2026-12-21T15:14:36.761Z","kind":"line","message":"stopped by signal — progress is saved, next start resumes"}

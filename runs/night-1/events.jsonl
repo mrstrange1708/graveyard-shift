@@ -1,0 +1,740 @@
+{"ts":"2026-12-21T15:14:40.877Z","kind":"line","message":"clocked in — lodash → native JavaScript on mrstrange1708/serverless-step-functions; shift ends at 03:14"}
+{"ts":"2026-12-21T15:14:40.877Z","kind":"shift.start","endAt":1797889480876}
+{"ts":"2026-12-21T15:14:44.249Z","kind":"line","message":"surveyor: 28 files still use lodash (28 new)"}
+{"ts":"2026-12-21T15:14:44.250Z","kind":"line","message":"picked up lib/deploy/stepFunctions/iamStrategies/sqs.js (27 left)"}
+{"ts":"2026-12-21T15:14:44.263Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T15:14:44.265Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/sqs.js","step":"read"}
+{"ts":"2026-12-21T15:14:44.265Z","kind":"line","message":"reading lib/deploy/stepFunctions/iamStrategies/sqs.js"}
+{"ts":"2026-12-21T15:14:44.273Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T15:14:52.353Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T15:14:52.354Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/sqs.js","step":"migrate"}
+{"ts":"2026-12-21T15:14:52.354Z","kind":"line","message":"planner: MIGRATE (low risk) — The file uses only _.has, which can be replaced by optional chaining or native key existence checks."}
+{"ts":"2026-12-21T15:14:52.354Z","kind":"line","message":"Tirion is migrating lib/deploy/stepFunctions/iamStrategies/sqs.js"}
+{"ts":"2026-12-21T15:15:10.783Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-21T15:15:10.879Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T15:15:10.882Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/sqs.js","step":"inspect"}
+{"ts":"2026-12-21T15:15:10.882Z","kind":"line","message":"inspecting lib/deploy/stepFunctions/iamStrategies/sqs.js"}
+{"ts":"2026-12-21T15:15:12.492Z","kind":"line","message":"tests passed, lodash gone, only target changed: yes"}
+{"ts":"2026-12-21T15:15:12.494Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T15:15:12.496Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/sqs.js","step":"gate"}
+{"ts":"2026-12-21T15:15:12.496Z","kind":"line","message":"gatekeeper checking lib/deploy/stepFunctions/iamStrategies/sqs.js"}
+{"ts":"2026-12-21T15:15:52.002Z","kind":"line","message":"PR #5 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=5)"}
+{"ts":"2026-12-21T15:15:52.012Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T15:15:52.026Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/sqs.js","step":"repair"}
+{"ts":"2026-12-21T15:15:52.028Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T15:15:52.033Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/sqs.js","step":"decide"}
+{"ts":"2026-12-21T15:15:52.033Z","kind":"line","message":"deciding fate of lib/deploy/stepFunctions/iamStrategies/sqs.js"}
+{"ts":"2026-12-21T15:15:57.285Z","kind":"line","message":"MERGED PR #5"}
+{"ts":"2026-12-21T15:15:57.334Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T15:15:57.337Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T15:15:57.339Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T15:15:57.343Z","kind":"line","message":"picked up lib/deploy/stepFunctions/notificationStrategies/kinesis.js (26 left)"}
+{"ts":"2026-12-21T15:15:57.347Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T15:15:57.348Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/kinesis.js","step":"read"}
+{"ts":"2026-12-21T15:15:57.348Z","kind":"line","message":"reading lib/deploy/stepFunctions/notificationStrategies/kinesis.js"}
+{"ts":"2026-12-21T15:15:57.349Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T15:16:50.040Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T15:16:50.042Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/kinesis.js","step":"migrate"}
+{"ts":"2026-12-21T15:16:50.042Z","kind":"line","message":"planner: MIGRATE (low risk) — The file uses basic lodash utilities (.has and .get) which are easily replaceable with optional chaining and nullish coalescing."}
+{"ts":"2026-12-21T15:16:50.042Z","kind":"line","message":"Tirion is migrating lib/deploy/stepFunctions/notificationStrategies/kinesis.js"}
+{"ts":"2026-12-21T15:17:25.966Z","kind":"line","message":"Tirion failed: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. Fo"}
+{"ts":"2026-12-21T15:17:25.968Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T15:17:25.971Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/kinesis.js","step":"inspect"}
+{"ts":"2026-12-21T15:17:25.971Z","kind":"line","message":"inspecting lib/deploy/stepFunctions/notificationStrategies/kinesis.js"}
+{"ts":"2026-12-21T15:17:27.144Z","kind":"line","message":"tests passed, lodash gone, only target changed: yes"}
+{"ts":"2026-12-21T15:17:27.146Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T15:17:27.147Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/kinesis.js","step":"gate"}
+{"ts":"2026-12-21T15:17:27.148Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T15:17:27.149Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/kinesis.js","step":"repair"}
+{"ts":"2026-12-21T15:17:27.149Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T15:17:27.150Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/kinesis.js","step":"decide"}
+{"ts":"2026-12-21T15:17:27.150Z","kind":"line","message":"deciding fate of lib/deploy/stepFunctions/notificationStrategies/kinesis.js"}
+{"ts":"2026-12-21T15:17:27.151Z","kind":"line","message":"REFUSED: Tirion could not complete the change: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please c"}
+{"ts":"2026-12-21T15:17:27.168Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T15:17:27.170Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T15:17:27.171Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T15:17:27.171Z","kind":"line","message":"model provider busy or out of free quota — sleeping 15 min, then retrying lib/deploy/stepFunctions/notificationStrategies/kinesis.js"}
+{"ts":"2026-12-21T15:17:27.171Z","kind":"quota.wait","file":"lib/deploy/stepFunctions/notificationStrategies/kinesis.js"}
+{"ts":"2026-12-21T15:32:27.248Z","kind":"line","message":"picked up lib/deploy/stepFunctions/notificationStrategies/kinesis.js (26 left)"}
+{"ts":"2026-12-21T15:32:27.326Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T15:32:27.328Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/kinesis.js","step":"read"}
+{"ts":"2026-12-21T15:32:27.328Z","kind":"line","message":"reading lib/deploy/stepFunctions/notificationStrategies/kinesis.js"}
+{"ts":"2026-12-21T15:32:27.335Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T15:32:32.072Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T15:32:32.073Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/kinesis.js","step":"migrate"}
+{"ts":"2026-12-21T15:32:32.073Z","kind":"line","message":"planner: MIGRATE (low risk) — The file does not use any lodash functions; it is already using native modern JavaScript patterns."}
+{"ts":"2026-12-21T15:32:32.073Z","kind":"line","message":"Tirion is migrating lib/deploy/stepFunctions/notificationStrategies/kinesis.js"}
+{"ts":"2026-12-21T15:32:37.491Z","kind":"line","message":"Tirion failed: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. Fo"}
+{"ts":"2026-12-21T15:32:37.492Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T15:32:37.493Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/kinesis.js","step":"inspect"}
+{"ts":"2026-12-21T15:32:37.493Z","kind":"line","message":"inspecting lib/deploy/stepFunctions/notificationStrategies/kinesis.js"}
+{"ts":"2026-12-21T15:32:37.524Z","kind":"line","message":"tests FAILED, lodash still there, only target changed: no"}
+{"ts":"2026-12-21T15:32:37.525Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T15:32:37.525Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/kinesis.js","step":"gate"}
+{"ts":"2026-12-21T15:32:37.526Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T15:32:37.526Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/kinesis.js","step":"repair"}
+{"ts":"2026-12-21T15:32:37.527Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T15:32:37.528Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/kinesis.js","step":"decide"}
+{"ts":"2026-12-21T15:32:37.528Z","kind":"line","message":"deciding fate of lib/deploy/stepFunctions/notificationStrategies/kinesis.js"}
+{"ts":"2026-12-21T15:32:37.528Z","kind":"line","message":"REFUSED: Tirion could not complete the change: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please c"}
+{"ts":"2026-12-21T15:32:37.545Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T15:32:37.546Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T15:32:37.547Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T15:32:37.550Z","kind":"line","message":"model provider busy or out of free quota — sleeping 15 min, then retrying lib/deploy/stepFunctions/notificationStrategies/kinesis.js"}
+{"ts":"2026-12-21T15:32:37.550Z","kind":"quota.wait","file":"lib/deploy/stepFunctions/notificationStrategies/kinesis.js"}
+{"ts":"2026-12-21T15:47:37.630Z","kind":"line","message":"picked up lib/deploy/stepFunctions/notificationStrategies/kinesis.js (26 left)"}
+{"ts":"2026-12-21T15:47:37.707Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T15:47:37.709Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/kinesis.js","step":"read"}
+{"ts":"2026-12-21T15:47:37.709Z","kind":"line","message":"reading lib/deploy/stepFunctions/notificationStrategies/kinesis.js"}
+{"ts":"2026-12-21T15:47:37.737Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T15:47:56.940Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T15:47:56.943Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/kinesis.js","step":"migrate"}
+{"ts":"2026-12-21T15:47:56.943Z","kind":"line","message":"planner: MIGRATE (low risk) — All lodash calls (_.has and _.get) can be safely replaced with native optional chaining and standard property access patterns."}
+{"ts":"2026-12-21T15:47:56.943Z","kind":"line","message":"Tirion is migrating lib/deploy/stepFunctions/notificationStrategies/kinesis.js"}
+{"ts":"2026-12-21T15:48:34.302Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-21T15:48:34.417Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T15:48:34.420Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/kinesis.js","step":"inspect"}
+{"ts":"2026-12-21T15:48:34.420Z","kind":"line","message":"inspecting lib/deploy/stepFunctions/notificationStrategies/kinesis.js"}
+{"ts":"2026-12-21T15:48:35.703Z","kind":"line","message":"tests passed, lodash gone, only target changed: yes"}
+{"ts":"2026-12-21T15:48:35.706Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T15:48:35.707Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/kinesis.js","step":"gate"}
+{"ts":"2026-12-21T15:48:35.708Z","kind":"line","message":"gatekeeper checking lib/deploy/stepFunctions/notificationStrategies/kinesis.js"}
+{"ts":"2026-12-21T15:49:15.237Z","kind":"line","message":"PR #6 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=6)"}
+{"ts":"2026-12-21T15:49:15.243Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T15:49:15.246Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/kinesis.js","step":"repair"}
+{"ts":"2026-12-21T15:49:15.248Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T15:49:15.250Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/kinesis.js","step":"decide"}
+{"ts":"2026-12-21T15:49:15.250Z","kind":"line","message":"deciding fate of lib/deploy/stepFunctions/notificationStrategies/kinesis.js"}
+{"ts":"2026-12-21T15:49:20.041Z","kind":"line","message":"MERGED PR #6"}
+{"ts":"2026-12-21T15:49:20.089Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T15:49:20.092Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T15:49:20.094Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T15:49:20.096Z","kind":"line","message":"picked up lib/yamlParser.js (25 left)"}
+{"ts":"2026-12-21T15:49:20.102Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T15:49:20.102Z","kind":"step","file":"lib/yamlParser.js","step":"read"}
+{"ts":"2026-12-21T15:49:20.102Z","kind":"line","message":"reading lib/yamlParser.js"}
+{"ts":"2026-12-21T15:49:20.105Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T15:49:33.688Z","kind":"line","message":"checkpoint: done [input,read] next []"}
+{"ts":"2026-12-21T15:49:33.690Z","kind":"line","message":"lib/yamlParser.js: plan step failed — Model provider google:gemini-3.1-flash-lite failed: 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Pleas"}
+{"ts":"2026-12-21T15:49:33.691Z","kind":"line","message":"model provider busy or out of free quota — sleeping 15 min, then retrying lib/yamlParser.js"}
+{"ts":"2026-12-21T15:49:33.691Z","kind":"quota.wait","file":"lib/yamlParser.js"}
+{"ts":"2026-12-21T16:04:33.768Z","kind":"line","message":"picked up lib/yamlParser.js (25 left)"}
+{"ts":"2026-12-21T16:04:33.854Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:04:33.860Z","kind":"step","file":"lib/yamlParser.js","step":"read"}
+{"ts":"2026-12-21T16:04:33.860Z","kind":"line","message":"reading lib/yamlParser.js"}
+{"ts":"2026-12-21T16:04:33.879Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:04:37.030Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T16:04:37.031Z","kind":"step","file":"lib/yamlParser.js","step":"migrate"}
+{"ts":"2026-12-21T16:04:37.031Z","kind":"line","message":"planner: MIGRATE (low risk) — The file only uses _.isEmpty, which can be safely replaced with native checks that account for null, undefined, empty objects, and empty arrays."}
+{"ts":"2026-12-21T16:04:37.031Z","kind":"line","message":"Tirion is migrating lib/yamlParser.js"}
+{"ts":"2026-12-21T16:08:58.720Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-21T16:08:58.845Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T16:08:58.850Z","kind":"step","file":"lib/yamlParser.js","step":"inspect"}
+{"ts":"2026-12-21T16:08:58.850Z","kind":"line","message":"inspecting lib/yamlParser.js"}
+{"ts":"2026-12-21T16:09:00.448Z","kind":"line","message":"tests passed, lodash gone, only target changed: yes"}
+{"ts":"2026-12-21T16:09:00.453Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T16:09:00.455Z","kind":"step","file":"lib/yamlParser.js","step":"gate"}
+{"ts":"2026-12-21T16:09:00.455Z","kind":"line","message":"gatekeeper checking lib/yamlParser.js"}
+{"ts":"2026-12-21T16:09:39.738Z","kind":"line","message":"PR #7 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=7)"}
+{"ts":"2026-12-21T16:09:39.748Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T16:09:39.754Z","kind":"step","file":"lib/yamlParser.js","step":"repair"}
+{"ts":"2026-12-21T16:09:39.759Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T16:09:39.762Z","kind":"step","file":"lib/yamlParser.js","step":"decide"}
+{"ts":"2026-12-21T16:09:39.763Z","kind":"line","message":"deciding fate of lib/yamlParser.js"}
+{"ts":"2026-12-21T16:09:44.979Z","kind":"line","message":"MERGED PR #7"}
+{"ts":"2026-12-21T16:09:45.077Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T16:09:45.081Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:09:45.082Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:09:45.084Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/requestValidators.js (24 left)"}
+{"ts":"2026-12-21T16:09:45.088Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:09:45.088Z","kind":"step","file":"lib/deploy/events/apiGateway/requestValidators.js","step":"read"}
+{"ts":"2026-12-21T16:09:45.088Z","kind":"line","message":"reading lib/deploy/events/apiGateway/requestValidators.js"}
+{"ts":"2026-12-21T16:09:45.090Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:10:40.156Z","kind":"line","message":"checkpoint: done [input,read] next []"}
+{"ts":"2026-12-21T16:10:40.162Z","kind":"line","message":"lib/deploy/events/apiGateway/requestValidators.js: plan step failed — Model provider google:gemini-3.1-flash-lite failed: 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Pleas"}
+{"ts":"2026-12-21T16:10:40.164Z","kind":"line","message":"model provider busy or out of free quota — sleeping 15 min, then retrying lib/deploy/events/apiGateway/requestValidators.js"}
+{"ts":"2026-12-21T16:10:40.164Z","kind":"quota.wait","file":"lib/deploy/events/apiGateway/requestValidators.js"}
+{"ts":"2026-12-21T16:25:40.251Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/requestValidators.js (24 left)"}
+{"ts":"2026-12-21T16:25:40.361Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:25:40.364Z","kind":"step","file":"lib/deploy/events/apiGateway/requestValidators.js","step":"read"}
+{"ts":"2026-12-21T16:25:40.365Z","kind":"line","message":"reading lib/deploy/events/apiGateway/requestValidators.js"}
+{"ts":"2026-12-21T16:25:40.373Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:25:48.569Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T16:25:48.570Z","kind":"step","file":"lib/deploy/events/apiGateway/requestValidators.js","step":"migrate"}
+{"ts":"2026-12-21T16:25:48.571Z","kind":"line","message":"planner: MIGRATE (low risk) — The file uses basic lodash checks (_.isObject, _.get) which can be easily replaced by 'typeof val === \"object\" && val !== null' and optional chaining."}
+{"ts":"2026-12-21T16:25:48.571Z","kind":"line","message":"Tirion is migrating lib/deploy/events/apiGateway/requestValidators.js"}
+{"ts":"2026-12-21T16:26:20.576Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-21T16:26:20.637Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T16:26:20.641Z","kind":"step","file":"lib/deploy/events/apiGateway/requestValidators.js","step":"inspect"}
+{"ts":"2026-12-21T16:26:20.641Z","kind":"line","message":"inspecting lib/deploy/events/apiGateway/requestValidators.js"}
+{"ts":"2026-12-21T16:26:21.797Z","kind":"line","message":"tests passed, lodash gone, only target changed: yes"}
+{"ts":"2026-12-21T16:26:21.799Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T16:26:21.801Z","kind":"step","file":"lib/deploy/events/apiGateway/requestValidators.js","step":"gate"}
+{"ts":"2026-12-21T16:26:21.801Z","kind":"line","message":"gatekeeper checking lib/deploy/events/apiGateway/requestValidators.js"}
+{"ts":"2026-12-21T16:27:01.490Z","kind":"line","message":"PR #8 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=8)"}
+{"ts":"2026-12-21T16:27:01.499Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T16:27:01.502Z","kind":"step","file":"lib/deploy/events/apiGateway/requestValidators.js","step":"repair"}
+{"ts":"2026-12-21T16:27:01.506Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T16:27:01.508Z","kind":"step","file":"lib/deploy/events/apiGateway/requestValidators.js","step":"decide"}
+{"ts":"2026-12-21T16:27:01.508Z","kind":"line","message":"deciding fate of lib/deploy/events/apiGateway/requestValidators.js"}
+{"ts":"2026-12-21T16:27:06.297Z","kind":"line","message":"MERGED PR #8"}
+{"ts":"2026-12-21T16:27:06.340Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T16:27:06.344Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:27:06.345Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:27:06.346Z","kind":"line","message":"picked up lib/deploy/stepFunctions/iamStrategies/lambda.js (23 left)"}
+{"ts":"2026-12-21T16:27:06.350Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:27:06.350Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/lambda.js","step":"read"}
+{"ts":"2026-12-21T16:27:06.350Z","kind":"line","message":"reading lib/deploy/stepFunctions/iamStrategies/lambda.js"}
+{"ts":"2026-12-21T16:27:06.353Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:27:08.584Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T16:27:08.585Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/lambda.js","step":"migrate"}
+{"ts":"2026-12-21T16:27:08.585Z","kind":"line","message":"planner: MIGRATE (low risk) — The file uses basic lodash checks (isString, has) that are easily replaceable with typeof, in-operator, or Object.hasOwn."}
+{"ts":"2026-12-21T16:27:08.586Z","kind":"line","message":"Tirion is migrating lib/deploy/stepFunctions/iamStrategies/lambda.js"}
+{"ts":"2026-12-21T16:27:46.449Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-21T16:27:46.513Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T16:27:46.514Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/lambda.js","step":"inspect"}
+{"ts":"2026-12-21T16:27:46.514Z","kind":"line","message":"inspecting lib/deploy/stepFunctions/iamStrategies/lambda.js"}
+{"ts":"2026-12-21T16:27:47.742Z","kind":"line","message":"tests passed, lodash gone, only target changed: yes"}
+{"ts":"2026-12-21T16:27:47.744Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T16:27:47.745Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/lambda.js","step":"gate"}
+{"ts":"2026-12-21T16:27:47.745Z","kind":"line","message":"gatekeeper checking lib/deploy/stepFunctions/iamStrategies/lambda.js"}
+{"ts":"2026-12-21T16:28:42.504Z","kind":"line","message":"PR #9 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=9)"}
+{"ts":"2026-12-21T16:28:42.510Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T16:28:42.515Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/lambda.js","step":"repair"}
+{"ts":"2026-12-21T16:28:42.519Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T16:28:42.524Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/lambda.js","step":"decide"}
+{"ts":"2026-12-21T16:28:42.524Z","kind":"line","message":"deciding fate of lib/deploy/stepFunctions/iamStrategies/lambda.js"}
+{"ts":"2026-12-21T16:28:48.169Z","kind":"line","message":"MERGED PR #9"}
+{"ts":"2026-12-21T16:28:48.223Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T16:28:48.226Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:28:48.227Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:28:48.228Z","kind":"line","message":"picked up lib/deploy/stepFunctions/notificationStrategies/sqs.js (22 left)"}
+{"ts":"2026-12-21T16:28:48.231Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:28:48.231Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/sqs.js","step":"read"}
+{"ts":"2026-12-21T16:28:48.231Z","kind":"line","message":"reading lib/deploy/stepFunctions/notificationStrategies/sqs.js"}
+{"ts":"2026-12-21T16:28:48.232Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:28:54.299Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T16:28:54.299Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/sqs.js","step":"migrate"}
+{"ts":"2026-12-21T16:28:54.300Z","kind":"line","message":"planner: MIGRATE (low risk) — The file uses basic lodash functions (isString, last, has, get) that can be easily replaced with native JS (typeof, array indexing, optional chaining/in operator)."}
+{"ts":"2026-12-21T16:28:54.300Z","kind":"line","message":"Tirion is migrating lib/deploy/stepFunctions/notificationStrategies/sqs.js"}
+{"ts":"2026-12-21T16:29:38.335Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-21T16:29:38.393Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T16:29:38.396Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/sqs.js","step":"inspect"}
+{"ts":"2026-12-21T16:29:38.396Z","kind":"line","message":"inspecting lib/deploy/stepFunctions/notificationStrategies/sqs.js"}
+{"ts":"2026-12-21T16:29:39.552Z","kind":"line","message":"tests passed, lodash gone, only target changed: yes"}
+{"ts":"2026-12-21T16:29:39.553Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T16:29:39.554Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/sqs.js","step":"gate"}
+{"ts":"2026-12-21T16:29:39.554Z","kind":"line","message":"gatekeeper checking lib/deploy/stepFunctions/notificationStrategies/sqs.js"}
+{"ts":"2026-12-21T16:30:34.589Z","kind":"line","message":"PR #10 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=10)"}
+{"ts":"2026-12-21T16:30:34.593Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T16:30:34.597Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/sqs.js","step":"repair"}
+{"ts":"2026-12-21T16:30:34.599Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T16:30:34.601Z","kind":"step","file":"lib/deploy/stepFunctions/notificationStrategies/sqs.js","step":"decide"}
+{"ts":"2026-12-21T16:30:34.601Z","kind":"line","message":"deciding fate of lib/deploy/stepFunctions/notificationStrategies/sqs.js"}
+{"ts":"2026-12-21T16:30:39.559Z","kind":"line","message":"MERGED PR #10"}
+{"ts":"2026-12-21T16:30:39.604Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T16:30:39.608Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:30:39.609Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:30:39.610Z","kind":"line","message":"picked up lib/deploy/stepFunctions/iamStrategies/redshiftData.js (21 left)"}
+{"ts":"2026-12-21T16:30:39.614Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:30:39.615Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/redshiftData.js","step":"read"}
+{"ts":"2026-12-21T16:30:39.615Z","kind":"line","message":"reading lib/deploy/stepFunctions/iamStrategies/redshiftData.js"}
+{"ts":"2026-12-21T16:30:39.616Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:30:43.120Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T16:30:43.121Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/redshiftData.js","step":"migrate"}
+{"ts":"2026-12-21T16:30:43.122Z","kind":"line","message":"planner: MIGRATE (low risk) — The file uses only _.has, which can be safely replaced with optional chaining and nullish checks."}
+{"ts":"2026-12-21T16:30:43.122Z","kind":"line","message":"Tirion is migrating lib/deploy/stepFunctions/iamStrategies/redshiftData.js"}
+{"ts":"2026-12-21T16:31:00.526Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-21T16:31:00.596Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T16:31:00.599Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/redshiftData.js","step":"inspect"}
+{"ts":"2026-12-21T16:31:00.599Z","kind":"line","message":"inspecting lib/deploy/stepFunctions/iamStrategies/redshiftData.js"}
+{"ts":"2026-12-21T16:31:01.828Z","kind":"line","message":"tests passed, lodash gone, only target changed: yes"}
+{"ts":"2026-12-21T16:31:01.830Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T16:31:01.831Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/redshiftData.js","step":"gate"}
+{"ts":"2026-12-21T16:31:01.831Z","kind":"line","message":"gatekeeper checking lib/deploy/stepFunctions/iamStrategies/redshiftData.js"}
+{"ts":"2026-12-21T16:31:41.186Z","kind":"line","message":"PR #11 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=11)"}
+{"ts":"2026-12-21T16:31:41.193Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T16:31:41.198Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/redshiftData.js","step":"repair"}
+{"ts":"2026-12-21T16:31:41.202Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T16:31:41.204Z","kind":"step","file":"lib/deploy/stepFunctions/iamStrategies/redshiftData.js","step":"decide"}
+{"ts":"2026-12-21T16:31:41.205Z","kind":"line","message":"deciding fate of lib/deploy/stepFunctions/iamStrategies/redshiftData.js"}
+{"ts":"2026-12-21T16:31:45.895Z","kind":"line","message":"MERGED PR #11"}
+{"ts":"2026-12-21T16:31:45.968Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T16:31:45.969Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:31:45.970Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:31:45.971Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/validate.js (20 left)"}
+{"ts":"2026-12-21T16:31:45.972Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:31:45.973Z","kind":"step","file":"lib/deploy/events/apiGateway/validate.js","step":"read"}
+{"ts":"2026-12-21T16:31:45.973Z","kind":"line","message":"reading lib/deploy/events/apiGateway/validate.js"}
+{"ts":"2026-12-21T16:31:45.974Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:33:06.477Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T16:33:06.480Z","kind":"step","file":"lib/deploy/events/apiGateway/validate.js","step":"migrate"}
+{"ts":"2026-12-21T16:33:06.481Z","kind":"line","message":"planner: MIGRATE (low risk) — All lodash methods used (_.forEach, _.has, _.get, _.union, _.isString) have straightforward native replacements (Array.prototype.forEach, 'in' operator/Object.prototype.hasOwnProperty, optional chaining/nullish coalescing, Set for uniqueness, typeof)."}
+{"ts":"2026-12-21T16:33:06.481Z","kind":"line","message":"Tirion is migrating lib/deploy/events/apiGateway/validate.js"}
+{"ts":"2026-12-21T16:34:52.662Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-21T16:34:52.735Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T16:34:52.745Z","kind":"step","file":"lib/deploy/events/apiGateway/validate.js","step":"inspect"}
+{"ts":"2026-12-21T16:34:52.745Z","kind":"line","message":"inspecting lib/deploy/events/apiGateway/validate.js"}
+{"ts":"2026-12-21T16:34:54.256Z","kind":"line","message":"tests passed, lodash gone, only target changed: yes"}
+{"ts":"2026-12-21T16:34:54.259Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T16:34:54.261Z","kind":"step","file":"lib/deploy/events/apiGateway/validate.js","step":"gate"}
+{"ts":"2026-12-21T16:34:54.261Z","kind":"line","message":"gatekeeper checking lib/deploy/events/apiGateway/validate.js"}
+{"ts":"2026-12-21T16:35:35.017Z","kind":"line","message":"PR #12 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=12)"}
+{"ts":"2026-12-21T16:35:35.032Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T16:35:35.037Z","kind":"step","file":"lib/deploy/events/apiGateway/validate.js","step":"repair"}
+{"ts":"2026-12-21T16:35:35.040Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T16:35:35.050Z","kind":"step","file":"lib/deploy/events/apiGateway/validate.js","step":"decide"}
+{"ts":"2026-12-21T16:35:35.050Z","kind":"line","message":"deciding fate of lib/deploy/events/apiGateway/validate.js"}
+{"ts":"2026-12-21T16:35:41.094Z","kind":"line","message":"MERGED PR #12"}
+{"ts":"2026-12-21T16:35:41.148Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T16:35:41.153Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:35:41.155Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:35:41.157Z","kind":"line","message":"picked up lib/utils/aws.js (19 left)"}
+{"ts":"2026-12-21T16:35:41.160Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:35:41.160Z","kind":"step","file":"lib/utils/aws.js","step":"read"}
+{"ts":"2026-12-21T16:35:41.160Z","kind":"line","message":"reading lib/utils/aws.js"}
+{"ts":"2026-12-21T16:35:41.162Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:37:16.318Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T16:37:16.321Z","kind":"step","file":"lib/utils/aws.js","step":"migrate"}
+{"ts":"2026-12-21T16:37:16.322Z","kind":"line","message":"planner: MIGRATE (medium risk) — The file uses lodash for object property checks, deep path access, and type checking, all of which are easily replicable with native JS like Object.hasOwn, optional chaining, and typeof/constructor checks."}
+{"ts":"2026-12-21T16:37:16.322Z","kind":"line","message":"Tirion is migrating lib/utils/aws.js"}
+{"ts":"2026-12-21T16:38:30.099Z","kind":"line","message":"Tirion finished (completed)"}
+{"ts":"2026-12-21T16:38:30.209Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T16:38:30.210Z","kind":"step","file":"lib/utils/aws.js","step":"inspect"}
+{"ts":"2026-12-21T16:38:30.211Z","kind":"line","message":"inspecting lib/utils/aws.js"}
+{"ts":"2026-12-21T16:38:31.511Z","kind":"line","message":"tests passed, lodash gone, only target changed: yes"}
+{"ts":"2026-12-21T16:38:31.514Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T16:38:31.515Z","kind":"step","file":"lib/utils/aws.js","step":"gate"}
+{"ts":"2026-12-21T16:38:31.516Z","kind":"line","message":"gatekeeper checking lib/utils/aws.js"}
+{"ts":"2026-12-21T16:39:26.537Z","kind":"line","message":"PR #13 opened → SonarQube gate OK (https://sonarcloud.io/dashboard?id=mrstrange1708_serverless-step-functions&pullRequest=13)"}
+{"ts":"2026-12-21T16:39:26.544Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T16:39:26.552Z","kind":"step","file":"lib/utils/aws.js","step":"repair"}
+{"ts":"2026-12-21T16:39:26.555Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T16:39:26.556Z","kind":"step","file":"lib/utils/aws.js","step":"decide"}
+{"ts":"2026-12-21T16:39:26.556Z","kind":"line","message":"deciding fate of lib/utils/aws.js"}
+{"ts":"2026-12-21T16:39:33.738Z","kind":"line","message":"MERGED PR #13"}
+{"ts":"2026-12-21T16:39:33.817Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T16:39:33.820Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:39:33.821Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:39:33.823Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/authorizers.js (18 left)"}
+{"ts":"2026-12-21T16:39:33.826Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:39:33.827Z","kind":"step","file":"lib/deploy/events/apiGateway/authorizers.js","step":"read"}
+{"ts":"2026-12-21T16:39:33.827Z","kind":"line","message":"reading lib/deploy/events/apiGateway/authorizers.js"}
+{"ts":"2026-12-21T16:39:33.829Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:39:46.895Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T16:39:46.897Z","kind":"step","file":"lib/deploy/events/apiGateway/authorizers.js","step":"migrate"}
+{"ts":"2026-12-21T16:39:46.898Z","kind":"line","message":"planner: SKIP (medium risk) — needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:39:46.900Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T16:39:46.901Z","kind":"step","file":"lib/deploy/events/apiGateway/authorizers.js","step":"inspect"}
+{"ts":"2026-12-21T16:39:46.903Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T16:39:46.903Z","kind":"step","file":"lib/deploy/events/apiGateway/authorizers.js","step":"gate"}
+{"ts":"2026-12-21T16:39:46.904Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T16:39:46.905Z","kind":"step","file":"lib/deploy/events/apiGateway/authorizers.js","step":"repair"}
+{"ts":"2026-12-21T16:39:46.906Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T16:39:46.906Z","kind":"step","file":"lib/deploy/events/apiGateway/authorizers.js","step":"decide"}
+{"ts":"2026-12-21T16:39:46.906Z","kind":"line","message":"deciding fate of lib/deploy/events/apiGateway/authorizers.js"}
+{"ts":"2026-12-21T16:39:46.907Z","kind":"line","message":"SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:39:46.940Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T16:39:46.941Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:39:46.941Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:39:46.942Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/deployment.js (17 left)"}
+{"ts":"2026-12-21T16:39:46.943Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:39:46.944Z","kind":"step","file":"lib/deploy/events/apiGateway/deployment.js","step":"read"}
+{"ts":"2026-12-21T16:39:46.944Z","kind":"line","message":"reading lib/deploy/events/apiGateway/deployment.js"}
+{"ts":"2026-12-21T16:39:46.945Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:39:51.312Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T16:39:51.313Z","kind":"step","file":"lib/deploy/events/apiGateway/deployment.js","step":"migrate"}
+{"ts":"2026-12-21T16:39:51.313Z","kind":"line","message":"planner: SKIP (high risk) — needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:39:51.314Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T16:39:51.314Z","kind":"step","file":"lib/deploy/events/apiGateway/deployment.js","step":"inspect"}
+{"ts":"2026-12-21T16:39:51.315Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T16:39:51.315Z","kind":"step","file":"lib/deploy/events/apiGateway/deployment.js","step":"gate"}
+{"ts":"2026-12-21T16:39:51.316Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T16:39:51.317Z","kind":"step","file":"lib/deploy/events/apiGateway/deployment.js","step":"repair"}
+{"ts":"2026-12-21T16:39:51.317Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T16:39:51.318Z","kind":"step","file":"lib/deploy/events/apiGateway/deployment.js","step":"decide"}
+{"ts":"2026-12-21T16:39:51.318Z","kind":"line","message":"deciding fate of lib/deploy/events/apiGateway/deployment.js"}
+{"ts":"2026-12-21T16:39:51.318Z","kind":"line","message":"SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:39:51.343Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T16:39:51.344Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:39:51.344Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:39:51.345Z","kind":"line","message":"picked up lib/deploy/stepFunctions/compileActivities.js (16 left)"}
+{"ts":"2026-12-21T16:39:51.347Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:39:51.347Z","kind":"step","file":"lib/deploy/stepFunctions/compileActivities.js","step":"read"}
+{"ts":"2026-12-21T16:39:51.347Z","kind":"line","message":"reading lib/deploy/stepFunctions/compileActivities.js"}
+{"ts":"2026-12-21T16:39:51.349Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:39:54.018Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T16:39:54.020Z","kind":"step","file":"lib/deploy/stepFunctions/compileActivities.js","step":"migrate"}
+{"ts":"2026-12-21T16:39:54.022Z","kind":"line","message":"planner: SKIP (high risk) — needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:39:54.023Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T16:39:54.024Z","kind":"step","file":"lib/deploy/stepFunctions/compileActivities.js","step":"inspect"}
+{"ts":"2026-12-21T16:39:54.025Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T16:39:54.025Z","kind":"step","file":"lib/deploy/stepFunctions/compileActivities.js","step":"gate"}
+{"ts":"2026-12-21T16:39:54.026Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T16:39:54.027Z","kind":"step","file":"lib/deploy/stepFunctions/compileActivities.js","step":"repair"}
+{"ts":"2026-12-21T16:39:54.028Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T16:39:54.029Z","kind":"step","file":"lib/deploy/stepFunctions/compileActivities.js","step":"decide"}
+{"ts":"2026-12-21T16:39:54.029Z","kind":"line","message":"deciding fate of lib/deploy/stepFunctions/compileActivities.js"}
+{"ts":"2026-12-21T16:39:54.030Z","kind":"line","message":"SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:39:54.055Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T16:39:54.056Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:39:54.056Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:39:54.057Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/apiKeys.js (15 left)"}
+{"ts":"2026-12-21T16:39:54.059Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:39:54.059Z","kind":"step","file":"lib/deploy/events/apiGateway/apiKeys.js","step":"read"}
+{"ts":"2026-12-21T16:39:54.059Z","kind":"line","message":"reading lib/deploy/events/apiGateway/apiKeys.js"}
+{"ts":"2026-12-21T16:39:54.060Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:40:56.702Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T16:40:56.704Z","kind":"step","file":"lib/deploy/events/apiGateway/apiKeys.js","step":"migrate"}
+{"ts":"2026-12-21T16:40:56.704Z","kind":"line","message":"planner: SKIP (high risk) — needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:40:56.706Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T16:40:56.707Z","kind":"step","file":"lib/deploy/events/apiGateway/apiKeys.js","step":"inspect"}
+{"ts":"2026-12-21T16:40:56.708Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T16:40:56.709Z","kind":"step","file":"lib/deploy/events/apiGateway/apiKeys.js","step":"gate"}
+{"ts":"2026-12-21T16:40:56.710Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T16:40:56.710Z","kind":"step","file":"lib/deploy/events/apiGateway/apiKeys.js","step":"repair"}
+{"ts":"2026-12-21T16:40:56.711Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T16:40:56.712Z","kind":"step","file":"lib/deploy/events/apiGateway/apiKeys.js","step":"decide"}
+{"ts":"2026-12-21T16:40:56.712Z","kind":"line","message":"deciding fate of lib/deploy/events/apiGateway/apiKeys.js"}
+{"ts":"2026-12-21T16:40:56.713Z","kind":"line","message":"SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:40:56.770Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T16:40:56.771Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:40:56.771Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:40:56.772Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/usagePlanKeys.js (14 left)"}
+{"ts":"2026-12-21T16:40:56.773Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:40:56.774Z","kind":"step","file":"lib/deploy/events/apiGateway/usagePlanKeys.js","step":"read"}
+{"ts":"2026-12-21T16:40:56.774Z","kind":"line","message":"reading lib/deploy/events/apiGateway/usagePlanKeys.js"}
+{"ts":"2026-12-21T16:40:56.774Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:40:57.766Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T16:40:57.768Z","kind":"step","file":"lib/deploy/events/apiGateway/usagePlanKeys.js","step":"migrate"}
+{"ts":"2026-12-21T16:40:57.768Z","kind":"line","message":"planner: SKIP (high risk) — needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:40:57.771Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T16:40:57.772Z","kind":"step","file":"lib/deploy/events/apiGateway/usagePlanKeys.js","step":"inspect"}
+{"ts":"2026-12-21T16:40:57.774Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T16:40:57.775Z","kind":"step","file":"lib/deploy/events/apiGateway/usagePlanKeys.js","step":"gate"}
+{"ts":"2026-12-21T16:40:57.776Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T16:40:57.776Z","kind":"step","file":"lib/deploy/events/apiGateway/usagePlanKeys.js","step":"repair"}
+{"ts":"2026-12-21T16:40:57.778Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T16:40:57.778Z","kind":"step","file":"lib/deploy/events/apiGateway/usagePlanKeys.js","step":"decide"}
+{"ts":"2026-12-21T16:40:57.778Z","kind":"line","message":"deciding fate of lib/deploy/events/apiGateway/usagePlanKeys.js"}
+{"ts":"2026-12-21T16:40:57.779Z","kind":"line","message":"SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:40:57.802Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T16:40:57.803Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:40:57.804Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:40:57.805Z","kind":"line","message":"picked up lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js (13 left)"}
+{"ts":"2026-12-21T16:40:57.806Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:40:57.806Z","kind":"step","file":"lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js","step":"read"}
+{"ts":"2026-12-21T16:40:57.806Z","kind":"line","message":"reading lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js"}
+{"ts":"2026-12-21T16:40:57.807Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:41:14.451Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T16:41:14.454Z","kind":"step","file":"lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js","step":"migrate"}
+{"ts":"2026-12-21T16:41:14.458Z","kind":"line","message":"planner: SKIP (high risk) — needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:41:14.461Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T16:41:14.462Z","kind":"step","file":"lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js","step":"inspect"}
+{"ts":"2026-12-21T16:41:14.463Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T16:41:14.464Z","kind":"step","file":"lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js","step":"gate"}
+{"ts":"2026-12-21T16:41:14.466Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T16:41:14.467Z","kind":"step","file":"lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js","step":"repair"}
+{"ts":"2026-12-21T16:41:14.468Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T16:41:14.469Z","kind":"step","file":"lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js","step":"decide"}
+{"ts":"2026-12-21T16:41:14.469Z","kind":"line","message":"deciding fate of lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js"}
+{"ts":"2026-12-21T16:41:14.470Z","kind":"line","message":"SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:41:14.503Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T16:41:14.503Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:41:14.504Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:41:14.505Z","kind":"line","message":"picked up lib/deploy/events/schedule/compileScheduledEvents.js (12 left)"}
+{"ts":"2026-12-21T16:41:14.506Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:41:14.507Z","kind":"step","file":"lib/deploy/events/schedule/compileScheduledEvents.js","step":"read"}
+{"ts":"2026-12-21T16:41:14.507Z","kind":"line","message":"reading lib/deploy/events/schedule/compileScheduledEvents.js"}
+{"ts":"2026-12-21T16:41:14.508Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:41:16.877Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T16:41:16.880Z","kind":"step","file":"lib/deploy/events/schedule/compileScheduledEvents.js","step":"migrate"}
+{"ts":"2026-12-21T16:41:16.881Z","kind":"line","message":"planner: SKIP (high risk) — needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:41:16.883Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T16:41:16.884Z","kind":"step","file":"lib/deploy/events/schedule/compileScheduledEvents.js","step":"inspect"}
+{"ts":"2026-12-21T16:41:16.886Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T16:41:16.887Z","kind":"step","file":"lib/deploy/events/schedule/compileScheduledEvents.js","step":"gate"}
+{"ts":"2026-12-21T16:41:16.888Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T16:41:16.889Z","kind":"step","file":"lib/deploy/events/schedule/compileScheduledEvents.js","step":"repair"}
+{"ts":"2026-12-21T16:41:16.890Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T16:41:16.891Z","kind":"step","file":"lib/deploy/events/schedule/compileScheduledEvents.js","step":"decide"}
+{"ts":"2026-12-21T16:41:16.891Z","kind":"line","message":"deciding fate of lib/deploy/events/schedule/compileScheduledEvents.js"}
+{"ts":"2026-12-21T16:41:16.892Z","kind":"line","message":"SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:41:16.917Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T16:41:16.918Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:41:16.919Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:41:16.920Z","kind":"line","message":"picked up lib/index.js (11 left)"}
+{"ts":"2026-12-21T16:41:16.922Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:41:16.922Z","kind":"step","file":"lib/index.js","step":"read"}
+{"ts":"2026-12-21T16:41:16.922Z","kind":"line","message":"reading lib/index.js"}
+{"ts":"2026-12-21T16:41:16.924Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:41:25.335Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T16:41:25.336Z","kind":"step","file":"lib/index.js","step":"migrate"}
+{"ts":"2026-12-21T16:41:25.337Z","kind":"line","message":"planner: SKIP (medium risk) — needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:41:25.338Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T16:41:25.340Z","kind":"step","file":"lib/index.js","step":"inspect"}
+{"ts":"2026-12-21T16:41:25.342Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T16:41:25.343Z","kind":"step","file":"lib/index.js","step":"gate"}
+{"ts":"2026-12-21T16:41:25.345Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T16:41:25.345Z","kind":"step","file":"lib/index.js","step":"repair"}
+{"ts":"2026-12-21T16:41:25.347Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T16:41:25.347Z","kind":"step","file":"lib/index.js","step":"decide"}
+{"ts":"2026-12-21T16:41:25.348Z","kind":"line","message":"deciding fate of lib/index.js"}
+{"ts":"2026-12-21T16:41:25.348Z","kind":"line","message":"SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:41:25.371Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T16:41:25.372Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:41:25.373Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:41:25.374Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/restApi.js (10 left)"}
+{"ts":"2026-12-21T16:41:25.375Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:41:25.375Z","kind":"step","file":"lib/deploy/events/apiGateway/restApi.js","step":"read"}
+{"ts":"2026-12-21T16:41:25.375Z","kind":"line","message":"reading lib/deploy/events/apiGateway/restApi.js"}
+{"ts":"2026-12-21T16:41:25.376Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:41:40.292Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T16:41:40.294Z","kind":"step","file":"lib/deploy/events/apiGateway/restApi.js","step":"migrate"}
+{"ts":"2026-12-21T16:41:40.295Z","kind":"line","message":"planner: SKIP (high risk) — needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:41:40.296Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T16:41:40.297Z","kind":"step","file":"lib/deploy/events/apiGateway/restApi.js","step":"inspect"}
+{"ts":"2026-12-21T16:41:40.298Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T16:41:40.298Z","kind":"step","file":"lib/deploy/events/apiGateway/restApi.js","step":"gate"}
+{"ts":"2026-12-21T16:41:40.299Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T16:41:40.300Z","kind":"step","file":"lib/deploy/events/apiGateway/restApi.js","step":"repair"}
+{"ts":"2026-12-21T16:41:40.301Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T16:41:40.301Z","kind":"step","file":"lib/deploy/events/apiGateway/restApi.js","step":"decide"}
+{"ts":"2026-12-21T16:41:40.301Z","kind":"line","message":"deciding fate of lib/deploy/events/apiGateway/restApi.js"}
+{"ts":"2026-12-21T16:41:40.302Z","kind":"line","message":"SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:41:40.333Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T16:41:40.334Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:41:40.334Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:41:40.335Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/iamRole.js (9 left)"}
+{"ts":"2026-12-21T16:41:40.336Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:41:40.336Z","kind":"step","file":"lib/deploy/events/apiGateway/iamRole.js","step":"read"}
+{"ts":"2026-12-21T16:41:40.336Z","kind":"line","message":"reading lib/deploy/events/apiGateway/iamRole.js"}
+{"ts":"2026-12-21T16:41:40.337Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:41:57.864Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T16:41:57.866Z","kind":"step","file":"lib/deploy/events/apiGateway/iamRole.js","step":"migrate"}
+{"ts":"2026-12-21T16:41:57.866Z","kind":"line","message":"planner: SKIP (high risk) — needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:41:57.868Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T16:41:57.869Z","kind":"step","file":"lib/deploy/events/apiGateway/iamRole.js","step":"inspect"}
+{"ts":"2026-12-21T16:41:57.870Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T16:41:57.871Z","kind":"step","file":"lib/deploy/events/apiGateway/iamRole.js","step":"gate"}
+{"ts":"2026-12-21T16:41:57.871Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T16:41:57.872Z","kind":"step","file":"lib/deploy/events/apiGateway/iamRole.js","step":"repair"}
+{"ts":"2026-12-21T16:41:57.873Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T16:41:57.874Z","kind":"step","file":"lib/deploy/events/apiGateway/iamRole.js","step":"decide"}
+{"ts":"2026-12-21T16:41:57.874Z","kind":"line","message":"deciding fate of lib/deploy/events/apiGateway/iamRole.js"}
+{"ts":"2026-12-21T16:41:57.874Z","kind":"line","message":"SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:41:57.903Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T16:41:57.903Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:41:57.904Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:41:57.905Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/cors.js (8 left)"}
+{"ts":"2026-12-21T16:41:57.906Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:41:57.906Z","kind":"step","file":"lib/deploy/events/apiGateway/cors.js","step":"read"}
+{"ts":"2026-12-21T16:41:57.906Z","kind":"line","message":"reading lib/deploy/events/apiGateway/cors.js"}
+{"ts":"2026-12-21T16:41:57.907Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:42:01.777Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T16:42:01.779Z","kind":"step","file":"lib/deploy/events/apiGateway/cors.js","step":"migrate"}
+{"ts":"2026-12-21T16:42:01.780Z","kind":"line","message":"planner: SKIP (high risk) — needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:42:01.782Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T16:42:01.783Z","kind":"step","file":"lib/deploy/events/apiGateway/cors.js","step":"inspect"}
+{"ts":"2026-12-21T16:42:01.786Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T16:42:01.787Z","kind":"step","file":"lib/deploy/events/apiGateway/cors.js","step":"gate"}
+{"ts":"2026-12-21T16:42:01.788Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T16:42:01.788Z","kind":"step","file":"lib/deploy/events/apiGateway/cors.js","step":"repair"}
+{"ts":"2026-12-21T16:42:01.790Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T16:42:01.790Z","kind":"step","file":"lib/deploy/events/apiGateway/cors.js","step":"decide"}
+{"ts":"2026-12-21T16:42:01.790Z","kind":"line","message":"deciding fate of lib/deploy/events/apiGateway/cors.js"}
+{"ts":"2026-12-21T16:42:01.791Z","kind":"line","message":"SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:42:01.816Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T16:42:01.817Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:42:01.818Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:42:01.818Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/lambdaPermissions.js (7 left)"}
+{"ts":"2026-12-21T16:42:01.819Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:42:01.819Z","kind":"step","file":"lib/deploy/events/apiGateway/lambdaPermissions.js","step":"read"}
+{"ts":"2026-12-21T16:42:01.820Z","kind":"line","message":"reading lib/deploy/events/apiGateway/lambdaPermissions.js"}
+{"ts":"2026-12-21T16:42:01.820Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:42:04.048Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T16:42:04.048Z","kind":"step","file":"lib/deploy/events/apiGateway/lambdaPermissions.js","step":"migrate"}
+{"ts":"2026-12-21T16:42:04.049Z","kind":"line","message":"planner: SKIP (high risk) — needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:42:04.049Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T16:42:04.050Z","kind":"step","file":"lib/deploy/events/apiGateway/lambdaPermissions.js","step":"inspect"}
+{"ts":"2026-12-21T16:42:04.051Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T16:42:04.051Z","kind":"step","file":"lib/deploy/events/apiGateway/lambdaPermissions.js","step":"gate"}
+{"ts":"2026-12-21T16:42:04.052Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T16:42:04.052Z","kind":"step","file":"lib/deploy/events/apiGateway/lambdaPermissions.js","step":"repair"}
+{"ts":"2026-12-21T16:42:04.053Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T16:42:04.054Z","kind":"step","file":"lib/deploy/events/apiGateway/lambdaPermissions.js","step":"decide"}
+{"ts":"2026-12-21T16:42:04.054Z","kind":"line","message":"deciding fate of lib/deploy/events/apiGateway/lambdaPermissions.js"}
+{"ts":"2026-12-21T16:42:04.055Z","kind":"line","message":"SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:42:04.078Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T16:42:04.079Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:42:04.079Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:42:04.080Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/usagePlan.js (6 left)"}
+{"ts":"2026-12-21T16:42:04.081Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:42:04.081Z","kind":"step","file":"lib/deploy/events/apiGateway/usagePlan.js","step":"read"}
+{"ts":"2026-12-21T16:42:04.081Z","kind":"line","message":"reading lib/deploy/events/apiGateway/usagePlan.js"}
+{"ts":"2026-12-21T16:42:04.082Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:43:11.370Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T16:43:11.372Z","kind":"step","file":"lib/deploy/events/apiGateway/usagePlan.js","step":"migrate"}
+{"ts":"2026-12-21T16:43:11.373Z","kind":"line","message":"planner: SKIP (high risk) — needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:43:11.375Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T16:43:11.376Z","kind":"step","file":"lib/deploy/events/apiGateway/usagePlan.js","step":"inspect"}
+{"ts":"2026-12-21T16:43:11.377Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T16:43:11.378Z","kind":"step","file":"lib/deploy/events/apiGateway/usagePlan.js","step":"gate"}
+{"ts":"2026-12-21T16:43:11.379Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T16:43:11.379Z","kind":"step","file":"lib/deploy/events/apiGateway/usagePlan.js","step":"repair"}
+{"ts":"2026-12-21T16:43:11.381Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T16:43:11.381Z","kind":"step","file":"lib/deploy/events/apiGateway/usagePlan.js","step":"decide"}
+{"ts":"2026-12-21T16:43:11.381Z","kind":"line","message":"deciding fate of lib/deploy/events/apiGateway/usagePlan.js"}
+{"ts":"2026-12-21T16:43:11.383Z","kind":"line","message":"SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:43:11.420Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T16:43:11.420Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:43:11.423Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:43:11.424Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/resources.js (5 left)"}
+{"ts":"2026-12-21T16:43:11.426Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:43:11.427Z","kind":"step","file":"lib/deploy/events/apiGateway/resources.js","step":"read"}
+{"ts":"2026-12-21T16:43:11.427Z","kind":"line","message":"reading lib/deploy/events/apiGateway/resources.js"}
+{"ts":"2026-12-21T16:43:11.429Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:43:31.687Z","kind":"line","message":"checkpoint: done [input,read] next []"}
+{"ts":"2026-12-21T16:43:31.689Z","kind":"line","message":"lib/deploy/events/apiGateway/resources.js: plan step failed — Model provider google:gemini-3.1-flash-lite failed: 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Pleas"}
+{"ts":"2026-12-21T16:43:31.691Z","kind":"line","message":"model provider busy or out of free quota — sleeping 15 min, then retrying lib/deploy/events/apiGateway/resources.js"}
+{"ts":"2026-12-21T16:43:31.691Z","kind":"quota.wait","file":"lib/deploy/events/apiGateway/resources.js"}
+{"ts":"2026-12-21T16:58:31.736Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/resources.js (5 left)"}
+{"ts":"2026-12-21T16:58:31.769Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:58:31.769Z","kind":"step","file":"lib/deploy/events/apiGateway/resources.js","step":"read"}
+{"ts":"2026-12-21T16:58:31.769Z","kind":"line","message":"reading lib/deploy/events/apiGateway/resources.js"}
+{"ts":"2026-12-21T16:58:31.772Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:58:34.428Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T16:58:34.430Z","kind":"step","file":"lib/deploy/events/apiGateway/resources.js","step":"migrate"}
+{"ts":"2026-12-21T16:58:34.430Z","kind":"line","message":"planner: SKIP (high risk) — needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:58:34.432Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T16:58:34.433Z","kind":"step","file":"lib/deploy/events/apiGateway/resources.js","step":"inspect"}
+{"ts":"2026-12-21T16:58:34.435Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T16:58:34.435Z","kind":"step","file":"lib/deploy/events/apiGateway/resources.js","step":"gate"}
+{"ts":"2026-12-21T16:58:34.437Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T16:58:34.437Z","kind":"step","file":"lib/deploy/events/apiGateway/resources.js","step":"repair"}
+{"ts":"2026-12-21T16:58:34.438Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T16:58:34.439Z","kind":"step","file":"lib/deploy/events/apiGateway/resources.js","step":"decide"}
+{"ts":"2026-12-21T16:58:34.440Z","kind":"line","message":"deciding fate of lib/deploy/events/apiGateway/resources.js"}
+{"ts":"2026-12-21T16:58:34.441Z","kind":"line","message":"SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:58:34.489Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T16:58:34.489Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:58:34.490Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:58:34.491Z","kind":"line","message":"picked up lib/deploy/stepFunctions/compileStateMachines.js (4 left)"}
+{"ts":"2026-12-21T16:58:34.492Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:58:34.492Z","kind":"step","file":"lib/deploy/stepFunctions/compileStateMachines.js","step":"read"}
+{"ts":"2026-12-21T16:58:34.493Z","kind":"line","message":"reading lib/deploy/stepFunctions/compileStateMachines.js"}
+{"ts":"2026-12-21T16:58:34.495Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:58:39.363Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T16:58:39.364Z","kind":"step","file":"lib/deploy/stepFunctions/compileStateMachines.js","step":"migrate"}
+{"ts":"2026-12-21T16:58:39.365Z","kind":"line","message":"planner: SKIP (high risk) — needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:58:39.367Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T16:58:39.369Z","kind":"step","file":"lib/deploy/stepFunctions/compileStateMachines.js","step":"inspect"}
+{"ts":"2026-12-21T16:58:39.371Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T16:58:39.372Z","kind":"step","file":"lib/deploy/stepFunctions/compileStateMachines.js","step":"gate"}
+{"ts":"2026-12-21T16:58:39.373Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T16:58:39.374Z","kind":"step","file":"lib/deploy/stepFunctions/compileStateMachines.js","step":"repair"}
+{"ts":"2026-12-21T16:58:39.376Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T16:58:39.377Z","kind":"step","file":"lib/deploy/stepFunctions/compileStateMachines.js","step":"decide"}
+{"ts":"2026-12-21T16:58:39.377Z","kind":"line","message":"deciding fate of lib/deploy/stepFunctions/compileStateMachines.js"}
+{"ts":"2026-12-21T16:58:39.378Z","kind":"line","message":"SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:58:39.399Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T16:58:39.400Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:58:39.401Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:58:39.402Z","kind":"line","message":"picked up lib/deploy/stepFunctions/compileNotifications.js (3 left)"}
+{"ts":"2026-12-21T16:58:39.403Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:58:39.403Z","kind":"step","file":"lib/deploy/stepFunctions/compileNotifications.js","step":"read"}
+{"ts":"2026-12-21T16:58:39.403Z","kind":"line","message":"reading lib/deploy/stepFunctions/compileNotifications.js"}
+{"ts":"2026-12-21T16:58:39.405Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:58:41.829Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T16:58:41.830Z","kind":"step","file":"lib/deploy/stepFunctions/compileNotifications.js","step":"migrate"}
+{"ts":"2026-12-21T16:58:41.831Z","kind":"line","message":"planner: SKIP (high risk) — needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:58:41.834Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T16:58:41.835Z","kind":"step","file":"lib/deploy/stepFunctions/compileNotifications.js","step":"inspect"}
+{"ts":"2026-12-21T16:58:41.837Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T16:58:41.838Z","kind":"step","file":"lib/deploy/stepFunctions/compileNotifications.js","step":"gate"}
+{"ts":"2026-12-21T16:58:41.839Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T16:58:41.841Z","kind":"step","file":"lib/deploy/stepFunctions/compileNotifications.js","step":"repair"}
+{"ts":"2026-12-21T16:58:41.842Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T16:58:41.843Z","kind":"step","file":"lib/deploy/stepFunctions/compileNotifications.js","step":"decide"}
+{"ts":"2026-12-21T16:58:41.843Z","kind":"line","message":"deciding fate of lib/deploy/stepFunctions/compileNotifications.js"}
+{"ts":"2026-12-21T16:58:41.844Z","kind":"line","message":"SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:58:41.865Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T16:58:41.866Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:58:41.867Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:58:41.868Z","kind":"line","message":"picked up lib/deploy/stepFunctions/compileIamRole.js (2 left)"}
+{"ts":"2026-12-21T16:58:41.869Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:58:41.869Z","kind":"step","file":"lib/deploy/stepFunctions/compileIamRole.js","step":"read"}
+{"ts":"2026-12-21T16:58:41.869Z","kind":"line","message":"reading lib/deploy/stepFunctions/compileIamRole.js"}
+{"ts":"2026-12-21T16:58:41.871Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:58:43.612Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T16:58:43.614Z","kind":"step","file":"lib/deploy/stepFunctions/compileIamRole.js","step":"migrate"}
+{"ts":"2026-12-21T16:58:43.615Z","kind":"line","message":"planner: SKIP (high risk) — needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:58:43.617Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T16:58:43.618Z","kind":"step","file":"lib/deploy/stepFunctions/compileIamRole.js","step":"inspect"}
+{"ts":"2026-12-21T16:58:43.620Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T16:58:43.621Z","kind":"step","file":"lib/deploy/stepFunctions/compileIamRole.js","step":"gate"}
+{"ts":"2026-12-21T16:58:43.623Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T16:58:43.623Z","kind":"step","file":"lib/deploy/stepFunctions/compileIamRole.js","step":"repair"}
+{"ts":"2026-12-21T16:58:43.624Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T16:58:43.625Z","kind":"step","file":"lib/deploy/stepFunctions/compileIamRole.js","step":"decide"}
+{"ts":"2026-12-21T16:58:43.625Z","kind":"line","message":"deciding fate of lib/deploy/stepFunctions/compileIamRole.js"}
+{"ts":"2026-12-21T16:58:43.626Z","kind":"line","message":"SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:58:43.650Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T16:58:43.651Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:58:43.652Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:58:43.653Z","kind":"line","message":"picked up lib/deploy/events/apiGateway/methods.js (1 left)"}
+{"ts":"2026-12-21T16:58:43.654Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:58:43.654Z","kind":"step","file":"lib/deploy/events/apiGateway/methods.js","step":"read"}
+{"ts":"2026-12-21T16:58:43.654Z","kind":"line","message":"reading lib/deploy/events/apiGateway/methods.js"}
+{"ts":"2026-12-21T16:58:43.656Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:59:46.306Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T16:59:46.310Z","kind":"step","file":"lib/deploy/events/apiGateway/methods.js","step":"migrate"}
+{"ts":"2026-12-21T16:59:46.310Z","kind":"line","message":"planner: SKIP (high risk) — needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:59:46.311Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T16:59:46.312Z","kind":"step","file":"lib/deploy/events/apiGateway/methods.js","step":"inspect"}
+{"ts":"2026-12-21T16:59:46.314Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T16:59:46.314Z","kind":"step","file":"lib/deploy/events/apiGateway/methods.js","step":"gate"}
+{"ts":"2026-12-21T16:59:46.316Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T16:59:46.317Z","kind":"step","file":"lib/deploy/events/apiGateway/methods.js","step":"repair"}
+{"ts":"2026-12-21T16:59:46.318Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T16:59:46.318Z","kind":"step","file":"lib/deploy/events/apiGateway/methods.js","step":"decide"}
+{"ts":"2026-12-21T16:59:46.318Z","kind":"line","message":"deciding fate of lib/deploy/events/apiGateway/methods.js"}
+{"ts":"2026-12-21T16:59:46.320Z","kind":"line","message":"SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T16:59:46.366Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T16:59:46.367Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:59:46.368Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T16:59:46.370Z","kind":"line","message":"picked up lib/deploy/stepFunctions/compileAlarms.js (0 left)"}
+{"ts":"2026-12-21T16:59:46.372Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T16:59:46.372Z","kind":"step","file":"lib/deploy/stepFunctions/compileAlarms.js","step":"read"}
+{"ts":"2026-12-21T16:59:46.372Z","kind":"line","message":"reading lib/deploy/stepFunctions/compileAlarms.js"}
+{"ts":"2026-12-21T16:59:46.373Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T16:59:58.694Z","kind":"line","message":"checkpoint: done [input,read] next []"}
+{"ts":"2026-12-21T16:59:58.695Z","kind":"line","message":"lib/deploy/stepFunctions/compileAlarms.js: plan step failed — Model provider google:gemini-3.1-flash-lite failed: 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Pleas"}
+{"ts":"2026-12-21T16:59:58.696Z","kind":"line","message":"model provider busy or out of free quota — sleeping 15 min, then retrying lib/deploy/stepFunctions/compileAlarms.js"}
+{"ts":"2026-12-21T16:59:58.696Z","kind":"quota.wait","file":"lib/deploy/stepFunctions/compileAlarms.js"}
+{"ts":"2026-12-21T17:14:58.729Z","kind":"line","message":"picked up lib/deploy/stepFunctions/compileAlarms.js (0 left)"}
+{"ts":"2026-12-21T17:14:58.764Z","kind":"line","message":"checkpoint: done [input] next [read]"}
+{"ts":"2026-12-21T17:14:58.765Z","kind":"step","file":"lib/deploy/stepFunctions/compileAlarms.js","step":"read"}
+{"ts":"2026-12-21T17:14:58.765Z","kind":"line","message":"reading lib/deploy/stepFunctions/compileAlarms.js"}
+{"ts":"2026-12-21T17:14:58.769Z","kind":"line","message":"checkpoint: done [input,read] next [plan]"}
+{"ts":"2026-12-21T17:15:00.161Z","kind":"line","message":"checkpoint: done [input,read,plan] next [migrate]"}
+{"ts":"2026-12-21T17:15:00.162Z","kind":"step","file":"lib/deploy/stepFunctions/compileAlarms.js","step":"migrate"}
+{"ts":"2026-12-21T17:15:00.163Z","kind":"line","message":"planner: SKIP (high risk) — needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T17:15:00.164Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate] next [inspect]"}
+{"ts":"2026-12-21T17:15:00.165Z","kind":"step","file":"lib/deploy/stepFunctions/compileAlarms.js","step":"inspect"}
+{"ts":"2026-12-21T17:15:00.168Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect] next [gate]"}
+{"ts":"2026-12-21T17:15:00.169Z","kind":"step","file":"lib/deploy/stepFunctions/compileAlarms.js","step":"gate"}
+{"ts":"2026-12-21T17:15:00.171Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate] next [repair]"}
+{"ts":"2026-12-21T17:15:00.172Z","kind":"step","file":"lib/deploy/stepFunctions/compileAlarms.js","step":"repair"}
+{"ts":"2026-12-21T17:15:00.174Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair] next [decide]"}
+{"ts":"2026-12-21T17:15:00.175Z","kind":"step","file":"lib/deploy/stepFunctions/compileAlarms.js","step":"decide"}
+{"ts":"2026-12-21T17:15:00.175Z","kind":"line","message":"deciding fate of lib/deploy/stepFunctions/compileAlarms.js"}
+{"ts":"2026-12-21T17:15:00.176Z","kind":"line","message":"SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it"}
+{"ts":"2026-12-21T17:15:00.282Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide] next [final]"}
+{"ts":"2026-12-21T17:15:00.284Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T17:15:00.285Z","kind":"line","message":"checkpoint: done [input,read,plan,migrate,inspect,gate,repair,decide,final] next []"}
+{"ts":"2026-12-21T17:15:00.285Z","kind":"line","message":"patrol: all quiet — 9 merged, 0 refused, 19 skipped"}
+{"ts":"2026-12-21T17:35:04.132Z","kind":"line","message":"surveyor: 19 files still use lodash (0 new)"}
+{"ts":"2026-12-21T17:35:04.132Z","kind":"line","message":"patrol: all quiet — 9 merged, 0 refused, 19 skipped"}
+{"ts":"2026-12-21T18:54:25.160Z","kind":"line","message":"surveyor: 19 files still use lodash (0 new)"}
+{"ts":"2026-12-21T18:54:25.161Z","kind":"line","message":"patrol: all quiet — 9 merged, 0 refused, 19 skipped"}
