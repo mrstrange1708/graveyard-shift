@@ -14,6 +14,7 @@ export async function inspect({ targetDir, file, testCommand, coverageCommand, d
       testOutputTail: "Refused to run tests: unexpected files changed: " + changed.join(', '),
       stillDetected: true,
       onlyTargetChanged,
+      changed,
       ok: false
     };
   }

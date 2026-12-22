@@ -256,6 +256,8 @@ export const createCrewTools = (deps) => {
             let reason = "Tests failed";
             if (migrate.ok === false) {
                 reason = "Tirion could not complete the change: " + (migrate.error ?? migrate.outcome ?? "unknown");
+            } else if (finalInspect && !finalInspect.ok) {
+                reason = inspectionReason(finalInspect, file, config.subject);
             } else if (final.analyzed === false) {
                 reason = "SonarQube analysis did not arrive within the time limit — PR left open for a human";
             } else if (!isPassed) {
@@ -329,3 +331,14 @@ export const createFileRunner = ({ deps, model, checkpointFile }) => {
     resume: (checkpoint) => runner.resume(fileWorkflow(currentPlannerSpec), { input: checkpoint.state.input }, { checkpoint })
   };
 };
+
+// Why the inspection failed, in the order the inspector checks: scope first, then tests, then the old API.
+function inspectionReason(insp, file, subject = "the old API") {
+  if (insp.onlyTargetChanged === false) {
+    return `Tirion changed files other than ${file}: ${(insp.changed ?? []).join(", ")} — refused without running the tests`;
+  }
+  if (!insp.testsPassed) {
+    return "Tests failed:\n" + String(insp.testOutputTail ?? "unknown").split("\n").slice(-5).join("\n");
+  }
+  return `${file} still uses ${subject}`;
+}

@@ -248,3 +248,10 @@ test('plannerSpec without lodash rules (another migration) never mentions _.merg
   assert.match(generic, /bluebird call/);
   assert.match(plannerSpec('m').instructions, /deep-merge helper/);
 });
+
+test('a refusal names the real failed check, not SonarQube, when the inspection failed', async () => {
+  const src = (await import('node:fs')).readFileSync(new URL('../src/file-workflow.js', import.meta.url), 'utf8');
+  const decideOrder = src.indexOf('finalInspect && !finalInspect.ok') < src.indexOf('reason = "Sonar checks failed');
+  assert.ok(decideOrder, 'inspection failures are reported before SonarQube');
+  assert.match(src, /changed files other than/);
+});
