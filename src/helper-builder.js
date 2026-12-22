@@ -50,8 +50,8 @@ export async function buildHelper({ name, config, deps }) {
 
     // 4. filesChangedSince check
     const changed = await git.filesChangedSince(targetDir, `origin/${baseBranch}`);
-    const expected = [helper.path, helper.test].sort();
-    const actual = [...changed].sort();
+    const expected = [helper.path, helper.test].sort((a, b) => a.localeCompare(b));
+    const actual = [...changed].sort((a, b) => a.localeCompare(b));
 
     if (actual.length !== expected.length || !actual.every((f, i) => f === expected[i])) {
       log.line("🧰", `refusing helper ${name}: changed files ${JSON.stringify(actual)} did not match expected ${JSON.stringify(expected)}`);

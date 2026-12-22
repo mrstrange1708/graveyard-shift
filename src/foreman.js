@@ -60,6 +60,29 @@ export async function runShift({
 
   let consecutiveErrors = 0;
 
+  async function runItem(file, startRunner) {
+    let errorText = "";
+    try {
+      const runner = makeRunner(file);
+      const result = await startRunner(runner);
+      if (result && result.status === "failed") {
+        const failedStep = result.steps?.find((s) => s.status === "failed");
+        const nodeId = failedStep?.nodeId ?? "workflow";
+        errorText = String(failedStep?.error ?? "unknown");
+        log.line("💥", `${file}: ${nodeId} step failed — ${errorText.slice(0, 200)}`);
+        ledger.set(file, {
+          status: "error",
+          reason: `${nodeId} step failed: ${errorText}`.slice(0, 300)
+        });
+      }
+    } catch (e) {
+      errorText = e.message;
+      ledger.set(file, { status: "error", reason: e.message.slice(0, 300) });
+      log.line("💥", `${file} failed: ${e.message.slice(0, 200)}`);
+    }
+    await settle(file, errorText);
+  }
+
   // 3. Resume
   const inProgressFile = ledger.inProgress();
   if (inProgressFile) {
@@ -69,50 +92,10 @@ export async function runShift({
       const next = (cp.nextNodeIds || []).join(", ");
       log.line("🔁", `RESUMED ${inProgressFile} after a crash — already done: [${completed}], next: ${next}`);
       log.event("resume", { file: inProgressFile, completed: cp.completedNodeIds, next: cp.nextNodeIds });
-      let errorText = "";
-      try {
-        const runner = makeRunner(inProgressFile);
-        const result = await runner.resume(cp);
-        if (result && result.status === "failed") {
-          const failedStep = result.steps?.find((s) => s.status === "failed");
-          const nodeId = failedStep?.nodeId ?? "workflow";
-          errorText = String(failedStep?.error ?? "unknown");
-          log.line("💥", `${inProgressFile}: ${nodeId} step failed — ${errorText.slice(0, 200)}`);
-          ledger.set(inProgressFile, {
-            status: "error",
-            reason: `${nodeId} step failed: ${errorText}`.slice(0, 300)
-          });
-        }
-      } catch (e) {
-        errorText = e.message;
-        ledger.set(inProgressFile, { status: "error", reason: e.message.slice(0, 300) });
-        log.line("💥", `${inProgressFile} failed: ${e.message.slice(0, 200)}`);
-      }
-
-      await settle(inProgressFile, errorText);
+      await runItem(inProgressFile, (runner) => runner.resume(cp));
     } else {
       log.line("🔁", `restarting ${inProgressFile} from the top (no checkpoint)`);
-      let errorText = "";
-      try {
-        const runner = makeRunner(inProgressFile);
-        const result = await runner.run(inProgressFile);
-        if (result && result.status === "failed") {
-          const failedStep = result.steps?.find((s) => s.status === "failed");
-          const nodeId = failedStep?.nodeId ?? "workflow";
-          errorText = String(failedStep?.error ?? "unknown");
-          log.line("💥", `${inProgressFile}: ${nodeId} step failed — ${errorText.slice(0, 200)}`);
-          ledger.set(inProgressFile, {
-            status: "error",
-            reason: `${nodeId} step failed: ${errorText}`.slice(0, 300)
-          });
-        }
-      } catch (e) {
-        errorText = e.message;
-        ledger.set(inProgressFile, { status: "error", reason: e.message.slice(0, 300) });
-        log.line("💥", `${inProgressFile} failed: ${e.message.slice(0, 200)}`);
-      }
-
-      await settle(inProgressFile, errorText);
+      await runItem(inProgressFile, (runner) => runner.run(inProgressFile));
     }
   }
 
@@ -189,27 +172,7 @@ export async function runShift({
       const remaining = Object.values(ledger.data.items).filter(i => i.status === "pending").length;
       log.line("📂", `picked up ${f} (${remaining} left)`);
 
-      let errorText = "";
-      try {
-        const runner = makeRunner(f);
-        const result = await runner.run(f);
-        if (result && result.status === "failed") {
-          const failedStep = result.steps?.find((s) => s.status === "failed");
-          const nodeId = failedStep?.nodeId ?? "workflow";
-          errorText = String(failedStep?.error ?? "unknown");
-          log.line("💥", `${f}: ${nodeId} step failed — ${errorText.slice(0, 200)}`);
-          ledger.set(f, {
-            status: "error",
-            reason: `${nodeId} step failed: ${errorText}`.slice(0, 300)
-          });
-        }
-      } catch (e) {
-        errorText = e.message;
-        ledger.set(f, { status: "error", reason: e.message.slice(0, 300) });
-        log.line("💥", `${f} failed: ${e.message.slice(0, 200)}`);
-      }
-
-      await settle(f, errorText);
+      await runItem(f, (runner) => runner.run(f));
 
       if (consecutiveErrors >= 3) {
         log.line("🛑", "3 failures in a row — stopping the night so a human can look");

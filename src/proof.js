@@ -9,9 +9,9 @@ export function parseChangedLines(diffText) {
   for (const line of lines) {
     const match = line.match(/^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@/);
     if (match) {
-      const start = parseInt(match[1], 10);
+      const start = Number.parseInt(match[1], 10);
       const countStr = match[2];
-      const count = countStr !== undefined ? parseInt(countStr, 10) : 1;
+      const count = countStr !== undefined ? Number.parseInt(countStr, 10) : 1;
       if (count === 0) continue; // pure deletion
       for (let i = 0; i < count; i++) {
         changed.add(start + i);
