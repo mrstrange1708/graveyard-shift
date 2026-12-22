@@ -12,12 +12,16 @@ mkdir -p "$HERE/out"
 NAME=$(basename "$1" .md)
 P="$HERE/out/$NAME.prompt.md"
 { cat "$1"; printf '\n\n---\n# BRIEF.md\n\n'; cat "$HERE/BRIEF.md"; } > "$P"
+BEFORE=$(git -C "$REPO" rev-parse HEAD)
 # Tirion starts from an empty environment plus the few variables it needs.
 env -i PATH="$PATH" HOME="$HOME" TMPDIR="${TMPDIR:-/tmp}" LANG="${LANG:-en_US.UTF-8}" \
   GOOGLE_API_KEY="$KEY" npm_config_cache="$REPO/.npm-cache" \
   tirion --prompt "@$P" --cd "$REPO" --allow-network --prompt-permission-mode fail-on-ask --format result-json --timeout "${2:-1500}" \
   >"$HERE/out/$NAME.result.json" 2>"$HERE/out/$NAME.stderr.txt"
 code=$?
+# the parent reviews and commits; a session that committed on its own is flagged for review
+AFTER=$(git -C "$REPO" rev-parse HEAD)
+[ "$BEFORE" = "$AFTER" ] || { echo "⚠️  Tirion committed by itself — review before pushing:"; git -C "$REPO" log --oneline "$BEFORE..$AFTER"; }
 python3 -c "
 import json,sys
 try:
