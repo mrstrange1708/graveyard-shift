@@ -4,14 +4,18 @@ set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 REPO="${REPO:?set REPO to your undertaker checkout}"
 export PATH="$HOME/.local/bin:$PATH"
-set -a; . "${SECRETS_ENV:?set SECRETS_ENV to an env file OUTSIDE the repo}"; set +a
-export GOOGLE_API_KEY="${GEMINI_API_KEY_2:-$GEMINI_API_KEY}"
+# Read ONLY the model key from the secrets file — nothing else (no SonarQube or GitHub tokens) reaches the agent.
+ENVF="${SECRETS_ENV:?set SECRETS_ENV to an env file OUTSIDE the repo}"
+KEY=$(sed -n 's/^GEMINI_API_KEY_2=//p' "$ENVF" | tail -1)
+[ -n "$KEY" ] || KEY=$(sed -n 's/^GEMINI_API_KEY=//p' "$ENVF" | tail -1)
 mkdir -p "$HERE/out"
 NAME=$(basename "$1" .md)
 P="$HERE/out/$NAME.prompt.md"
 { cat "$1"; printf '\n\n---\n# BRIEF.md\n\n'; cat "$HERE/BRIEF.md"; } > "$P"
-export npm_config_cache="$REPO/.npm-cache"
-tirion --prompt "@$P" --cd "$REPO" --allow-network --prompt-permission-mode fail-on-ask --format result-json --timeout "${2:-1500}" \
+# Tirion starts from an empty environment plus the few variables it needs.
+env -i PATH="$PATH" HOME="$HOME" TMPDIR="${TMPDIR:-/tmp}" LANG="${LANG:-en_US.UTF-8}" \
+  GOOGLE_API_KEY="$KEY" npm_config_cache="$REPO/.npm-cache" \
+  tirion --prompt "@$P" --cd "$REPO" --allow-network --prompt-permission-mode fail-on-ask --format result-json --timeout "${2:-1500}" \
   >"$HERE/out/$NAME.result.json" 2>"$HERE/out/$NAME.stderr.txt"
 code=$?
 python3 -c "
