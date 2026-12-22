@@ -19,6 +19,7 @@ export function renderMarkdown({ facts, narrative }) {
   out += `| Held | ${counts.held || 0} |\n`;
   out += `| Skipped | ${counts.skipped || 0} |\n`;
   out += `| Errors | ${counts.error || 0} |\n`;
+  if (typeof facts.stillUsing === 'number') out += `| Files still on ${facts.subject ?? 'lodash'} | ${facts.stillUsing} |\n`;
   out += `| ${facts.subject ?? 'lodash'} calls removed | ${facts.lodashCallsRemoved || 0} |\n`;
   out += `| Hours worked | ${facts.durationHours || 0} |\n`;
   out += `| Crashes survived | ${facts.crashes || 0} |\n\n`;
@@ -41,6 +42,7 @@ export function renderMarkdown({ facts, narrative }) {
     }
     out += `\n`;
   }
+  out += `## Shipped\n\n`;
   const shipped = (facts.fileRows || []).filter(r => r.status === 'merged');
   if (shipped.length === 0) {
     out += `*None tonight.*\n\n`;
@@ -118,7 +120,7 @@ export function renderMarkdown({ facts, narrative }) {
   out += `## What I need from you\n\n`;
   if (facts.needsYouGroups && facts.needsYouGroups.length > 0) {
     for (const group of facts.needsYouGroups) {
-      out += `- **${escapeHtml(group.reason)}** (${group.files.length} files: ${group.files.map(f => escapeHtml(f)).join(', ')})\n`;
+      out += `- **${escapeHtml(group.reason)}** (${group.files.length} ${group.files.length === 1 ? 'file' : 'files'}: ${group.files.map(f => escapeHtml(f)).join(', ')})\n`;
       if (group.action) {
         out += `  → ${group.action}\n`;
       }
@@ -439,7 +441,7 @@ a { color: inherit; }
 
 <div class="needs-you-box">
   <h3>What I Need From You</h3>
-  ${needsYouGroups.length > 0 ? `<ul>${needsYouGroups.map(g => `<li><strong>${escapeHtml(g.reason)}</strong> (${g.files.length} files: ${g.files.map(f => escapeHtml(f)).join(', ')})<br>${g.action ? `<p class="action">&rarr; ${escapeHtml(g.action)}</p>` : ''}</li>`).join('')}</ul>` : ''}
+  ${needsYouGroups.length > 0 ? `<ul>${needsYouGroups.map(g => `<li><strong>${escapeHtml(g.reason)}</strong> (${g.files.length} ${g.files.length === 1 ? 'file' : 'files'}: ${g.files.map(f => escapeHtml(f)).join(', ')})<br>${g.action ? `<p class="action">&rarr; ${escapeHtml(g.action)}</p>` : ''}</li>`).join('')}</ul>` : ''}
   ${narrative.needsYou ? `<p>${escapeHtml(narrative.needsYou)}</p>` : ''}
 </div>
 

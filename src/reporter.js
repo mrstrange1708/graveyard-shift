@@ -74,15 +74,15 @@ export function whatWentWrong(facts) {
   const bullets = [];
 
   if (facts.quotaWaits && facts.quotaWaits > 0) {
-    bullets.push(`The free model quota ran dry ${facts.quotaWaits} time(s); each time I slept 15 minutes and picked the same file back up — nothing was lost.`);
+    bullets.push(`The free model quota ran dry ${times(facts.quotaWaits)}; each time I slept 15 minutes and picked the same file back up — nothing was lost.`);
   }
 
   if (facts.repairs && facts.repairs > 0) {
-    bullets.push(`${facts.repairs} file(s) failed their first check; I sent the exact failure back to Tirion once and they passed on the second try.`);
+    bullets.push(`${files(facts.repairs)} failed their first check; I sent the exact failure back to Tirion once and they passed on the second try.`);
   }
 
   if (facts.resumes && facts.resumes > 0) {
-    bullets.push(`I was killed ${facts.resumes} time(s) mid-file and resumed from the last checkpoint without redoing finished steps.`);
+    bullets.push(`I was killed ${times(facts.resumes)} mid-file and resumed from the last checkpoint without redoing finished steps.`);
   }
 
   if (facts.silentGaps && facts.silentGaps.length > 0) {
@@ -106,15 +106,15 @@ export function whatWentWrong(facts) {
 
   const counts = facts.counts || {};
   if (counts.refused && counts.refused > 0) {
-    const filesList = (facts.sonarRefusals || []).map(r => r.file).join(', ') || `${counts.refused} file(s)`;
-    bullets.push(`Refused: ${counts.refused} file(s) (${filesList})`);
+    const filesList = (facts.sonarRefusals || []).map(r => r.file).join(', ') || files(counts.refused);
+    bullets.push(`Refused: ${files(counts.refused)} (${filesList})`);
   }
   if (counts.error && counts.error > 0) {
-    bullets.push(`Error: ${counts.error} file(s) encountered errors.`);
+    bullets.push(`Error: ${files(counts.error)} encountered errors.`);
   }
   if (counts.held && counts.held > 0) {
     const heldFiles = (facts.fileRows || []).filter(r => r.status === 'held').map(r => r.file).join(', ');
-    bullets.push(`Held: ${counts.held} file(s) (${heldFiles})`);
+    bullets.push(`Held: ${files(counts.held)} (${heldFiles})`);
   }
 
   if (bullets.length === 0) {
@@ -263,3 +263,6 @@ export async function writeMorningReport({ config, ledger, log, model }) {
   log?.line('📰', 'generated morning report (markdown, HTML)');
   return { markdown: md, html: html, discord };
 }
+
+const times = (n) => (n === 1 ? 'once' : `${n} times`);
+const files = (n) => `${n} ${n === 1 ? 'file' : 'files'}`;

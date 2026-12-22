@@ -1,0 +1,367 @@
+{
+  "night": "",
+  "startedAt": "2026-12-22T06:38:19.121Z",
+  "items": {
+    "lib/deploy/events/apiGateway/authorizers.js": {
+      "status": "merged",
+      "attempts": 2,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/15",
+      "prNumber": 15,
+      "reason": "",
+      "startedAt": "2026-12-22T07:15:28.071Z",
+      "finishedAt": 1797923788224,
+      "durationMs": 60188,
+      "calls": 1,
+      "functions": [
+        "merge"
+      ],
+      "updatedAt": "2026-12-22T07:16:28.259Z"
+    },
+    "lib/deploy/events/apiGateway/deployment.js": {
+      "status": "merged",
+      "attempts": 2,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/16",
+      "prNumber": 16,
+      "reason": "",
+      "startedAt": "2026-12-22T07:16:28.259Z",
+      "finishedAt": 1797923860096,
+      "durationMs": 71880,
+      "calls": 2,
+      "functions": [
+        "merge"
+      ],
+      "updatedAt": "2026-12-22T07:17:40.139Z"
+    },
+    "lib/deploy/stepFunctions/compileActivities.js": {
+      "status": "merged",
+      "attempts": 2,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/17",
+      "prNumber": 17,
+      "reason": "",
+      "startedAt": "2026-12-22T07:17:40.139Z",
+      "finishedAt": 1797923961079,
+      "durationMs": 100985,
+      "calls": 2,
+      "functions": [
+        "merge"
+      ],
+      "updatedAt": "2026-12-22T07:19:21.124Z"
+    },
+    "lib/deploy/events/apiGateway/apiKeys.js": {
+      "status": "merged",
+      "attempts": 2,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/18",
+      "prNumber": 18,
+      "reason": "",
+      "startedAt": "2026-12-22T07:19:21.124Z",
+      "finishedAt": 1797924090308,
+      "durationMs": 129227,
+      "calls": 3,
+      "functions": [
+        "forEach",
+        "get",
+        "merge"
+      ],
+      "updatedAt": "2026-12-22T07:21:30.351Z"
+    },
+    "lib/deploy/events/apiGateway/usagePlanKeys.js": {
+      "status": "merged",
+      "attempts": 2,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/19",
+      "prNumber": 19,
+      "reason": "",
+      "startedAt": "2026-12-22T07:21:30.351Z",
+      "finishedAt": 1797924174280,
+      "durationMs": 83976,
+      "calls": 3,
+      "functions": [
+        "forEach",
+        "get",
+        "merge"
+      ],
+      "updatedAt": "2026-12-22T07:22:54.327Z"
+    },
+    "lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js": {
+      "status": "merged",
+      "attempts": 2,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/20",
+      "prNumber": 20,
+      "reason": "",
+      "startedAt": "2026-12-22T07:22:54.328Z",
+      "finishedAt": 1797924243501,
+      "durationMs": 69218,
+      "calls": 4,
+      "functions": [
+        "forEach",
+        "get",
+        "merge"
+      ],
+      "updatedAt": "2026-12-22T07:24:03.546Z"
+    },
+    "lib/deploy/events/schedule/compileScheduledEvents.js": {
+      "status": "merged",
+      "attempts": 2,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/21",
+      "prNumber": 21,
+      "reason": "",
+      "startedAt": "2026-12-22T07:24:03.547Z",
+      "finishedAt": 1797924313640,
+      "durationMs": 70165,
+      "calls": 4,
+      "functions": [
+        "forEach",
+        "get",
+        "merge"
+      ],
+      "updatedAt": "2026-12-22T07:25:13.712Z"
+    },
+    "lib/index.js": {
+      "status": "merged",
+      "attempts": 2,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/22",
+      "prNumber": 22,
+      "reason": "",
+      "startedAt": "2026-12-22T07:25:13.712Z",
+      "finishedAt": 1797924396197,
+      "durationMs": 82531,
+      "calls": 4,
+      "functions": [
+        "forEach",
+        "isArray",
+        "isEmpty",
+        "merge"
+      ],
+      "updatedAt": "2026-12-22T07:26:36.243Z"
+    },
+    "lib/deploy/events/apiGateway/restApi.js": {
+      "status": "merged",
+      "attempts": 2,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/23",
+      "prNumber": 23,
+      "reason": "",
+      "startedAt": "2026-12-22T07:26:36.244Z",
+      "finishedAt": 1797924484358,
+      "durationMs": 88168,
+      "calls": 5,
+      "functions": [
+        "get",
+        "includes",
+        "isEmpty",
+        "merge"
+      ],
+      "updatedAt": "2026-12-22T07:28:04.412Z"
+    },
+    "lib/deploy/events/apiGateway/iamRole.js": {
+      "status": "merged",
+      "attempts": 2,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/24",
+      "prNumber": 24,
+      "reason": "",
+      "startedAt": "2026-12-22T07:28:04.412Z",
+      "finishedAt": 1797924570877,
+      "durationMs": 86518,
+      "calls": 6,
+      "functions": [
+        "get",
+        "has",
+        "merge"
+      ],
+      "updatedAt": "2026-12-22T07:29:30.930Z"
+    },
+    "lib/deploy/events/apiGateway/cors.js": {
+      "status": "merged",
+      "attempts": 2,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/25",
+      "prNumber": 25,
+      "reason": "",
+      "startedAt": "2026-12-22T07:29:30.931Z",
+      "finishedAt": 1797924702362,
+      "durationMs": 131492,
+      "calls": 7,
+      "functions": [
+        "forEach",
+        "has",
+        "includes",
+        "isInteger",
+        "mapKeys",
+        "merge"
+      ],
+      "updatedAt": "2026-12-22T07:31:42.423Z"
+    },
+    "lib/deploy/events/apiGateway/lambdaPermissions.js": {
+      "status": "merged",
+      "attempts": 3,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/26",
+      "prNumber": 26,
+      "reason": "",
+      "startedAt": "2026-12-22T07:31:42.423Z",
+      "finishedAt": 1797924770336,
+      "durationMs": 67960,
+      "calls": 8,
+      "functions": [
+        "get",
+        "has",
+        "isEmpty",
+        "merge",
+        "uniq",
+        "values",
+        "zipObject"
+      ],
+      "updatedAt": "2026-12-22T07:32:50.383Z"
+    },
+    "lib/deploy/events/apiGateway/usagePlan.js": {
+      "status": "merged",
+      "attempts": 2,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/27",
+      "prNumber": 27,
+      "reason": "",
+      "startedAt": "2026-12-22T07:32:50.383Z",
+      "finishedAt": 1797924847873,
+      "durationMs": 77537,
+      "calls": 9,
+      "functions": [
+        "get",
+        "has",
+        "merge"
+      ],
+      "updatedAt": "2026-12-22T07:34:07.920Z"
+    },
+    "lib/deploy/events/apiGateway/resources.js": {
+      "status": "merged",
+      "attempts": 2,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/28",
+      "prNumber": 28,
+      "reason": "",
+      "startedAt": "2026-12-22T07:34:07.921Z",
+      "finishedAt": 1797924945090,
+      "durationMs": 97217,
+      "calls": 12,
+      "functions": [
+        "every",
+        "find",
+        "keys",
+        "merge",
+        "reduce",
+        "some",
+        "sortBy"
+      ],
+      "updatedAt": "2026-12-22T07:35:45.138Z"
+    },
+    "lib/deploy/stepFunctions/compileStateMachines.js": {
+      "status": "merged",
+      "attempts": 2,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/29",
+      "prNumber": 29,
+      "reason": "",
+      "startedAt": "2026-12-22T07:35:45.139Z",
+      "finishedAt": 1797925046122,
+      "durationMs": 101045,
+      "calls": 14,
+      "functions": [
+        "cloneDeep",
+        "concat",
+        "forEach",
+        "get",
+        "has",
+        "isArray",
+        "isEmpty",
+        "mapValues",
+        "merge"
+      ],
+      "updatedAt": "2026-12-22T07:37:26.184Z"
+    },
+    "lib/deploy/stepFunctions/compileNotifications.js": {
+      "status": "merged",
+      "attempts": 2,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/30",
+      "prNumber": 30,
+      "reason": "",
+      "startedAt": "2026-12-22T07:37:26.184Z",
+      "finishedAt": 1797925153425,
+      "durationMs": 107295,
+      "calls": 15,
+      "functions": [
+        "cloneDeep",
+        "flatMap",
+        "get",
+        "isArray",
+        "isEmpty",
+        "isObject",
+        "isPlainObject",
+        "mapValues",
+        "merge",
+        "sortBy"
+      ],
+      "updatedAt": "2026-12-22T07:39:13.479Z"
+    },
+    "lib/deploy/stepFunctions/compileIamRole.js": {
+      "status": "skipped",
+      "attempts": 1,
+      "prUrl": "",
+      "prNumber": null,
+      "reason": "uses _.chain — needs a human rewrite",
+      "startedAt": "2026-12-22T06:54:07.156Z",
+      "finishedAt": 1797922511284,
+      "durationMs": 64161,
+      "calls": 16,
+      "functions": [
+        "chain",
+        "flatMap",
+        "get",
+        "includes",
+        "isEmpty",
+        "merge",
+        "uniq",
+        "uniqWith",
+        "values"
+      ],
+      "updatedAt": "2026-12-22T06:55:11.317Z"
+    },
+    "lib/deploy/events/apiGateway/methods.js": {
+      "status": "merged",
+      "attempts": 2,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/31",
+      "prNumber": 31,
+      "reason": "",
+      "startedAt": "2026-12-22T07:39:13.481Z",
+      "finishedAt": 1797925464229,
+      "durationMs": 310804,
+      "calls": 22,
+      "functions": [
+        "forOwn",
+        "get",
+        "has",
+        "mapKeys",
+        "merge",
+        "toInteger",
+        "toString"
+      ],
+      "updatedAt": "2026-12-22T07:44:24.285Z"
+    },
+    "lib/deploy/stepFunctions/compileAlarms.js": {
+      "status": "merged",
+      "attempts": 2,
+      "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/32",
+      "prNumber": 32,
+      "reason": "",
+      "startedAt": "2026-12-22T07:44:24.285Z",
+      "finishedAt": 1797925538952,
+      "durationMs": 74714,
+      "calls": 23,
+      "functions": [
+        "flatMap",
+        "get",
+        "has",
+        "isEmpty",
+        "isNil",
+        "isObject",
+        "keyBy",
+        "mapValues",
+        "merge",
+        "partition",
+        "uniq"
+      ],
+      "updatedAt": "2026-12-22T07:45:38.999Z"
+    }
+  }
+}

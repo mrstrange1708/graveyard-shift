@@ -1,0 +1,11 @@
+[12:01:30] ✍️ human approved the deep-merge helper
+[12:01:30] 🧰 checking helper deep-merge
+[12:01:33] 🧰 creating branch night/helper-deep-merge
+[12:01:37] 🔧 Tirion is building helper deep-merge
+[12:01:49] 🔧 Tirion failed building helper deep-merge: provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. Fo
+[12:06:08] ✍️ human approved the deep-merge helper
+[12:06:08] 🧰 checking helper deep-merge
+[12:06:11] 🧰 creating branch night/helper-deep-merge
+[12:06:15] 🔧 Tirion is building helper deep-merge
+[12:07:32] 🔬 proving helper deep-merge
+[12:07:35] 🧰 refusing helper deep-merge: proof failed (testsPassed=true, ok=false)

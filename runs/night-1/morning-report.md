@@ -1,6 +1,6 @@
-# Nine Migrations Landed Before Quota Walls and Deep-Merge Bottlenecks Stopped Progress
+# Nine PRs Merged Despite Quota Wars and Silent Machine Slumber
 
-*We successfully merged 9 files while clearing out 47 legacy lodash calls. The remaining 19 files were put on ice due to missing shared helper dependencies.*
+*We successfully pushed 9 code migrations through a stubborn model provider tonight. A total of 19 files were left waiting for a shared deep-merge utility.*
 
 ## Night at a glance
 
@@ -11,9 +11,12 @@
 | Held | 0 |
 | Skipped | 19 |
 | Errors | 0 |
+| Files still on lodash | 19 |
 | lodash calls removed | 47 |
 | Hours worked | 3.66 |
 | Crashes survived | 0 |
+
+## Shipped
 
 - **lib/deploy/stepFunctions/iamStrategies/sqs.js** — PR #5 — 73s — lodash: has
 - **lib/deploy/stepFunctions/notificationStrategies/kinesis.js** — PR #6 — 102s — lodash: get, has
@@ -57,7 +60,7 @@
 
 ## What went wrong
 
-- The free model quota ran dry 6 time(s); each time I slept 15 minutes and picked the same file back up — nothing was lost.
+- The free model quota ran dry 6 times; each time I slept 15 minutes and picked the same file back up — nothing was lost.
 - No sign of life from 23:05 to 00:24 (~79 min): the computer was asleep, so I was too.
 - I went silent at 00:24 and never clocked out — the computer went to sleep or I was stopped. 170 minutes of the shift were lost; no work was done or faked while asleep.
 
@@ -90,4 +93,4 @@
 - **22:29**: model provider busy or out of free quota — sleeping 15 min, then retrying lib/deploy/stepFunctions/compileAlarms.js
 - **22:45**: SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it
 
-> **Sign-off:** Coffee is cold, the quota is dead, but at least the build is still green.
+> **Sign-off:** Coffee is cold, the quota is empty, and I’m heading to bed.
