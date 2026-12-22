@@ -63,6 +63,7 @@ export async function buildHelper({ name, config, deps }) {
         timeoutSec: config.tirionTimeoutSec, promptDir: path.join(config.stateDir, "prompts")
       });
       if (!repair.ok) {
+        log.line("🔧", `Tirion repair failed: ${String(repair.error || repair.outcome || "unknown").slice(0, 150)}`);
         return { status: "refused", reason: `Tirion repair failed: ${String(repair.error || repair.outcome || "unknown")}` };
       }
       await git.commitAll(targetDir, `test(helper): cover every line of ${name} [undertaker]`);
@@ -110,6 +111,8 @@ export async function buildHelper({ name, config, deps }) {
       return { status: "refused", prUrl: pr.url, reason };
     }
   } finally {
+    // a refused attempt may leave Tirion's uncommitted edits behind; they belong to this branch only
+    await (git.discardChanges ?? (async () => {}))(targetDir);
     await git.checkoutBase(targetDir, baseBranch);
   }
 }

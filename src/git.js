@@ -52,3 +52,8 @@ export async function syncBase(cwd, base) {
   await git(cwd, ['checkout', base]);
   await git(cwd, ['reset', '--hard', `origin/${base}`]);
 }
+
+export async function discardChanges(cwd) {
+  await git(cwd, ['reset', '--hard']);
+  await git(cwd, ['clean', '-fd']);
+}
