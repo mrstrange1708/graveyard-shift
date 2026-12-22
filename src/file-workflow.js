@@ -38,7 +38,7 @@ export const createCrewTools = (deps) => {
       await git.commitAll(targetDir, message);
       await git.pushBranch(targetDir, branch);
       const sha = await git.headSha(targetDir);
-      const pr = await gatekeeper.openOrReusePr({ repo: config.repo, branch, base: baseBranch, title: "Graveyard Shift: drop lodash from " + file, body });
+      const pr = await gatekeeper.openOrReusePr({ repo: config.repo, branch, base: baseBranch, title: "Undertaker: drop lodash from " + file, body });
       const sonar = await gatekeeper.waitForSonar({ 
           sonarUrl: config.sonarUrl, 
           token: config.sonarToken, 
@@ -82,7 +82,7 @@ export const createCrewTools = (deps) => {
         if (result.ok) {
           log.line("🔧", `Tirion finished (completed)`);
           // Make the change durable in git right away: a crash after this point must not lose Tirion's work.
-          await git.commitAll(targetDir, "refactor(" + file + "): replace lodash with native JS [graveyard-shift]");
+          await git.commitAll(targetDir, "refactor(" + file + "): replace lodash with native JS [undertaker]");
         } else {
           log.line("🔧", `Tirion failed: ${String(result.error || result.outcome || "unknown").slice(0, 150)}`);
         }
@@ -114,7 +114,7 @@ export const createCrewTools = (deps) => {
         const pub = await publish({
             file,
             branch: migrate.branch,
-            message: "refactor(" + file + "): replace lodash with native JS [graveyard-shift]",
+            message: "refactor(" + file + "): replace lodash with native JS [undertaker]",
             body: migrate.plannerReason
         });
         const gateOk = pub.passed ? "OK" : "ERROR";

@@ -6,7 +6,7 @@ export function reporterSpec(modelId) {
     name: "Reporter",
     model: modelId,
     tools: [],
-    instructions: `You are the tired-but-proud night-shift reporter for Graveyard Shift. Given the JSON facts of tonight's code migration run, reply with ONLY a JSON object containing:
+    instructions: `You are the tired-but-proud night-shift reporter for Undertaker. Given the JSON facts of tonight's code migration run, reply with ONLY a JSON object containing:
 {
   "headline": "newspaper style, max 12 words, capturing the essence of the night",
   "standfirst": "exactly two sentences summarizing the shift outcomes and numbers",

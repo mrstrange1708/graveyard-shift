@@ -114,7 +114,7 @@ export function renderHtml({ facts, narrative }) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Graveyard Shift Gazette - Night Edition</title>
+<title>The Undertaker's Gazette - Night Edition</title>
 <style>
 :root {
   --bg: #fdfbf7;
@@ -296,10 +296,10 @@ a { color: inherit; }
 <header>
   <div class="masthead-info">
     <span>Date: ${escapeHtml(facts.nightDate)}</span>
-    <span>The Graveyard Shift</span>
+    <span>The Undertaker</span>
     <span>Night Edition</span>
   </div>
-  <h1 class="gazette-title">The Graveyard Shift Gazette</h1>
+  <h1 class="gazette-title">The Undertaker's Gazette</h1>
 </header>
 
 <h2 class="headline">${escapeHtml(narrative.headline)}</h2>
