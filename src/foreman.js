@@ -109,7 +109,6 @@ export async function runShift({
 
   await surveyAndQueue();
 
-  // After a file's run: wait out an exhausted model quota (not the file's fault), otherwise record the outcome.
   async function settle(file, errorText) {
     const item = ledger.data.items[file] ?? {};
     const failed = ["error", "refused", "in_progress"].includes(item.status);
@@ -118,7 +117,7 @@ export async function runShift({
       log.line("⏳", `model provider busy or out of free quota — sleeping ${Math.round(quotaWaitMs / 60000)} min, then retrying ${file}`);
       log.event("quota.wait", { file });
       removeCheckpoint(file);
-      await sleep(Math.min(quotaWaitMs, Math.max(0, endAt - now())));
+      await nap(Math.min(quotaWaitMs, Math.max(0, endAt - now())));
       return;
     }
     if (ledger.data.items[file]?.status === "in_progress") {
@@ -126,6 +125,22 @@ export async function runShift({
     }
     consecutiveErrors = ledger.data.items[file]?.status === "error" ? consecutiveErrors + 1 : 0;
     finishFile(file);
+  }
+
+  // Timers pause while a laptop sleeps; wall-clock does not. Nap in short chunks against the wall clock and
+  // report any chunk that took far longer than asked — that gap is time the computer was asleep.
+  async function nap(ms) {
+    const startWall = now();
+    while (now() - startWall < ms && now() < endAt) {
+      const chunkStart = now();
+      await sleep(Math.min(60e3, ms - (chunkStart - startWall)));
+      const gap = now() - chunkStart;
+      if (gap > 5 * 60e3) {
+        const minutes = Math.round(gap / 60e3);
+        log.line("💤", `the computer was asleep for ~${minutes} min — no work happened meanwhile`);
+        log.event("host.sleep", { minutes, from: new Date(chunkStart).toISOString(), to: new Date(now()).toISOString() });
+      }
+    }
   }
 
   function finishFile(f) {
@@ -148,7 +163,7 @@ export async function runShift({
       log.line("🧱", `reached the cap of ${config.maxFilesPerNight} files for tonight`);
       const { merged, refused, skipped } = countsNow;
       log.line("👀", `patrol: all quiet — ${merged} merged, ${refused} refused, ${skipped} skipped`);
-      await sleep(Math.min(patrolMs, Math.max(0, endAt - now())));
+      await nap(Math.min(patrolMs, Math.max(0, endAt - now())));
       await surveyAndQueue();
       continue;
     }
@@ -196,7 +211,7 @@ export async function runShift({
       const { merged, refused, skipped } = countsNow;
       log.line("👀", `patrol: all quiet — ${merged} merged, ${refused} refused, ${skipped} skipped`);
       const sleepTime = Math.min(patrolMs, Math.max(0, endAt - now()));
-      await sleep(sleepTime);
+      await nap(sleepTime);
       await surveyAndQueue();
     }
   }

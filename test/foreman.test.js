@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { runShift } from '../src/foreman.js';
+import { openLedger } from '../src/state.js';
+import { createLog } from '../src/log.js';
 
 test('1. processes files in survey order and clocks out when the shift time is over; shift.end event written', async () => {
   let currentTime = 1000;
@@ -262,9 +264,30 @@ test('5. quota error handling: status set to pending, quotaWaitMs sleep called, 
     config, ledger, log, survey, makeRunner, report, readCheckpoint, removeCheckpoint, now, sleep
   });
 
-  assert.equal(sleeps[0], 15 * 60e3); // the quota wait comes first; patrol sleeps follow until the shift ends
+  assert.equal(sleeps[0], 60000); // chunked in max 60s steps
   assert.equal(checkpointRemoved, true);
   assert.equal(ledgerItems['quota.js'].status, 'merged');
   assert.ok(logLines.some(l => l.includes('out of free quota')));
 });
 
+
+test('sleep detector: a nap interrupted by a 47-minute laptop sleep is reported and ends on wall-clock', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gs-sleep-'));
+  let clock = Date.parse('2026-12-21T23:20:00Z');
+  const sleeps = [];
+  const sleep = async (ms) => { sleeps.push(ms); clock += sleeps.length === 2 ? 47 * 60e3 : ms; };
+  const ledger = openLedger(path.join(dir, 'state'));
+  const log = createLog({ runsDir: path.join(dir, 'runs'), now: () => new Date(clock) });
+  const lines = [];
+  const origLine = log.line;
+  log.line = (e, m, d) => { lines.push(`${e} ${m}`); origLine(e, m, d); };
+  await runShift({
+    config: { name: 'n', repo: 'r', shiftHours: 0.5, maxFilesPerNight: 5 },
+    ledger, log, survey: () => [], makeRunner: () => ({}), report: async () => {},
+    readCheckpoint: () => null, removeCheckpoint: () => {}, now: () => clock, sleep, patrolMs: 20 * 60e3
+  });
+  assert.ok(lines.some((l) => l.includes('asleep for ~47 min')), lines.join('\n'));
+  const events = fs.readFileSync(path.join(dir, 'runs', 'events.jsonl'), 'utf8');
+  assert.match(events, /"kind":"host.sleep"/);
+  assert.ok(sleeps.every((ms) => ms <= 60e3), 'naps are chunked to at most 60 s');
+});
