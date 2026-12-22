@@ -23,6 +23,7 @@ export function renderMarkdown({ facts, narrative }) {
   out += `| ${facts.subject ?? 'lodash'} calls removed | ${facts.lodashCallsRemoved || 0} |\n`;
   out += `| Hours worked | ${facts.durationHours || 0} |\n`;
   out += `| Crashes survived | ${facts.crashes || 0} |\n\n`;
+  if (facts.workedMinutes) out += `\n_${facts.workedMinutes ? `Worked on files for ${fmtMin(facts.workedMinutes)}, then patrolled every 20 minutes until the shift ended (${fmtMin(Math.max(0, Math.round(facts.durationHours * 60) - facts.workedMinutes))}).` : ''}_\n`;
 
   // 1. Add "The decision you made" if facts.decisions is non-empty
   if (facts.decisions && facts.decisions.length > 0) {
@@ -232,6 +233,7 @@ h2.headline {
   border-bottom: 1px solid var(--border);
   padding-bottom: 15px;
 }
+.worked { font-style: italic; color: #555; margin: 8px 0 14px; }
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -373,6 +375,7 @@ a { color: inherit; }
     return `<li>${line}</li>`;
   }).join('')}</ul></div>` : ''}
 
+${facts.workedMinutes ? `<p class="worked">${facts.workedMinutes ? `Worked on files for ${fmtMin(facts.workedMinutes)}, then patrolled every 20 minutes until the shift ended (${fmtMin(Math.max(0, Math.round(facts.durationHours * 60) - facts.workedMinutes))}).` : ''}</p>` : ""}
 <div class="stats-grid">
     ${typeof facts.stillUsing === 'number' ? `<div class="stat-tile"><span class="num">${facts.stillUsing}</span><span class="label">Files still on ${facts.subject ?? 'lodash'}</span></div>` : ''}
   <div class="stat-tile"><span class="num">${counts.merged || 0}</span><span class="label">Merged</span></div>
@@ -478,3 +481,5 @@ export function renderDiscord({ facts, narrative }) {
     allowed_mentions: { parse: [] }
   };
 }
+
+function fmtMin(m) { return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`; }

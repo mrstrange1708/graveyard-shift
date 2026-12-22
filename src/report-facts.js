@@ -264,6 +264,7 @@ export function collectFacts({ ledger, eventsFile, logFile, subject = 'lodash' }
     plannedEnd,
     durationMs,
     durationHours: Number((durationMs / 3600e3).toFixed(2)),
+    workedMinutes: workedMinutes(shiftEvents),
     counts,
     fileRows,
     crashes,
@@ -337,4 +338,13 @@ function buildTimeline(shiftEvents, limit = 30) {
   // keep the newest entries when there are too many, but always keep the clock-in line
   const kept = entries.length > limit ? [entries[0], ...entries.slice(-(limit - 1))] : entries;
   return kept.map(e => ({ time: e.time, text: e.count > 1 ? `${e.message} (×${e.count})` : e.message }));
+}
+
+// Minutes from the first file picked up to the last file decided; the rest of the shift was patrol (or sleep).
+function workedMinutes(shiftEvents) {
+  const at = (re) => shiftEvents.filter(ev => ev.kind === 'line' && re.test(ev.message ?? '')).map(ev => Date.parse(ev.ts));
+  const starts = at(/^picked up /);
+  const ends = at(/^(MERGED|REFUSED|SKIPPED|HELD)/);
+  if (!starts.length || !ends.length) return 0;
+  return Math.max(0, Math.round((Math.max(...ends) - Math.min(...starts)) / 60000));
 }

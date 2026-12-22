@@ -1,6 +1,6 @@
 # Quota Crashes and Deep-Merge Roadblocks Stall Nightly Code Migration
 
-*I successfully merged 9 files despite fighting through 6 quota-limited provider errors. We hit a wall with 19 files awaiting a shared deep-merge utility.*
+*We successfully merged 9 critical files before hitting a wall of architectural requirements. Another 19 files remain parked until we resolve the deep-merge dependency.*
 
 ## Night at a glance
 
@@ -16,6 +16,8 @@
 | Hours worked | 3.66 |
 | Crashes survived | 0 |
 
+
+_Worked on files for 2 h 0 min, then patrolled every 20 minutes until the shift ended (1 h 40 min)._
 ## Shipped
 
 - **lib/deploy/stepFunctions/iamStrategies/sqs.js** — PR #5 — 73s — lodash: has
@@ -93,4 +95,4 @@
 - **22:29**: model provider busy or out of free quota — sleeping 15 min, then retrying lib/deploy/stepFunctions/compileAlarms.js
 - **22:45**: SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it
 
-> **Sign-off:** Coffee is cold, the quota is empty, and I’m ready for a real nap.
+> **Sign-off:** I'm heading home before the coffee runs out, good luck with the merge.

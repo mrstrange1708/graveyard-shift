@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Undertaker's Gazette - Night Edition</title>
+<style>
+:root {
+  --bg: #fdfbf7;
+  --text: #1a1a1a;
+  --accent: #8b0000;
+  --border: #2c2c2c;
+  --card-bg: #f4f0eb;
+  --tile-bg: #ece6df;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212;
+    --text: #e0e0e0;
+    --accent: #ff6b6b;
+    --border: #444;
+    --card-bg: #1e1e1e;
+    --tile-bg: #2a2a2a;
+  }
+}
+body {
+  font-family: "Georgia", serif;
+  background-color: var(--bg);
+  color: var(--text);
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  line-height: 1.5;
+}
+header {
+  text-align: center;
+  border-bottom: 3px double var(--border);
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+.masthead-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  padding: 5px 0;
+  margin-bottom: 15px;
+}
+h1.gazette-title {
+  font-size: 3rem;
+  font-family: "Times New Roman", serif;
+  text-transform: uppercase;
+  margin: 10px 0;
+  letter-spacing: 2px;
+}
+h2.headline {
+  font-size: 1.8rem;
+  line-height: 1.2;
+  margin: 15px 0;
+  color: var(--accent);
+  text-align: center;
+}
+.standfirst {
+  font-size: 1.1rem;
+  font-style: italic;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 25px auto;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 15px;
+}
+.worked { font-style: italic; color: #555; margin: 8px 0 14px; }
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 30px;
+}
+.stat-tile {
+  background: var(--tile-bg);
+  border: 1px solid var(--border);
+  padding: 12px;
+  text-align: center;
+}
+.stat-tile .num {
+  font-size: 1.8rem;
+  font-weight: bold;
+  display: block;
+}
+.stat-tile .label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+@media (max-width: 768px) {
+  .columns { grid-template-columns: 1fr; }
+}
+.column {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 15px;
+}
+.column h3 {
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 5px;
+  margin-top: 0;
+  text-transform: uppercase;
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+.ww-box {
+  background: var(--card-bg);
+  border-left: 5px solid var(--accent);
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 20px;
+  margin-bottom: 30px;
+}
+.ww-box h3 {
+  margin-top: 0;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.needs-you-box {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 20px;
+  margin-bottom: 30px;
+}
+.needs-you-box h3 {
+  margin-top: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 5px;
+}
+.timeline {
+  margin-bottom: 30px;
+  border-left: 3px solid var(--accent);
+  padding-left: 20px;
+  position: relative;
+}
+.timeline h3 {
+  margin-top: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.timeline-item {
+  margin-bottom: 15px;
+  position: relative;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -26.5px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+}
+.sign-off {
+  text-align: center;
+  font-style: italic;
+  font-size: 1.1rem;
+  border-top: 1px solid var(--border);
+  padding-top: 15px;
+  margin-top: 20px;
+}
+p.action {
+  margin: 5px 0 0 0;
+  color: var(--accent);
+  font-style: italic;
+}
+a { color: inherit; }
+</style>
+</head>
+<body>
+<header>
+  <div class="masthead-info">
+    <span>Date: 2026-12-22</span>
+    <span>The Undertaker</span>
+    <span>Night Edition</span>
+  </div>
+  <h1 class="gazette-title">The Undertaker's Gazette</h1>
+</header>
+
+<h2 class="headline">Eighteen PRs Merged as Lodash Migration Gains Serious Momentum</h2>
+<div class="standfirst">The shift saw 18 successful merges across the codebase after securing the new deep-merge helper. One file remains skipped due to complex _.chain dependencies requiring human intervention.</div>
+
+  <div class="ww-box"><h3>The decision you made</h3><ul><li>✍️ You approved the <strong>deep-merge</strong> helper at 12:12 &rarr; built and merged as PR #14 &rarr; 18 waiting files re-queued &rarr; 18 merged.</li></ul></div>
+
+<p class="worked">Worked on files for 1 h 7 min, then patrolled every 20 minutes until the shift ended (5 h 23 min).</p>
+<div class="stats-grid">
+    <div class="stat-tile"><span class="num">1</span><span class="label">Files still on lodash</span></div>
+  <div class="stat-tile"><span class="num">18</span><span class="label">Merged</span></div>
+  <div class="stat-tile"><span class="num">0</span><span class="label">Refused</span></div>
+  <div class="stat-tile"><span class="num">0</span><span class="label">Held</span></div>
+  <div class="stat-tile"><span class="num">1</span><span class="label">Skipped</span></div>
+  <div class="stat-tile"><span class="num">144</span><span class="label">lodash calls removed</span></div>
+  <div class="stat-tile"><span class="num">6.5</span><span class="label">Hours Worked</span></div>
+  <div class="stat-tile"><span class="num">0</span><span class="label">Crashes Survived</span></div>
+  
+</div>
+
+<div class="columns">
+  <div class="column">
+    <h3>Shipped (18)</h3>
+    <ul>
+      <li><strong>lib/deploy/events/apiGateway/authorizers.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/15" target="_blank">PR #15</a> — 60s — lodash: merge</li><li><strong>lib/deploy/events/apiGateway/deployment.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/16" target="_blank">PR #16</a> — 72s — lodash: merge</li><li><strong>lib/deploy/stepFunctions/compileActivities.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/17" target="_blank">PR #17</a> — 101s — lodash: merge</li><li><strong>lib/deploy/events/apiGateway/apiKeys.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/18" target="_blank">PR #18</a> — 129s — lodash: forEach, get, merge</li><li><strong>lib/deploy/events/apiGateway/usagePlanKeys.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/19" target="_blank">PR #19</a> — 84s — lodash: forEach, get, merge</li><li><strong>lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/20" target="_blank">PR #20</a> — 69s — lodash: forEach, get, merge</li><li><strong>lib/deploy/events/schedule/compileScheduledEvents.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/21" target="_blank">PR #21</a> — 70s — lodash: forEach, get, merge</li><li><strong>lib/index.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/22" target="_blank">PR #22</a> — 83s — lodash: forEach, isArray, isEmpty, merge</li><li><strong>lib/deploy/events/apiGateway/restApi.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/23" target="_blank">PR #23</a> — 88s — lodash: get, includes, isEmpty, merge</li><li><strong>lib/deploy/events/apiGateway/iamRole.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/24" target="_blank">PR #24</a> — 87s — lodash: get, has, merge</li><li><strong>lib/deploy/events/apiGateway/cors.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/25" target="_blank">PR #25</a> — 131s — lodash: forEach, has, includes, isInteger, mapKeys, merge</li><li><strong>lib/deploy/events/apiGateway/lambdaPermissions.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/26" target="_blank">PR #26</a> — 68s — lodash: get, has, isEmpty, merge, uniq, values, zipObject</li><li><strong>lib/deploy/events/apiGateway/usagePlan.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/27" target="_blank">PR #27</a> — 78s — lodash: get, has, merge</li><li><strong>lib/deploy/events/apiGateway/resources.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/28" target="_blank">PR #28</a> — 97s — lodash: every, find, keys, merge, reduce, some, sortBy</li><li><strong>lib/deploy/stepFunctions/compileStateMachines.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/29" target="_blank">PR #29</a> — 101s — lodash: cloneDeep, concat, forEach, get, has, isArray, isEmpty, mapValues, merge</li><li><strong>lib/deploy/stepFunctions/compileNotifications.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/30" target="_blank">PR #30</a> — 107s — lodash: cloneDeep, flatMap, get, isArray, isEmpty, isObject, isPlainObject, mapValues, merge, sortBy</li><li><strong>lib/deploy/events/apiGateway/methods.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/31" target="_blank">PR #31</a> — 311s — lodash: forOwn, get, has, mapKeys, merge, toInteger, toString</li><li><strong>lib/deploy/stepFunctions/compileAlarms.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/32" target="_blank">PR #32</a> — 75s — lodash: flatMap, get, has, isEmpty, isNil, isObject, keyBy, mapValues, merge, partition, uniq</li>
+    </ul>
+  </div>
+  <div class="column">
+    <h3>Held (0)</h3>
+    <ul>
+      <li>None tonight.</li>
+    </ul>
+  </div>
+  <div class="column">
+    <h3>Refused (0)</h3>
+    <ul>
+      <li>None tonight.</li>
+    </ul>
+  </div>
+  <div class="column">
+    <h3>Skipped (1)</h3>
+    <ul>
+      <li><strong>lib/deploy/stepFunctions/compileIamRole.js</strong>: uses _.chain — needs a human rewrite</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ww-box">
+  <h3>What Went Wrong</h3>
+  <ul>
+    <li>The free model quota ran dry once; I slept 15 minutes and picked the same file back up — nothing was lost.</li>
+    
+    
+  </ul>
+</div>
+
+<div class="needs-you-box">
+  <h3>What I Need From You</h3>
+  <ul><li><strong>uses _.chain — needs a human rewrite</strong> (1 file: lib/deploy/stepFunctions/compileIamRole.js)<br><p class="action">&rarr; Rewrite by hand: _.chain pipelines have no safe one-to-one native replacement.</p></li></ul>
+  
+</div>
+
+<div class="timeline">
+  <h3>Night Timeline</h3>
+  
+    <div class="timeline-item"><strong>12:08</strong>: clocked in</div>
+  
+    <div class="timeline-item"><strong>12:08</strong>: SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — approve it with: npm run approve -- deep-merge (×11)</div>
+  
+    <div class="timeline-item"><strong>12:08</strong>: model provider busy or out of free quota — sleeping 15 min, then retrying lib/deploy/events/apiGateway/lambdaPermissions.js</div>
+  
+    <div class="timeline-item"><strong>12:12</strong>: human approved the deep-merge helper (×4)</div>
+  
+    <div class="timeline-item"><strong>12:19</strong>: merging helper deep-merge PR #14</div>
+  
+    <div class="timeline-item"><strong>12:23</strong>: SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — approve it with: npm run approve -- deep-merge (×5)</div>
+  
+    <div class="timeline-item"><strong>12:25</strong>: SKIPPED: uses _.chain — needs a human rewrite</div>
+  
+    <div class="timeline-item"><strong>12:25</strong>: SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — approve it with: npm run approve -- deep-merge (×2)</div>
+  
+    <div class="timeline-item"><strong>12:45</strong>: the approved deep-merge helper is on master — re-queued 18 files that were waiting for it</div>
+  
+    <div class="timeline-item"><strong>12:46</strong>: MERGED PR #15 — proof 2/2 lines</div>
+  
+    <div class="timeline-item"><strong>12:47</strong>: MERGED PR #16 — proof 3/3 lines</div>
+  
+    <div class="timeline-item"><strong>12:49</strong>: MERGED PR #17 — proof 10/10 lines</div>
+  
+    <div class="timeline-item"><strong>12:51</strong>: MERGED PR #18 — proof 5/5 lines</div>
+  
+    <div class="timeline-item"><strong>12:52</strong>: MERGED PR #19 — proof 5/5 lines</div>
+  
+    <div class="timeline-item"><strong>12:54</strong>: MERGED PR #20 — proof 7/7 lines</div>
+  
+    <div class="timeline-item"><strong>12:55</strong>: MERGED PR #21 — proof 5/5 lines</div>
+  
+    <div class="timeline-item"><strong>12:56</strong>: MERGED PR #22 — proof 5/5 lines</div>
+  
+    <div class="timeline-item"><strong>12:58</strong>: MERGED PR #23 — proof 10/10 lines</div>
+  
+    <div class="timeline-item"><strong>12:59</strong>: MERGED PR #24 — proof 6/6 lines</div>
+  
+    <div class="timeline-item"><strong>13:01</strong>: MERGED PR #25 — proof 9/9 lines</div>
+  
+    <div class="timeline-item"><strong>13:02</strong>: MERGED PR #26 — proof 17/17 lines</div>
+  
+    <div class="timeline-item"><strong>13:04</strong>: MERGED PR #27 — proof 10/10 lines</div>
+  
+    <div class="timeline-item"><strong>13:05</strong>: MERGED PR #28 — proof 14/14 lines</div>
+  
+    <div class="timeline-item"><strong>13:07</strong>: MERGED PR #29 — proof 20/20 lines</div>
+  
+    <div class="timeline-item"><strong>13:09</strong>: MERGED PR #30 — proof 15/15 lines</div>
+  
+    <div class="timeline-item"><strong>13:14</strong>: MERGED PR #31 — proof 31/31 lines</div>
+  
+    <div class="timeline-item"><strong>13:15</strong>: MERGED PR #32 — proof 34/34 lines</div>
+  
+    <div class="timeline-item"><strong>18:38</strong>: clocked out — 18 merged, 0 refused, 1 skipped, 0 errors</div>
+  
+</div>
+
+<div class="sign-off">
+  &ldquo;Coffee is empty, code is merged, and my eyes are officially closing—see you at sunrise.&rdquo;
+</div>
+
+</body>
+</html>
