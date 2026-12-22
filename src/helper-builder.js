@@ -81,8 +81,8 @@ export async function buildHelper({ name, config, deps }) {
       repo: config.repo,
       branch,
       base: baseBranch,
-      title: `Undertaker: add ${name} helper (approved by a human)`,
-      body: `Adds shared helper ${name} per specification.${proofLine}`
+      title: `Undertaker: add ${name} helper (spec approved by a human)`,
+      body: `Adds the shared helper ${name}. A human approved the specification below with \`npm run approve -- ${name}\`; the code itself was written by Tirion and, like every Undertaker change, merges only if the tests, the changed-lines proof and the SonarQube quality gate all pass.\n\nSpecification:\n${helper.spec}${proofLine}`
     });
 
     const sonar = await gatekeeper.waitForSonar({

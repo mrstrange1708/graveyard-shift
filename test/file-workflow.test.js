@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { createFileRunner } from "../src/file-workflow.js";
+import { createFileRunner, helperRequire, mergeHelperFor, plannerSpec } from "../src/file-workflow.js";
 import { liveOrScripted } from "@future-agi/omega-core/testing";
 
 const mockDeps = (dir) => {
@@ -187,4 +187,27 @@ test("5. crash + resume", async () => {
   const tirionCalls = deps.effects.filter(e => e.kind === "tirion");
   assert.equal(tirionCalls.length, 1);
   assert.ok(deps.effects.find(e => e.kind === "merge" && e.number === 7));
+});
+
+test("helperRequire and mergeHelperFor and plannerSpec tests", () => {
+  assert.equal(helperRequire("lib/deploy/stepFunctions/compileX.js", "lib/utils/deep-merge.js"), "../../utils/deep-merge");
+  assert.equal(helperRequire("lib/index.js", "lib/utils/deep-merge.js"), "./utils/deep-merge");
+
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "gs-helper-"));
+  try {
+    const config = { targetDir: tmp, helpers: { "deep-merge": { path: "lib/utils/deep-merge.js" } } };
+    assert.equal(mergeHelperFor(config, () => false), null);
+    fs.mkdirSync(path.join(tmp, "lib", "utils"), { recursive: true });
+    fs.writeFileSync(path.join(tmp, "lib/utils/deep-merge.js"), "module.exports = {};");
+    assert.equal(mergeHelperFor(config, fs.existsSync), "lib/utils/deep-merge.js");
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+
+  const spec1 = plannerSpec("model-id");
+  assert.ok(spec1.instructions.includes("needs a shared deep-merge helper"));
+
+  const spec2 = plannerSpec("model-id", "lib/utils/deep-merge.js");
+  assert.ok(spec2.instructions.includes("uses _.chain"));
+  assert.ok(spec2.instructions.includes("deepMerge"));
 });

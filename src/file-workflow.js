@@ -1,15 +1,29 @@
 import path from "node:path";
+import fs from "node:fs";
 import { AgentWorkflowRunner, OmegaRuntime, ProviderRegistry, ToolRegistry, agentStep, defineWorkflow,
          inputStep, outputStep, tool, toolStep, createProviderFromModel } from "@future-agi/omega-core";
 import { writeJsonAtomic } from "./state.js";
 import { isQuotaError } from "./errors.js";
 
-export const plannerSpec = (modelId) => ({
+export function mergeHelperFor(config, fileExists) {
+  const helper = config.helpers?.["deep-merge"];
+  return helper && fileExists(path.join(config.targetDir, helper.path)) ? helper.path : null;
+}
+
+export function helperRequire(file, helperPath) {
+  let rel = path.posix.relative(path.posix.dirname(file), helperPath).replace(/\.js$/, "");
+  if (!rel.startsWith(".")) rel = "./" + rel;
+  return rel;
+}
+
+export const plannerSpec = (modelId, mergeHelper = null) => ({
   id: "planner",
   name: "Planner",
   model: modelId,
   tools: [],
-  instructions: `you are the Planner of a night-shift migration crew; given one file's source and the migration guidelines, reply with ONLY a JSON object {"verdict":"MIGRATE"|"SKIP","risk":"low"|"medium"|"high","reason":"…", "instructions":"concrete notes for the coding agent"}. Files that use _.merge or _.chain must get verdict SKIP with reason "needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it". Never answer MIGRATE while telling the coding agent to keep a lodash call.`
+  instructions: mergeHelper
+    ? `you are the Planner of a night-shift migration crew; given one file's source and the migration guidelines, reply with ONLY a JSON object {"verdict":"MIGRATE"|"SKIP","risk":"low"|"medium"|"high","reason":"…", "instructions":"concrete notes for the coding agent"}. Files that use _.chain must get verdict SKIP with reason "uses _.chain — needs a human rewrite". Files that use _.merge MAY get MIGRATE: the shared helper ${mergeHelper} (deepMerge, same semantics as _.merge) is already on the base branch; tell the coding agent to use it. Never answer MIGRATE while telling the coding agent to keep a lodash call.`
+    : `you are the Planner of a night-shift migration crew; given one file's source and the migration guidelines, reply with ONLY a JSON object {"verdict":"MIGRATE"|"SKIP","risk":"low"|"medium"|"high","reason":"…", "instructions":"concrete notes for the coding agent"}. Files that use _.merge or _.chain must get verdict SKIP with reason "needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it". Never answer MIGRATE while telling the coding agent to keep a lodash call.`
 });
 
 export const parseBrief = (text) => {
@@ -25,6 +39,7 @@ export const createCrewTools = (deps) => {
   const { config, ledger, log, tirion, git, inspector, gatekeeper, readFile } = deps;
   const targetDir = config.targetDir;
   const baseBranch = config.baseBranch;
+  const fileExists = deps.fileExists ?? fs.existsSync;
 
   const tirionCall = (prompt) => tirion.runTirion({
       bin: config.tirionBin,
@@ -70,17 +85,27 @@ export const createCrewTools = (deps) => {
       execute: async ({ file, brief, source }) => {
         log.event("step", { file, step: "migrate" });
         const parsed = parseBrief(brief);
-        const hasMergeOrChain = source && (source.includes("_.merge(") || source.includes("_.chain("));
-        if (parsed.verdict === "SKIP" || hasMergeOrChain) {
-          const reason = hasMergeOrChain ? "needs a shared deep-merge helper (lib/utils/deep-merge.js) — a human should approve adding it" : parsed.reason;
+        const usesChain = Boolean(source?.includes("_.chain("));
+        const usesMerge = Boolean(source?.includes("_.merge("));
+        const mergeHelper = mergeHelperFor(config, fileExists);
+        let guardReason = "";
+        if (usesChain) guardReason = "uses _.chain — needs a human rewrite";
+        else if (usesMerge && !mergeHelper) guardReason = "needs a shared deep-merge helper (lib/utils/deep-merge.js) — approve it with: npm run approve -- deep-merge";
+        if (parsed.verdict === "SKIP" || guardReason) {
+          const reason = guardReason || parsed.reason;
           log.line("🧭", `planner: SKIP (${parsed.risk || "high"} risk) — ${reason}`);
           return { skipped: true, reason };
         }
         log.line("🧭", `planner: MIGRATE (${parsed.risk || "low"} risk) — ${parsed.reason}`);
+        let instructions = parsed.instructions;
+        if (usesMerge && mergeHelper) {
+          instructions += `\nUse the shared helper already in the repo: add \`const deepMerge = require('${helperRequire(file, mergeHelper)}');\` and replace every _.merge(...) call with deepMerge(...) (same arguments). Do not copy, inline or modify the helper.`;
+          log.line("🧰", `using the approved deep-merge helper for ${file}`);
+        }
         log.line("🔧", `Tirion is migrating ${file}`);
         const branch = "night/" + file.replace(/[^a-zA-Z0-9]/g, "-");
         await git.freshBranch(targetDir, branch, baseBranch);
-        const result = await tirionCall(tirion.migrationPrompt({ migration: config, file, brief: parsed.instructions }));
+        const result = await tirionCall(tirion.migrationPrompt({ migration: config, file, brief: instructions }));
         if (result.ok) {
           log.line("🔧", `Tirion finished (completed)`);
           // Make the change durable in git right away: a crash after this point must not lose Tirion's work.
@@ -252,12 +277,14 @@ export const fileWorkflow = (planner) => {
 };
 
 export const createFileRunner = ({ deps, model, checkpointFile }) => {
+  const mergeHelper = mergeHelperFor(deps.config, deps.fileExists ?? fs.existsSync);
+  const currentPlannerSpec = plannerSpec(model.id, mergeHelper);
   const tools = createCrewTools(deps);
   const runtime = new OmegaRuntime({ tools, providers: new ProviderRegistry().register(model) });
   
   const runner = new AgentWorkflowRunner({
     runtime,
-    agents: [plannerSpec(model.id)],
+    agents: [currentPlannerSpec],
     onEvent: async (event) => {
       if (event.kind === "workflow.checkpointed") {
         await writeJsonAtomic(checkpointFile, event.checkpoint);
@@ -267,7 +294,7 @@ export const createFileRunner = ({ deps, model, checkpointFile }) => {
   });
 
   return {
-    run: (file) => runner.run(fileWorkflow(plannerSpec(model.id)), { 
+    run: (file) => runner.run(fileWorkflow(currentPlannerSpec), { 
       input: { 
         file, 
         migrationName: deps.config.name, 
@@ -278,6 +305,6 @@ export const createFileRunner = ({ deps, model, checkpointFile }) => {
         baseRef: "origin/" + deps.config.baseBranch
       } 
     }),
-    resume: (checkpoint) => runner.resume(fileWorkflow(plannerSpec(model.id)), { input: checkpoint.state.input }, { checkpoint })
+    resume: (checkpoint) => runner.resume(fileWorkflow(currentPlannerSpec), { input: checkpoint.state.input }, { checkpoint })
   };
 };

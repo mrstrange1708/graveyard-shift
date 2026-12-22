@@ -30,6 +30,18 @@ export async function runShift({
       await syncBase();
     }
     const items = survey(config);
+    const helper = config.helpers?.["deep-merge"];
+    if (config.targetDir && helper && fs.existsSync(path.join(config.targetDir, helper.path))) {
+      const surveyed = new Set(items.map(i => i.file));
+      const waiting = Object.entries(ledger.data.items)
+        .filter(([f, it]) => it.status === "skipped" && String(it.reason ?? "").includes("deep-merge helper") && surveyed.has(f))
+        .map(([f]) => f);
+      for (const f of waiting) ledger.set(f, { status: "pending", reason: "" });
+      if (waiting.length) {
+        log.line("🧰", `the approved deep-merge helper is on ${config.baseBranch} — re-queued ${waiting.length} files that were waiting for it`);
+        log.event("helper.requeue", { files: waiting });
+      }
+    }
     const before = Object.keys(ledger.data.items).length;
     
     const newItems = items.filter(i => !ledger.data.items[i.file]);
