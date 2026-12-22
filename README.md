@@ -27,7 +27,7 @@ night — and the **one decision** it needs from you to finish the job.
 | **Omega**: roles, handoffs, checkpoint/resume, long run | [`src/file-workflow.js`](src/file-workflow.js) (Planner agent + tool steps, checkpoint per step, tool journal) · [`src/foreman.js`](src/foreman.js) · 6.5 h unattended log: [`runs/night-2/night-shift-2026-12-22.log`](runs/night-2/night-shift-2026-12-22.log) |
 | **Pull the plug** | [`scripts/plug-test.sh`](scripts/plug-test.sh) · PASS logs: [`runs/plug-test-2026-12-22/terminal.out`](runs/plug-test-2026-12-22/terminal.out), [`runs/plug-test-20261221-185501.log`](runs/plug-test-20261221-185501.log) |
 | **Would a team leave it running?** | proof gate ([`src/proof.js`](src/proof.js)), only-this-file check, one repair, caps, fail-closed coverage, secrets never reach Tirion or the target's tests, honest refusals ([`runs/bluebird-2/`](runs/bluebird-2/)) |
-| **Morning report** | [`runs/night-2/morning-report.md`](runs/night-2/morning-report.md) (+ `.html`) · night 1: [`runs/night-1/morning-report.md`](runs/night-1/morning-report.md) |
+| **Morning report** | 📰 **[read the Gazette online](https://mrstrange1708.github.io/undertaker/gazette/)** · [`runs/night-2/morning-report.md`](runs/night-2/morning-report.md) (+ `.html`) · night 1: [`runs/night-1/morning-report.md`](runs/night-1/morning-report.md) |
 
 ---
 
