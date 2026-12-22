@@ -55,7 +55,7 @@ export const createCrewTools = (deps) => {
       await git.pushBranch(targetDir, branch);
       const sha = await git.headSha(targetDir);
       const proofLine = proof && proof.executable.length > 0 ? `\n\n🔬 Proof: ${proof.covered.length} of ${proof.executable.length} changed executable lines are executed by the test suite.` : '';
-      const pr = await gatekeeper.openOrReusePr({ repo: config.repo, branch, base: baseBranch, title: "Undertaker: drop lodash from " + file, body: body + proofLine });
+      const pr = await gatekeeper.openOrReusePr({ repo: config.repo, branch, base: baseBranch, title: `Undertaker: drop ${config.subject} from ${file}`, body: body + proofLine });
       const sonar = await gatekeeper.waitForSonar({ 
           sonarUrl: config.sonarUrl, 
           token: config.sonarToken, 
@@ -111,7 +111,7 @@ export const createCrewTools = (deps) => {
         if (result.ok) {
           log.line("🔧", `Tirion finished (completed)`);
           // Make the change durable in git right away: a crash after this point must not lose Tirion's work.
-          await git.commitAll(targetDir, "refactor(" + file + "): replace lodash with native JS [undertaker]");
+          await git.commitAll(targetDir, `refactor(${file}): replace ${config.subject} [undertaker]`);
         } else {
           const errText = String(result.error || result.outcome || "unknown");
           if (isQuotaError(errText)) {
@@ -135,7 +135,7 @@ export const createCrewTools = (deps) => {
         if (migrate.skipped) return { skipped: true };
         log.line("🧪", `inspecting ${file}`);
         const insp = await inspector.inspect({ targetDir, file, testCommand: config.testCommand, coverageCommand: config.coverageCommand, detect: config.detect, baseRef: "origin/" + baseBranch });
-        log.line("🧪", `tests ${insp.testsPassed ? "passed" : "FAILED"}, lodash ${insp.stillDetected ? "still there" : "gone"}, only target changed: ${insp.onlyTargetChanged ? "yes" : "no"}, proof ${insp.proof?.covered?.length ?? 0}/${insp.proof?.executable?.length ?? 0} changed lines executed by tests`);
+        log.line("🧪", `tests ${insp.testsPassed ? "passed" : "FAILED"}, ${config.subject} ${insp.stillDetected ? "still there" : "gone"}, only target changed: ${insp.onlyTargetChanged ? "yes" : "no"}, proof ${insp.proof?.covered?.length ?? 0}/${insp.proof?.executable?.length ?? 0} changed lines executed by tests`);
         return insp;
       }
     }));
@@ -151,7 +151,7 @@ export const createCrewTools = (deps) => {
         const pub = await publish({
             file,
             branch: migrate.branch,
-            message: "refactor(" + file + "): replace lodash with native JS [undertaker]",
+            message: `refactor(${file}): replace ${config.subject} [undertaker]`,
             body: migrate.plannerReason,
             proof: inspect.proof
         });
@@ -188,7 +188,7 @@ export const createCrewTools = (deps) => {
             const pub = await publish({
                 file,
                 branch: migrate.branch,
-                message: "refactor(" + file + "): repair lodash removal",
+                message: `refactor(${file}): repair ${config.subject} removal`,
                 body: "Repair: " + (result.finalText ?? "none"),
                 proof: newInspect.proof
             });

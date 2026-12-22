@@ -1,0 +1,26 @@
+{
+  "name": "bluebird → native Promise",
+  "subject": "bluebird",
+  "repo": "mrstrange1708/serverless-step-functions",
+  "baseBranch": "master",
+  "include": "lib/",
+  "exclude": ".test.js",
+  "detect": "require\\(['\"]bluebird['\"]\\)",
+  "callPattern": "\\bBbPromise\\.([a-zA-Z]+)\\(",
+  "lastIfCalled": [
+    "bind"
+  ],
+  "testCommand": "npm test",
+  "coverageCommand": "npx c8 --reporter=lcovonly --report-dir {dir} --temp-directory {dir}/raw npm test",
+  "sonarProjectKey": "mrstrange1708_serverless-step-functions",
+  "maxFilesPerNight": 30,
+  "maxRepairs": 1,
+  "guidelines": [
+    "Replace bluebird with the native Promise: BbPromise.resolve(x) → Promise.resolve(x), BbPromise.reject(e) → Promise.reject(e), BbPromise.all → Promise.all.",
+    "Remove the `const BbPromise = require('bluebird')` line once the file no longer uses BbPromise.",
+    "Keep behaviour identical. Bluebird-only APIs (BbPromise.bind, .bind(), .tap(), .map(), .each(), .spread(), .return(), .catch(predicate, fn)) have no direct native equivalent: rewrite them faithfully (e.g. arrow functions instead of .bind(this)) or, if that is risky, answer SKIP.",
+    "Functions that return a promise must still return a promise (callers chain .then on them).",
+    "Do not change any other file, do not edit tests, do not add dependencies.",
+    "Keep the existing code style (CommonJS, 2 spaces, single quotes)."
+  ]
+}

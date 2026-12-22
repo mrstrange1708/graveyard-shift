@@ -23,3 +23,14 @@ test('import("@future-agi/omega-core") resolves and exports defineWorkflow', asy
 test('loadConfig throws if TARGET_DIR is missing', () => {
   assert.throws(() => loadConfig({ env: {} }), /TARGET_DIR is required/);
 });
+
+test('loadConfig reads the migration named by MIGRATION and defaults subject', async () => {
+  const { mkdtempSync, writeFileSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const dir = mkdtempSync(join(tmpdir(), 'undertaker-cfg-'));
+  writeFileSync(join(dir, 'other.json'), JSON.stringify({ name: 'x', detect: 'y' }));
+  const config = loadConfig({ env: { TARGET_DIR: '.', MIGRATION: 'other.json' }, cwd: dir });
+  assert.equal(config.name, 'x');
+  assert.equal(config.subject, 'the old API');
+});

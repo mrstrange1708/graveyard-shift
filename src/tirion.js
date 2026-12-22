@@ -66,7 +66,7 @@ Planner Instructions:
 ${brief}
 
 Verification:
-When done, the file must no longer require lodash and npm test must pass.`;
+When done, the file must no longer match /${migration.detect}/ and npm test must pass.`;
 }
 
 export function repairPrompt({ migration, file, testOutputTail, sonarIssues }) {

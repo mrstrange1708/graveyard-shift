@@ -23,7 +23,7 @@ export async function generateReportContent({ config, ledger, log, model }) {
   const logFiles = fsListLogFiles(runsDir);
   const logFile = logFiles[0] || `${runsDir}/night-shift.log`;
 
-  const facts = collectFactsSafe({ ledger, eventsFile, logFile });
+  const facts = collectFactsSafe({ ledger, eventsFile, logFile, subject: config.subject });
   const ww = whatWentWrong(facts);
 
   const wf = defineWorkflow({
@@ -208,7 +208,7 @@ function fallbackTemplate(facts) {
   const refused = facts.counts?.refused || 0;
   return {
     headline: `${merged} merged, ${skipped} waiting on you, ${refused} refused`,
-    standfirst: `Over ${facts.durationHours || 0} hours of operation, we processed files and removed ${facts.lodashCallsRemoved || 0} lodash calls, successfully merging ${merged} pull requests. Quality gates and test suites maintained absolute rigor.`,
+    standfirst: `Over ${facts.durationHours || 0} hours of operation, we processed files and removed ${facts.lodashCallsRemoved || 0} ${facts.subject ?? 'lodash'} calls, successfully merging ${merged} pull requests. Quality gates and test suites maintained absolute rigor.`,
     whatWentWrong: whatWentWrong(facts),
     needsYou: "",
     signOff: "Clocking out. The coffee is yours now."

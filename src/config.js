@@ -7,7 +7,7 @@ export function loadConfig({ env = process.env, cwd = process.cwd() } = {}) {
   }
 
   const targetDir = path.resolve(cwd, env.TARGET_DIR);
-  const migrationPath = path.join(cwd, 'migration.json');
+  const migrationPath = path.resolve(cwd, env.MIGRATION || 'migration.json');
   
   if (!fs.existsSync(migrationPath)) {
     throw new Error(`Migration config not found at ${migrationPath}`);
@@ -16,6 +16,7 @@ export function loadConfig({ env = process.env, cwd = process.cwd() } = {}) {
   const migration = JSON.parse(fs.readFileSync(migrationPath, 'utf8'));
 
   return {
+    subject: 'the old API',
     ...migration,
     targetDir,
     stateDir: 'state',

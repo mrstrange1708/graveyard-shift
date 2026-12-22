@@ -1,10 +1,16 @@
 {
   "name": "lodash → native JavaScript",
+  "subject": "lodash",
   "repo": "mrstrange1708/serverless-step-functions",
   "baseBranch": "master",
   "include": "lib/",
   "exclude": ".test.js",
   "detect": "require\\(['\"]lodash['\"]\\)",
+  "callPattern": "\\b_\\.([a-zA-Z]+)\\(",
+  "lastIfCalled": [
+    "merge",
+    "chain"
+  ],
   "testCommand": "npm test",
   "coverageCommand": "npx c8 --reporter=lcovonly --report-dir {dir} --temp-directory {dir}/raw npm test",
   "sonarProjectKey": "mrstrange1708_serverless-step-functions",

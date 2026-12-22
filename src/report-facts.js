@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export function collectFacts({ ledger, eventsFile, logFile }) {
+export function collectFacts({ ledger, eventsFile, logFile, subject = 'lodash' }) {
   const items = ledger?.data?.items || ledger?.items || {};
   const files = Object.keys(items);
   
@@ -279,6 +279,7 @@ export function collectFacts({ ledger, eventsFile, logFile }) {
     quotaWaits,
     repairs,
     silentGaps,
+    subject,
     decisions,
     stillUsing,
     totalUsage: {}

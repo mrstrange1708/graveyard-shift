@@ -19,7 +19,7 @@ export function renderMarkdown({ facts, narrative }) {
   out += `| Held | ${counts.held || 0} |\n`;
   out += `| Skipped | ${counts.skipped || 0} |\n`;
   out += `| Errors | ${counts.error || 0} |\n`;
-  out += `| Lodash calls removed | ${facts.lodashCallsRemoved || 0} |\n`;
+  out += `| ${facts.subject ?? 'lodash'} calls removed | ${facts.lodashCallsRemoved || 0} |\n`;
   out += `| Hours worked | ${facts.durationHours || 0} |\n`;
   out += `| Crashes survived | ${facts.crashes || 0} |\n\n`;
 
@@ -49,7 +49,7 @@ export function renderMarkdown({ facts, narrative }) {
       const link = s.prUrl ? `[PR](${s.prUrl})` : '';
       const prNumStr = s.prNumber ? `PR #${s.prNumber}` : (s.prUrl ? 'PR' : '');
       const durStr = s.durationMs ? `${Math.round(s.durationMs / 1000)}s` : '';
-      const funcsStr = s.functions && s.functions.length > 0 ? `lodash: ${s.functions.join(', ')}` : '';
+      const funcsStr = s.functions && s.functions.length > 0 ? `${facts.subject ?? 'lodash'}: ${s.functions.join(', ')}` : '';
       const repairedMark = s.repaired ? ' — 🩹 repaired' : '';
       const proofStr = s.proof && s.proof.executable.length > 0 ? ` — proof ${s.proof.covered}/${s.proof.executable.length} lines` : '';
       
@@ -372,12 +372,12 @@ a { color: inherit; }
   }).join('')}</ul></div>` : ''}
 
 <div class="stats-grid">
-    ${typeof facts.stillUsing === 'number' ? `<div class="stat-tile"><span class="num">${facts.stillUsing}</span><span class="label">Files still on lodash</span></div>` : ''}
+    ${typeof facts.stillUsing === 'number' ? `<div class="stat-tile"><span class="num">${facts.stillUsing}</span><span class="label">Files still on ${facts.subject ?? 'lodash'}</span></div>` : ''}
   <div class="stat-tile"><span class="num">${counts.merged || 0}</span><span class="label">Merged</span></div>
   <div class="stat-tile"><span class="num">${counts.refused || 0}</span><span class="label">Refused</span></div>
   <div class="stat-tile"><span class="num">${counts.held || 0}</span><span class="label">Held</span></div>
   <div class="stat-tile"><span class="num">${counts.skipped || 0}</span><span class="label">Skipped</span></div>
-  <div class="stat-tile"><span class="num">${facts.lodashCallsRemoved || 0}</span><span class="label">Lodash Removed</span></div>
+  <div class="stat-tile"><span class="num">${facts.lodashCallsRemoved || 0}</span><span class="label">${facts.subject ?? 'lodash'} calls removed</span></div>
   <div class="stat-tile"><span class="num">${facts.durationHours || 0}</span><span class="label">Hours Worked</span></div>
   <div class="stat-tile"><span class="num">${facts.crashes || 0}</span><span class="label">Crashes Survived</span></div>
   ${facts.minutesAsleep > 0 ? `<div class="stat-tile"><span class="num">${facts.minutesAsleep}</span><span class="label">Minutes Asleep</span></div>` : ''}
@@ -390,7 +390,7 @@ a { color: inherit; }
       ${shipped.length === 0 ? '<li>None tonight.</li>' : shipped.map(s => {
         const link = s.prUrl ? `<a href="${escapeHtml(s.prUrl)}" target="_blank">${s.prNumber ? `PR #${s.prNumber}` : 'PR'}</a>` : '';
         const durStr = s.durationMs ? `${Math.round(s.durationMs / 1000)}s` : '';
-        const funcsStr = s.functions && s.functions.length > 0 ? `lodash: ${s.functions.join(', ')}` : '';
+        const funcsStr = s.functions && s.functions.length > 0 ? `${facts.subject ?? 'lodash'}: ${s.functions.join(', ')}` : '';
         const repairedMark = s.repaired ? ' — 🩹 repaired' : '';
         const proofStr = s.proof && s.proof.executable.length > 0 ? ` — proof ${s.proof.covered}/${s.proof.executable.length} lines` : '';
         const details = [link, durStr, funcsStr].filter(Boolean).join(' — ');
@@ -465,7 +465,7 @@ export function renderDiscord({ facts, narrative }) {
   const counts = facts.counts || {};
   let text = `📰 **${narrative.headline}**\n`;
   text += `> ${narrative.standfirst}\n\n`;
-  text += `📊 **Metrics:** ${counts.merged || 0} merged, ${counts.refused || 0} refused, ${counts.skipped || 0} skipped | 🧹 ${facts.lodashCallsRemoved || 0} lodash calls removed | ⏱️ ${facts.durationHours || 0}h\n\n`;
+  text += `📊 **Metrics:** ${counts.merged || 0} merged, ${counts.refused || 0} refused, ${counts.skipped || 0} skipped | 🧹 ${facts.lodashCallsRemoved || 0} ${facts.subject ?? 'lodash'} calls removed | ⏱️ ${facts.durationHours || 0}h\n\n`;
   text += `☕ *"${narrative.signOff}"*`;
   if (text.length > 1800) {
     text = text.substring(0, 1797) + '...';

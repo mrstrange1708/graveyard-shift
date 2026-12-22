@@ -54,7 +54,7 @@ export async function runShift({
     }
     
     const added = Object.keys(ledger.data.items).length - before;
-    log.line("🗺️", `surveyor: ${items.length} files still use lodash (${added} new)`);
+    log.line("🗺️", `surveyor: ${items.length} files still use ${config.subject} (${added} new)`);
     return items;
   }
 
