@@ -3,6 +3,8 @@ import path from 'node:path';
 
 import { isQuotaError } from './errors.js';
 
+const MAX_QUOTA_RETRIES = 6;
+
 export async function runShift({
   config,
   ledger,
@@ -103,8 +105,12 @@ export async function runShift({
 
   async function settle(file, errorText) {
     const item = ledger.data.items[file] ?? {};
+    // Only a provider error can send a file back to the queue: the step's own error text, or a reason the crew wrote
+    // itself (status "error", or a refusal because Tirion could not run) — never free text like test output.
+    const providerReason = item.status === "error" || String(item.reason ?? "").startsWith("Tirion could not complete the change")
+      ? String(item.reason ?? "") : "";
     const failed = ["error", "refused", "in_progress"].includes(item.status);
-    if (failed && isQuotaError(`${errorText} ${item.reason ?? ""}`)) {
+    if (failed && (item.attempts ?? 1) < MAX_QUOTA_RETRIES && isQuotaError(`${errorText} ${providerReason}`)) {
       ledger.set(file, { status: "pending", reason: "waiting for model quota" });
       log.line("⏳", `model provider busy or out of free quota — sleeping ${Math.round(quotaWaitMs / 60000)} min, then retrying ${file}`);
       log.event("quota.wait", { file });

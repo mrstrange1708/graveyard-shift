@@ -264,7 +264,7 @@ export const createCrewTools = (deps) => {
                 reason = "Sonar checks failed:\n" + (final.failedConditions ?? []).map(c => `${c.metricKey} = ${c.actual} (limit ${c.errorThreshold})`).join('\n') + 
                          "\nIssues:\n" + (final.issues ?? []).slice(0,5).map(i => i.message).join('\n');
             } else if (!finalInspect?.ok) {
-                reason = "Tests failed:\n" + (finalInspect?.testOutputTail ? finalInspect.testOutputTail.split('\n').slice(-5).join('\n') : "unknown");
+                reason = "Tests failed (the test output stays in the local log, not in the ledger or the report)";
             }
 
             if (final.prNumber && final.analyzed !== false) {
@@ -338,7 +338,7 @@ function inspectionReason(insp, file, subject = "the old API") {
     return `Tirion changed files other than ${file}: ${(insp.changed ?? []).join(", ")} — refused without running the tests`;
   }
   if (!insp.testsPassed) {
-    return "Tests failed:\n" + String(insp.testOutputTail ?? "unknown").split("\n").slice(-5).join("\n");
+    return "Tests failed (the test output stays in the local log, not in the ledger or the report)";
   }
   return `${file} still uses ${subject}`;
 }
