@@ -392,3 +392,9 @@ test('sleep detector: a nap interrupted by a 47-minute laptop sleep is reported 
   assert.match(events, /"kind":"host.sleep"/);
   assert.ok(sleeps.every((ms) => ms <= 60e3), 'naps are chunked to at most 60 s');
 });
+
+test('a stalled model stream counts as a transient provider error', async () => {
+  const { isQuotaError } = await import('../src/errors.js');
+  assert.ok(isQuotaError('Model stream stalled: Model provider google:gemini-3.1-flash-lite sent no first byte of its stream'));
+  assert.ok(!isQuotaError('SyntaxError: Unexpected token'));
+});
