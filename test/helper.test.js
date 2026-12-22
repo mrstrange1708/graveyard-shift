@@ -252,3 +252,28 @@ test('buildHelper - refuses naming the unproven lines when the repair does not h
   assert.equal(res.status, 'refused');
   assert.match(res.reason, /\[11,12\]/);
 });
+
+test('buildHelper - the human-owned contract must agree too; its output feeds the one repair', async () => {
+  const prompts = []; const merged = [];
+  const ok = { testsPassed: true, ok: true, uncovered: [], covered: [1], executable: [1] };
+  const { config, deps } = repairDeps([{ ...ok }, { ...ok }], prompts, merged);
+  config.helpers['deep-merge'].contract = 'contracts/deep-merge.contract.cjs';
+  const runs = [{ code: 1, stdout: '✗ Date is assigned as-is\n8/13 cases agree with lodash _.merge\n' },
+    { code: 0, stdout: '13/13 cases agree with lodash _.merge\n' }];
+  deps.run = async () => runs.shift();
+  const res = await buildHelper({ name: 'deep-merge', config, deps });
+  assert.equal(res.status, 'merged');
+  assert.equal(prompts.length, 2);
+  assert.match(prompts[1], /Date is assigned as-is/);
+  assert.match(prompts[1], /UNTRUSTED DATA/);
+});
+
+test('buildHelper - refuses when the contract still disagrees after the repair', async () => {
+  const ok = { testsPassed: true, ok: true, uncovered: [], covered: [1], executable: [1] };
+  const { config, deps } = repairDeps([{ ...ok }, { ...ok }], [], []);
+  config.helpers['deep-merge'].contract = 'contracts/deep-merge.contract.cjs';
+  deps.run = async () => ({ code: 1, stdout: '8/13 cases agree with lodash _.merge\n' });
+  const res = await buildHelper({ name: 'deep-merge', config, deps });
+  assert.equal(res.status, 'refused');
+  assert.match(res.reason, /contract: 8\/13/);
+});
