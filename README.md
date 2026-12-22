@@ -2,6 +2,8 @@
 
 [![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=mrstrange1708_graveyard-shift&metric=alert_status)](https://sonarcloud.io/summary/overall?id=mrstrange1708_graveyard-shift) · MIT · 70 tests
 
+<a href="https://mrstrange1708.github.io/undertaker/gazette/"><img src="docs/img/gazette-night-2.png" alt="The Undertaker's Gazette — the morning report of the qualifying night" width="560" align="right"></a>
+
 **Buries your deprecated code overnight — one proven, SonarQube-approved pull request at a time.**
 
 Every team has a half-done migration — `moment` → `dayjs`, `request` → `fetch`, lodash → native JavaScript.
