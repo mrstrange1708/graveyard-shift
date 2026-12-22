@@ -1,5 +1,7 @@
 # ⚰️ Undertaker
 
+[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=mrstrange1708_graveyard-shift&metric=alert_status)](https://sonarcloud.io/summary/overall?id=mrstrange1708_graveyard-shift) · MIT · 70 tests
+
 **Buries your deprecated code overnight — one proven, SonarQube-approved pull request at a time.**
 
 Every team has a half-done migration — `moment` → `dayjs`, `request` → `fetch`, lodash → native JavaScript.
@@ -15,6 +17,17 @@ night — and the **one decision** it needs from you to finish the job.
 > Night Shift hackathon (WeMakeDevs × Sonar × Future AGI). Real target: a fork of
 > [serverless-operations/serverless-step-functions](https://github.com/mrstrange1708/serverless-step-functions)
 > (MIT, 618 tests, lodash in 30 source files). Every PR the crew opened is on that fork.
+
+## For judges — where to look
+
+| Criterion | Evidence |
+|---|---|
+| **Tirion** builds it, and writes every change at night | [`docs/BUILD-LOG.md`](docs/BUILD-LOG.md) · 43 task specs in [`docs/tirion-tasks/`](docs/tirion-tasks/) · commit messages say *(built by Tirion)* · every PR on the [fork](https://github.com/mrstrange1708/serverless-step-functions/pulls?q=is%3Apr+is%3Amerged) |
+| **SonarQube** gate on this repo and on every crew PR | badge above (default "Sonar way" gate) · each PR's SonarQube check, e.g. [PR #15](https://github.com/mrstrange1708/serverless-step-functions/pull/15) · gate wait pinned to the head SHA in [`src/gatekeeper.js`](src/gatekeeper.js) |
+| **Omega**: roles, handoffs, checkpoint/resume, long run | [`src/file-workflow.js`](src/file-workflow.js) (Planner agent + tool steps, checkpoint per step, tool journal) · [`src/foreman.js`](src/foreman.js) · 6.5 h unattended log: [`runs/night-2/night-shift-2026-12-22.log`](runs/night-2/night-shift-2026-12-22.log) |
+| **Pull the plug** | [`scripts/plug-test.sh`](scripts/plug-test.sh) · PASS logs: [`runs/plug-test-2026-12-22/terminal.out`](runs/plug-test-2026-12-22/terminal.out), [`runs/plug-test-20261221-185501.log`](runs/plug-test-20261221-185501.log) |
+| **Would a team leave it running?** | proof gate ([`src/proof.js`](src/proof.js)), only-this-file check, one repair, caps, fail-closed coverage, secrets never reach Tirion or the target's tests, honest refusals ([`runs/bluebird-2/`](runs/bluebird-2/)) |
+| **Morning report** | [`runs/night-2/morning-report.md`](runs/night-2/morning-report.md) (+ `.html`) · night 1: [`runs/night-1/morning-report.md`](runs/night-1/morning-report.md) |
 
 ---
 

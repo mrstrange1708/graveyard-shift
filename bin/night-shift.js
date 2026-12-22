@@ -24,10 +24,25 @@ async function main() {
     options: {
       hours: { type: 'string' },
       'max-files': { type: 'string' },
-      fresh: { type: 'boolean' }
+      fresh: { type: 'boolean' },
+      help: { type: 'boolean', short: 'h' }
     },
     strict: true
   });
+  if (values.help) {
+    console.log(`Undertaker — the night shift.
+
+Usage: node bin/night-shift.js [--hours N] [--max-files N] [--fresh]
+
+  --hours N       length of the shift (default SHIFT_HOURS or 6)
+  --max-files N   stop taking new files after N (default maxFilesPerNight in the migration file)
+  --fresh         archive the ledger and start a new night instead of resuming
+
+Environment (.env, see .env.example): TARGET_DIR, SONAR_TOKEN, GEMINI_API_KEY, optional MIGRATION
+(default migration.json), OMEGA_MODEL, TIRION_TIMEOUT_SEC, REPORT_WEBHOOK_URL.
+Morning report: node bin/morning-report.js [--runs runs/night-N]   One decision: npm run approve -- <helper>`);
+    return;
+  }
 
   const config = loadConfig({});
   const log = createLog({ runsDir: config.runsDir });
@@ -136,6 +151,7 @@ async function main() {
 }
 
 main().catch(err => {
-  console.error(err);
+  // a configuration mistake gets one readable line; anything else keeps its stack for debugging
+  console.error(/required|not found|Unknown option/.test(err.message) ? `night-shift: ${err.message} (try --help)` : err);
   process.exit(1);
 });
