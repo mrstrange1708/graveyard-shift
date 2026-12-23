@@ -6,6 +6,8 @@
 
 **Buries your deprecated code overnight — one proven, SonarQube-approved pull request at a time.**
 
+🎥 **[Watch the 2:39 demo video](https://youtu.be/4GUhcSXW73I)** · 📰 **[Read the morning Gazette](https://mrstrange1708.github.io/undertaker/gazette/)**
+
 Every team has a half-done migration — `moment` → `dayjs`, `request` → `fetch`, lodash → native JavaScript.
 It is boring, risky, and nobody gets credit for it, so it sits at 60% for a year.
 
@@ -24,6 +26,7 @@ night — and the **one decision** it needs from you to finish the job.
 
 | Criterion | Evidence |
 |---|---|
+| **Demo video** (2:39) | 🎥 [youtu.be/4GUhcSXW73I](https://youtu.be/4GUhcSXW73I) |
 | **Tirion** builds it, and writes every change at night | [`docs/BUILD-LOG.md`](docs/BUILD-LOG.md) · 43 task specs in [`docs/tirion-tasks/`](docs/tirion-tasks/) · commit messages say *(built by Tirion)* · every PR on the [fork](https://github.com/mrstrange1708/serverless-step-functions/pulls?q=is%3Apr+is%3Amerged) |
 | **SonarQube** gate on this repo and on every crew PR | badge above (default "Sonar way" gate) · each PR's SonarQube check, e.g. [PR #15](https://github.com/mrstrange1708/serverless-step-functions/pull/15) · gate wait pinned to the head SHA in [`src/gatekeeper.js`](src/gatekeeper.js) |
 | **Omega**: roles, handoffs, checkpoint/resume, long run | [`src/file-workflow.js`](src/file-workflow.js) (Planner agent + tool steps, checkpoint per step, tool journal) · [`src/foreman.js`](src/foreman.js) · 6.5 h unattended log: [`runs/night-2/night-shift-2026-12-22.log`](runs/night-2/night-shift-2026-12-22.log) |
