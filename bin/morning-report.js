@@ -25,6 +25,7 @@ async function main() {
       break;
     }
   }
+  if (args.includes('--voice')) config.voiceNote = true;
   if (runsOverride) {
     config.runsDir = runsOverride;
   }

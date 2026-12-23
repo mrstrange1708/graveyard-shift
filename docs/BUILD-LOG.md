@@ -12,7 +12,7 @@ spec (docs/tirion-tasks/<task>.md + BRIEF.md)
   → accept and commit  |  write a fix spec (<task>-fixN.md) and run again  |  revert and do it by hand
 ```
 
-- **48 headless Tirion sessions** on **43 task specs** (all in [`tirion-tasks/`](tirion-tasks/)), free-tier Gemini models.
+- **49 headless Tirion sessions** on **44 task specs** (all in [`tirion-tasks/`](tirion-tasks/)), free-tier Gemini models.
 - The brief's builder rules: only the Omega packages as dependencies, tests use fakes, never run the real crew,
   `gh` or `git push`, never read outside the repo. A builder session once ran the real crew and opened a stray PR
   anyway — after that, secrets moved out of the repo and builds run with `fail-on-ask`.
@@ -23,7 +23,7 @@ spec (docs/tirion-tasks/<task>.md + BRIEF.md)
 T1–T9: config, ledger and checkpoints, logs, the safe process runner, the surveyor, Tirion and git wrappers, the
 gatekeeper (PRs + SonarQube gate), the Omega per-file workflow with checkpoints, the Foreman night loop, the Reporter
 and the Gazette. Day 2: quota waits, the sleep detector, the rebrand, the proof gate, the approve-helper flow, the
-helper re-queue, the honest morning report, the Omega tool journal, the "decision you made" section, and the fixes
+helper re-queue, the honest morning report, the Omega tool journal, the spoken morning briefing (UT10), the "decision you made" section, and the fixes
 for this repo's SonarQube findings (the gate went red twice; Tirion fixed the findings both times, Claude one
 shell-script finding).
 

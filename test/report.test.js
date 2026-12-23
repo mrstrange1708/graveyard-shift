@@ -273,3 +273,28 @@ test("reporter falls back to template when scripted model invents a number", asy
   // Should have fallen back to template because 999 is invalid
   assert.ok(!reportMd.includes("999"));
 });
+
+test("a helper that needed several builds and was noticed late shows up in what went wrong", () => {
+  const decisions = [{ name: "deep-merge", helperPr: 14, noticedAfterMin: 26,
+    builds: [{ ok: false, why: "left 9 lines the tests never ran" }, { ok: false, why: "disagreed with lodash _.merge on 13 of 13 contract cases" }, { ok: true }] }];
+  const out = whatWentWrong({ decisions, counts: {} });
+  assert.match(out[0], /took 3 builds: build 1 left 9 lines the tests never ran; build 2 disagreed/);
+  assert.match(out[0], /build 3 passed and became PR #14/);
+  assert.match(out[1], /only 26 min later/);
+  assert.ok(whatWentWrong({ workedMinutes: 67, durationHours: 6.5, stillUsing: 1, counts: {} })[0].startsWith("After 1 h 7 min I had no safe work left: the last file needs a human"));
+});
+
+test("collectFacts reads each helper build from the event log", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "builds-"));
+  const ev = (ts, o) => JSON.stringify({ ts: `2026-12-22T06:${ts}:00.000Z`, ...o });
+  const lines = [ev("38", { kind: "shift.start" }),
+    ev("40", { kind: "approval", name: "dm" }), ev("41", { kind: "line", message: "repairing helper dm: tests passed, unproven lines [3,4]" }),
+    ev("42", { kind: "approval", name: "dm" }), ev("43", { kind: "line", message: "contract: 0/13 cases agree with lodash _.merge" }),
+    ev("44", { kind: "approval", name: "dm" }), ev("45", { kind: "line", message: "merging helper dm PR #14" }),
+    ev("59", { kind: "helper.requeue", files: [] })];
+  fs.writeFileSync(path.join(dir, "events.jsonl"), lines.join("\n"));
+  const facts = collectFacts({ ledger: { data: { items: {} } }, eventsFile: path.join(dir, "events.jsonl"), logFile: path.join(dir, "none.log") });
+  assert.deepEqual(facts.decisions[0].builds, [{ ok: false, why: "left 2 lines the tests never ran" },
+    { ok: false, why: "disagreed with lodash _.merge on 13 of 13 contract cases" }, { ok: true }]);
+  assert.equal(facts.decisions[0].noticedAfterMin, 14);
+});

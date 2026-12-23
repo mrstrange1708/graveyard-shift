@@ -27,12 +27,12 @@ night — and the **one decision** it needs from you to finish the job.
 | Criterion | Evidence |
 |---|---|
 | **Demo video** (2:39) | 🎥 [youtu.be/4GUhcSXW73I](https://youtu.be/4GUhcSXW73I) |
-| **Tirion** builds it, and writes every change at night | [`docs/BUILD-LOG.md`](docs/BUILD-LOG.md) · 43 task specs in [`docs/tirion-tasks/`](docs/tirion-tasks/) · commit messages say *(built by Tirion)* · every PR on the [fork](https://github.com/mrstrange1708/serverless-step-functions/pulls?q=is%3Apr+is%3Amerged) |
+| **Tirion** builds it, and writes every change at night | [`docs/BUILD-LOG.md`](docs/BUILD-LOG.md) · 44 task specs in [`docs/tirion-tasks/`](docs/tirion-tasks/) · commit messages say *(built by Tirion)* · every PR on the [fork](https://github.com/mrstrange1708/serverless-step-functions/pulls?q=is%3Apr+is%3Amerged) |
 | **SonarQube** gate on this repo and on every crew PR | badge above (default "Sonar way" gate) · each PR's SonarQube check, e.g. [PR #15](https://github.com/mrstrange1708/serverless-step-functions/pull/15) · gate wait pinned to the head SHA in [`src/gatekeeper.js`](src/gatekeeper.js) |
 | **Omega**: roles, handoffs, checkpoint/resume, long run | [`src/file-workflow.js`](src/file-workflow.js) (Planner agent + tool steps, checkpoint per step, tool journal) · [`src/foreman.js`](src/foreman.js) · 6.5 h unattended log: [`runs/night-2/night-shift-2026-12-22.log`](runs/night-2/night-shift-2026-12-22.log) |
 | **Pull the plug** | [`scripts/plug-test.sh`](scripts/plug-test.sh) · PASS logs: [`runs/plug-test-2026-12-22/terminal.out`](runs/plug-test-2026-12-22/terminal.out), [`runs/plug-test-20261221-185501.log`](runs/plug-test-20261221-185501.log) |
 | **Would a team leave it running?** | proof gate ([`src/proof.js`](src/proof.js)), only-this-file check, one repair, caps, fail-closed coverage, secrets never reach Tirion or the target's tests, honest refusals ([`runs/bluebird-2/`](runs/bluebird-2/)) |
-| **Morning report** | 📰 **[read the Gazette online](https://mrstrange1708.github.io/undertaker/gazette/)** · [`runs/night-2/morning-report.md`](runs/night-2/morning-report.md) (+ `.html`) · night 1: [`runs/night-1/morning-report.md`](runs/night-1/morning-report.md) |
+| **Morning report** | 📰 **[read the Gazette online](https://mrstrange1708.github.io/undertaker/gazette/)** — a front-page summary (shipped · what went wrong · what I need from you), an honest *What went wrong* built from the event log (e.g. the helper that took 4 builds), every PR with its changed-lines proof, and a 🎙️ **spoken briefing** (`--voice`, written by Tirion) · republish with `node scripts/publish-gazette.js` · [`runs/night-2/morning-report.md`](runs/night-2/morning-report.md) (+ `.html`) · night 1: [`runs/night-1/morning-report.md`](runs/night-1/morning-report.md) |
 
 ---
 

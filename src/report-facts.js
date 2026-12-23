@@ -24,7 +24,7 @@ export function collectFacts({ ledger, eventsFile, logFile, subject = 'lodash' }
     for (const l of rawEvents) {
       const ev = JSON.parse(l);
       // the reporter's own lines are not part of the night (re-rendering a report must not extend it)
-      if (!/^(generated|posted) morning report|^failed to post morning report|^reporter model unavailable/.test(ev.message ?? '')) events.push(ev);
+      if (!/^(generated|posted) morning report|^failed to post morning report|^reporter model unavailable|^recorded the morning briefing|^no voice note/.test(ev.message ?? '')) events.push(ev);
     }
   }
 
@@ -124,6 +124,7 @@ export function collectFacts({ ledger, eventsFile, logFile, subject = 'lodash' }
   const stopped = stoppedEventsMap.size;
 
   const counts = { pending: 0, in_progress: 0, merged: 0, refused: 0, skipped: 0, error: 0 };
+  const proofs = mergeProofs(shiftEvents);
   const fileRows = [];
   let lodashCallsRemoved = 0;
   let sonarRefusals = [];
@@ -170,6 +171,7 @@ export function collectFacts({ ledger, eventsFile, logFile, subject = 'lodash' }
       attempts: item.attempts || 0,
       functions: item.functions || [],
       calls: item.calls || 0,
+      proof: item.prNumber ? proofs.get(item.prNumber) ?? null : null,
       repaired
     });
   }
@@ -298,14 +300,49 @@ function collectDecisions(shiftEvents, items) {
     const prefix = `merging helper ${name} PR #`;
     const mergeLine = shiftEvents.find(ev => ev.kind === 'line' && ev.message?.startsWith(prefix));
     const helperPr = mergeLine ? Number.parseInt(mergeLine.message.slice(prefix.length), 10) : null;
+    const requeue = shiftEvents.find(ev => ev.kind === 'helper.requeue');
     return {
       name,
       approvedAt: approvals.find(ev => ev.name === name).ts,
       helperPr: Number.isNaN(helperPr) ? null : helperPr,
+      builds: helperBuilds(shiftEvents, name),
+      noticedAfterMin: mergeLine && requeue ? Math.round((Date.parse(requeue.ts) - Date.parse(mergeLine.ts)) / 60000) : null,
       requeued: requeuedFiles.length,
       mergedAfter: requeuedFiles.filter(f => items[f]?.status === 'merged').length
     };
   });
+}
+
+// Each approval starts one helper build; a build either ends in the helper's merge or is thrown away.
+function helperBuilds(shiftEvents, name) {
+  const starts = [];
+  shiftEvents.forEach((ev, i) => { if (ev.kind === 'approval' && ev.name === name) starts.push(i); });
+  return starts.map((start, n) => {
+    const lines = shiftEvents.slice(start, starts[n + 1] ?? shiftEvents.length)
+      .filter(ev => ev.kind === 'line').map(ev => ev.message ?? '');
+    if (lines.some(m => m.startsWith(`merging helper ${name} PR #`))) return { ok: true };
+    return { ok: false, why: buildFailure(lines) };
+  });
+}
+
+function buildFailure(lines) {
+  const contract = lines.map(m => /contract: (\d+)\/(\d+) cases agree with (.+)$/.exec(m)).filter(Boolean).at(-1);
+  if (contract && contract[1] !== contract[2]) {
+    return `disagreed with ${contract[3]} on ${contract[2] - contract[1]} of ${contract[2]} contract cases`;
+  }
+  const unproven = lines.map(m => /unproven lines \[([\d,]+)\]/.exec(m)).filter(Boolean).at(-1);
+  if (unproven) return `left ${unproven[1].split(",").length} lines the tests never ran`;
+  return 'did not pass its checks';
+}
+
+// "MERGED PR #15 — proof 2/2 lines" → 15 → { covered: 2, total: 2 }
+function mergeProofs(shiftEvents) {
+  const proofs = new Map();
+  for (const ev of shiftEvents) {
+    const m = /^MERGED PR #(\d+) — proof (\d+)\/(\d+) lines/.exec(ev.kind === 'line' ? ev.message ?? '' : '');
+    if (m) proofs.set(Number(m[1]), { covered: Number(m[2]), total: Number(m[3]) });
+  }
+  return proofs;
 }
 
 function lastStillUsing(shiftEvents) {

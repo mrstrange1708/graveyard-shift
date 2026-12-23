@@ -1,0 +1,616 @@
+{
+  "facts": {
+    "nightDate": "2026-12-22",
+    "clockIn": "2026-12-22T06:38:19.124Z",
+    "clockOut": "2026-12-22T13:08:22.529Z",
+    "clockedOut": true,
+    "plannedEnd": "2026-12-22T13:08:19.123Z",
+    "durationMs": 23403405,
+    "durationHours": 6.5,
+    "workedMinutes": 67,
+    "counts": {
+      "pending": 0,
+      "in_progress": 0,
+      "merged": 18,
+      "refused": 0,
+      "skipped": 1,
+      "error": 0
+    },
+    "fileRows": [
+      {
+        "file": "lib/deploy/events/apiGateway/authorizers.js",
+        "status": "merged",
+        "reason": "",
+        "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/15",
+        "prNumber": 15,
+        "durationMs": 60188,
+        "attempts": 2,
+        "functions": [
+          "merge"
+        ],
+        "calls": 1,
+        "proof": {
+          "covered": 2,
+          "total": 2
+        },
+        "repaired": false
+      },
+      {
+        "file": "lib/deploy/events/apiGateway/deployment.js",
+        "status": "merged",
+        "reason": "",
+        "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/16",
+        "prNumber": 16,
+        "durationMs": 71880,
+        "attempts": 2,
+        "functions": [
+          "merge"
+        ],
+        "calls": 2,
+        "proof": {
+          "covered": 3,
+          "total": 3
+        },
+        "repaired": false
+      },
+      {
+        "file": "lib/deploy/stepFunctions/compileActivities.js",
+        "status": "merged",
+        "reason": "",
+        "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/17",
+        "prNumber": 17,
+        "durationMs": 100985,
+        "attempts": 2,
+        "functions": [
+          "merge"
+        ],
+        "calls": 2,
+        "proof": {
+          "covered": 10,
+          "total": 10
+        },
+        "repaired": false
+      },
+      {
+        "file": "lib/deploy/events/apiGateway/apiKeys.js",
+        "status": "merged",
+        "reason": "",
+        "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/18",
+        "prNumber": 18,
+        "durationMs": 129227,
+        "attempts": 2,
+        "functions": [
+          "forEach",
+          "get",
+          "merge"
+        ],
+        "calls": 3,
+        "proof": {
+          "covered": 5,
+          "total": 5
+        },
+        "repaired": false
+      },
+      {
+        "file": "lib/deploy/events/apiGateway/usagePlanKeys.js",
+        "status": "merged",
+        "reason": "",
+        "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/19",
+        "prNumber": 19,
+        "durationMs": 83976,
+        "attempts": 2,
+        "functions": [
+          "forEach",
+          "get",
+          "merge"
+        ],
+        "calls": 3,
+        "proof": {
+          "covered": 5,
+          "total": 5
+        },
+        "repaired": false
+      },
+      {
+        "file": "lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js",
+        "status": "merged",
+        "reason": "",
+        "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/20",
+        "prNumber": 20,
+        "durationMs": 69218,
+        "attempts": 2,
+        "functions": [
+          "forEach",
+          "get",
+          "merge"
+        ],
+        "calls": 4,
+        "proof": {
+          "covered": 7,
+          "total": 7
+        },
+        "repaired": false
+      },
+      {
+        "file": "lib/deploy/events/schedule/compileScheduledEvents.js",
+        "status": "merged",
+        "reason": "",
+        "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/21",
+        "prNumber": 21,
+        "durationMs": 70165,
+        "attempts": 2,
+        "functions": [
+          "forEach",
+          "get",
+          "merge"
+        ],
+        "calls": 4,
+        "proof": {
+          "covered": 5,
+          "total": 5
+        },
+        "repaired": false
+      },
+      {
+        "file": "lib/index.js",
+        "status": "merged",
+        "reason": "",
+        "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/22",
+        "prNumber": 22,
+        "durationMs": 82531,
+        "attempts": 2,
+        "functions": [
+          "forEach",
+          "isArray",
+          "isEmpty",
+          "merge"
+        ],
+        "calls": 4,
+        "proof": {
+          "covered": 5,
+          "total": 5
+        },
+        "repaired": false
+      },
+      {
+        "file": "lib/deploy/events/apiGateway/restApi.js",
+        "status": "merged",
+        "reason": "",
+        "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/23",
+        "prNumber": 23,
+        "durationMs": 88168,
+        "attempts": 2,
+        "functions": [
+          "get",
+          "includes",
+          "isEmpty",
+          "merge"
+        ],
+        "calls": 5,
+        "proof": {
+          "covered": 10,
+          "total": 10
+        },
+        "repaired": false
+      },
+      {
+        "file": "lib/deploy/events/apiGateway/iamRole.js",
+        "status": "merged",
+        "reason": "",
+        "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/24",
+        "prNumber": 24,
+        "durationMs": 86518,
+        "attempts": 2,
+        "functions": [
+          "get",
+          "has",
+          "merge"
+        ],
+        "calls": 6,
+        "proof": {
+          "covered": 6,
+          "total": 6
+        },
+        "repaired": false
+      },
+      {
+        "file": "lib/deploy/events/apiGateway/cors.js",
+        "status": "merged",
+        "reason": "",
+        "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/25",
+        "prNumber": 25,
+        "durationMs": 131492,
+        "attempts": 2,
+        "functions": [
+          "forEach",
+          "has",
+          "includes",
+          "isInteger",
+          "mapKeys",
+          "merge"
+        ],
+        "calls": 7,
+        "proof": {
+          "covered": 9,
+          "total": 9
+        },
+        "repaired": false
+      },
+      {
+        "file": "lib/deploy/events/apiGateway/lambdaPermissions.js",
+        "status": "merged",
+        "reason": "",
+        "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/26",
+        "prNumber": 26,
+        "durationMs": 67960,
+        "attempts": 3,
+        "functions": [
+          "get",
+          "has",
+          "isEmpty",
+          "merge",
+          "uniq",
+          "values",
+          "zipObject"
+        ],
+        "calls": 8,
+        "proof": {
+          "covered": 17,
+          "total": 17
+        },
+        "repaired": false
+      },
+      {
+        "file": "lib/deploy/events/apiGateway/usagePlan.js",
+        "status": "merged",
+        "reason": "",
+        "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/27",
+        "prNumber": 27,
+        "durationMs": 77537,
+        "attempts": 2,
+        "functions": [
+          "get",
+          "has",
+          "merge"
+        ],
+        "calls": 9,
+        "proof": {
+          "covered": 10,
+          "total": 10
+        },
+        "repaired": false
+      },
+      {
+        "file": "lib/deploy/events/apiGateway/resources.js",
+        "status": "merged",
+        "reason": "",
+        "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/28",
+        "prNumber": 28,
+        "durationMs": 97217,
+        "attempts": 2,
+        "functions": [
+          "every",
+          "find",
+          "keys",
+          "merge",
+          "reduce",
+          "some",
+          "sortBy"
+        ],
+        "calls": 12,
+        "proof": {
+          "covered": 14,
+          "total": 14
+        },
+        "repaired": false
+      },
+      {
+        "file": "lib/deploy/stepFunctions/compileStateMachines.js",
+        "status": "merged",
+        "reason": "",
+        "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/29",
+        "prNumber": 29,
+        "durationMs": 101045,
+        "attempts": 2,
+        "functions": [
+          "cloneDeep",
+          "concat",
+          "forEach",
+          "get",
+          "has",
+          "isArray",
+          "isEmpty",
+          "mapValues",
+          "merge"
+        ],
+        "calls": 14,
+        "proof": {
+          "covered": 20,
+          "total": 20
+        },
+        "repaired": false
+      },
+      {
+        "file": "lib/deploy/stepFunctions/compileNotifications.js",
+        "status": "merged",
+        "reason": "",
+        "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/30",
+        "prNumber": 30,
+        "durationMs": 107295,
+        "attempts": 2,
+        "functions": [
+          "cloneDeep",
+          "flatMap",
+          "get",
+          "isArray",
+          "isEmpty",
+          "isObject",
+          "isPlainObject",
+          "mapValues",
+          "merge",
+          "sortBy"
+        ],
+        "calls": 15,
+        "proof": {
+          "covered": 15,
+          "total": 15
+        },
+        "repaired": false
+      },
+      {
+        "file": "lib/deploy/stepFunctions/compileIamRole.js",
+        "status": "skipped",
+        "reason": "uses _.chain — needs a human rewrite",
+        "prUrl": "",
+        "prNumber": null,
+        "durationMs": 64161,
+        "attempts": 1,
+        "functions": [
+          "chain",
+          "flatMap",
+          "get",
+          "includes",
+          "isEmpty",
+          "merge",
+          "uniq",
+          "uniqWith",
+          "values"
+        ],
+        "calls": 16,
+        "proof": null,
+        "repaired": false
+      },
+      {
+        "file": "lib/deploy/events/apiGateway/methods.js",
+        "status": "merged",
+        "reason": "",
+        "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/31",
+        "prNumber": 31,
+        "durationMs": 310804,
+        "attempts": 2,
+        "functions": [
+          "forOwn",
+          "get",
+          "has",
+          "mapKeys",
+          "merge",
+          "toInteger",
+          "toString"
+        ],
+        "calls": 22,
+        "proof": {
+          "covered": 31,
+          "total": 31
+        },
+        "repaired": false
+      },
+      {
+        "file": "lib/deploy/stepFunctions/compileAlarms.js",
+        "status": "merged",
+        "reason": "",
+        "prUrl": "https://github.com/mrstrange1708/serverless-step-functions/pull/32",
+        "prNumber": 32,
+        "durationMs": 74714,
+        "attempts": 2,
+        "functions": [
+          "flatMap",
+          "get",
+          "has",
+          "isEmpty",
+          "isNil",
+          "isObject",
+          "keyBy",
+          "mapValues",
+          "merge",
+          "partition",
+          "uniq"
+        ],
+        "calls": 23,
+        "proof": {
+          "covered": 34,
+          "total": 34
+        },
+        "repaired": false
+      }
+    ],
+    "crashes": 0,
+    "crashesSurvived": 0,
+    "resumes": 0,
+    "stopped": 0,
+    "fileErrors": 0,
+    "skippedLogLines": 1,
+    "sonarRefusals": [],
+    "lodashCallsRemoved": 144,
+    "remainingFiles": [],
+    "timeline": [
+      {
+        "time": "12:08",
+        "text": "clocked in"
+      },
+      {
+        "time": "12:08",
+        "text": "SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — approve it with: npm run approve -- deep-merge (×11)"
+      },
+      {
+        "time": "12:08",
+        "text": "model provider busy or out of free quota — sleeping 15 min, then retrying lib/deploy/events/apiGateway/lambdaPermissions.js"
+      },
+      {
+        "time": "12:12",
+        "text": "human approved the deep-merge helper (×4)"
+      },
+      {
+        "time": "12:19",
+        "text": "merging helper deep-merge PR #14"
+      },
+      {
+        "time": "12:23",
+        "text": "SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — approve it with: npm run approve -- deep-merge (×5)"
+      },
+      {
+        "time": "12:25",
+        "text": "SKIPPED: uses _.chain — needs a human rewrite"
+      },
+      {
+        "time": "12:25",
+        "text": "SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — approve it with: npm run approve -- deep-merge (×2)"
+      },
+      {
+        "time": "12:45",
+        "text": "the approved deep-merge helper is on master — re-queued 18 files that were waiting for it"
+      },
+      {
+        "time": "12:46",
+        "text": "MERGED PR #15 — proof 2/2 lines"
+      },
+      {
+        "time": "12:47",
+        "text": "MERGED PR #16 — proof 3/3 lines"
+      },
+      {
+        "time": "12:49",
+        "text": "MERGED PR #17 — proof 10/10 lines"
+      },
+      {
+        "time": "12:51",
+        "text": "MERGED PR #18 — proof 5/5 lines"
+      },
+      {
+        "time": "12:52",
+        "text": "MERGED PR #19 — proof 5/5 lines"
+      },
+      {
+        "time": "12:54",
+        "text": "MERGED PR #20 — proof 7/7 lines"
+      },
+      {
+        "time": "12:55",
+        "text": "MERGED PR #21 — proof 5/5 lines"
+      },
+      {
+        "time": "12:56",
+        "text": "MERGED PR #22 — proof 5/5 lines"
+      },
+      {
+        "time": "12:58",
+        "text": "MERGED PR #23 — proof 10/10 lines"
+      },
+      {
+        "time": "12:59",
+        "text": "MERGED PR #24 — proof 6/6 lines"
+      },
+      {
+        "time": "13:01",
+        "text": "MERGED PR #25 — proof 9/9 lines"
+      },
+      {
+        "time": "13:02",
+        "text": "MERGED PR #26 — proof 17/17 lines"
+      },
+      {
+        "time": "13:04",
+        "text": "MERGED PR #27 — proof 10/10 lines"
+      },
+      {
+        "time": "13:05",
+        "text": "MERGED PR #28 — proof 14/14 lines"
+      },
+      {
+        "time": "13:07",
+        "text": "MERGED PR #29 — proof 20/20 lines"
+      },
+      {
+        "time": "13:09",
+        "text": "MERGED PR #30 — proof 15/15 lines"
+      },
+      {
+        "time": "13:14",
+        "text": "MERGED PR #31 — proof 31/31 lines"
+      },
+      {
+        "time": "13:15",
+        "text": "MERGED PR #32 — proof 34/34 lines"
+      },
+      {
+        "time": "18:38",
+        "text": "clocked out — 18 merged, 0 refused, 1 skipped, 0 errors"
+      }
+    ],
+    "needsYouGroups": [
+      {
+        "reason": "uses _.chain — needs a human rewrite",
+        "files": [
+          "lib/deploy/stepFunctions/compileIamRole.js"
+        ],
+        "action": "Rewrite by hand: _.chain pipelines have no safe one-to-one native replacement."
+      }
+    ],
+    "hostSleeps": [],
+    "minutesAsleep": 0,
+    "quotaWaits": 1,
+    "repairs": 0,
+    "silentGaps": [],
+    "subject": "lodash",
+    "decisions": [
+      {
+        "name": "deep-merge",
+        "approvedAt": "2026-12-22T06:42:04.471Z",
+        "helperPr": 14,
+        "builds": [
+          {
+            "ok": false,
+            "why": "left 9 lines the tests never ran"
+          },
+          {
+            "ok": false,
+            "why": "left 5 lines the tests never ran"
+          },
+          {
+            "ok": false,
+            "why": "disagreed with lodash _.merge on 13 of 13 contract cases"
+          },
+          {
+            "ok": true
+          }
+        ],
+        "noticedAfterMin": 26,
+        "requeued": 18,
+        "mergedAfter": 18
+      }
+    ],
+    "stillUsing": 1,
+    "totalUsage": {}
+  },
+  "narrative": {
+    "headline": "Lodash Migration Marathon: 18 PRs Merged, One Human Rewrite Required",
+    "standfirst": "We successfully migrated 18 modules to native code after ironing out a stubborn deep-merge helper. One file remains on the bench awaiting a manual intervention.",
+    "whatWentWrong": [
+      "The deep-merge helper took 4 builds: build 1 left 9 lines the tests never ran; build 2 left 5 lines the tests never ran; build 3 disagreed with lodash _.merge on 13 of 13 contract cases. I threw each failed build away (none reached the base branch); build 4 passed and became PR #14.",
+      "I noticed the merged deep-merge helper only 26 min later (I check for it on patrol), so the waiting files started late.",
+      "The free model quota ran dry once; I slept 15 minutes and picked the same file back up — nothing was lost.",
+      "After 1 h 7 min I had no safe work left: the last file needs a human, so I patrolled for the remaining 5 h 23 min without spending model calls."
+    ],
+    "needsYou": "",
+    "signOff": "Logging off before my coffee turns into pure code, see you in the daylight."
+  }
+}

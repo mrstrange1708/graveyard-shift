@@ -54,7 +54,7 @@ export function renderMarkdown({ facts, narrative }) {
       const durStr = s.durationMs ? `${Math.round(s.durationMs / 1000)}s` : '';
       const funcsStr = s.functions && s.functions.length > 0 ? `${facts.subject ?? 'lodash'}: ${s.functions.join(', ')}` : '';
       const repairedMark = s.repaired ? ' — 🩹 repaired' : '';
-      const proofStr = s.proof && s.proof.executable.length > 0 ? ` — proof ${s.proof.covered}/${s.proof.executable.length} lines` : '';
+      const proofStr = s.proof?.total ? ` — proof ${s.proof.covered}/${s.proof.total} lines` : '';
       
       let details = [prNumStr, durStr, funcsStr].filter(Boolean).join(' — ');
       out += `- **${s.file}** — ${details}${repairedMark}${proofStr}\n`;
@@ -149,322 +149,206 @@ export function renderMarkdown({ facts, narrative }) {
   return out;
 }
 
-export function renderHtml({ facts, narrative }) {
-  const counts = facts.counts || {};
-  const shipped = (facts.fileRows || []).filter(r => r.status === 'merged');
-  const held = (facts.fileRows || []).filter(r => r.status === 'held');
-  const refused = facts.sonarRefusals || [];
-  const skipped = (facts.fileRows || []).filter(r => r.status === 'skipped');
-  const ww = Array.isArray(narrative.whatWentWrong) ? narrative.whatWentWrong : [narrative.whatWentWrong];
-  const timeline = facts.timeline || [];
-  const needsYouGroups = facts.needsYouGroups || [];
-
+// extras: { audio?: 'file.mp3' next to the page, editions?: [{ label, href, current }] }
+export function renderHtml({ facts, narrative, extras = {} }) {
+  const subject = escapeHtml(facts.subject ?? 'lodash');
+  const ww = [narrative.whatWentWrong].flat().filter(Boolean);
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Undertaker's Gazette - Night Edition</title>
-<style>
-:root {
-  --bg: #fdfbf7;
-  --text: #1a1a1a;
-  --accent: #8b0000;
-  --border: #2c2c2c;
-  --card-bg: #f4f0eb;
-  --tile-bg: #ece6df;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #121212;
-    --text: #e0e0e0;
-    --accent: #ff6b6b;
-    --border: #444;
-    --card-bg: #1e1e1e;
-    --tile-bg: #2a2a2a;
-  }
-}
-body {
-  font-family: "Georgia", serif;
-  background-color: var(--bg);
-  color: var(--text);
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 20px;
-  line-height: 1.5;
-}
-header {
-  text-align: center;
-  border-bottom: 3px double var(--border);
-  padding-bottom: 15px;
-  margin-bottom: 20px;
-}
-.masthead-info {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  border-bottom: 1px solid var(--border);
-  border-top: 1px solid var(--border);
-  padding: 5px 0;
-  margin-bottom: 15px;
-}
-h1.gazette-title {
-  font-size: 3rem;
-  font-family: "Times New Roman", serif;
-  text-transform: uppercase;
-  margin: 10px 0;
-  letter-spacing: 2px;
-}
-h2.headline {
-  font-size: 1.8rem;
-  line-height: 1.2;
-  margin: 15px 0;
-  color: var(--accent);
-  text-align: center;
-}
-.standfirst {
-  font-size: 1.1rem;
-  font-style: italic;
-  text-align: center;
-  max-width: 800px;
-  margin: 0 auto 25px auto;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 15px;
-}
-.worked { font-style: italic; color: #555; margin: 8px 0 14px; }
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 12px;
-  margin-bottom: 30px;
-}
-.stat-tile {
-  background: var(--tile-bg);
-  border: 1px solid var(--border);
-  padding: 12px;
-  text-align: center;
-}
-.stat-tile .num {
-  font-size: 1.8rem;
-  font-weight: bold;
-  display: block;
-}
-.stat-tile .label {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-.columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 20px;
-  margin-bottom: 30px;
-}
-@media (max-width: 768px) {
-  .columns { grid-template-columns: 1fr; }
-}
-.column {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  padding: 15px;
-}
-.column h3 {
-  border-bottom: 2px solid var(--border);
-  padding-bottom: 5px;
-  margin-top: 0;
-  text-transform: uppercase;
-  font-size: 1rem;
-  letter-spacing: 1px;
-}
-.ww-box {
-  background: var(--card-bg);
-  border-left: 5px solid var(--accent);
-  border-top: 1px solid var(--border);
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  padding: 20px;
-  margin-bottom: 30px;
-}
-.ww-box h3 {
-  margin-top: 0;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-.needs-you-box {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  padding: 20px;
-  margin-bottom: 30px;
-}
-.needs-you-box h3 {
-  margin-top: 0;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  border-bottom: 2px solid var(--border);
-  padding-bottom: 5px;
-}
-.timeline {
-  margin-bottom: 30px;
-  border-left: 3px solid var(--accent);
-  padding-left: 20px;
-  position: relative;
-}
-.timeline h3 {
-  margin-top: 0;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-.timeline-item {
-  margin-bottom: 15px;
-  position: relative;
-}
-.timeline-item::before {
-  content: '';
-  position: absolute;
-  left: -26.5px;
-  top: 6px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--accent);
-  border: 2px solid var(--bg);
-}
-.sign-off {
-  text-align: center;
-  font-style: italic;
-  font-size: 1.1rem;
-  border-top: 1px solid var(--border);
-  padding-top: 15px;
-  margin-top: 20px;
-}
-p.action {
-  margin: 5px 0 0 0;
-  color: var(--accent);
-  font-style: italic;
-}
-a { color: inherit; }
-</style>
+<title>The Undertaker's Gazette — ${escapeHtml(facts.nightDate)}</title>
+<style>${GAZETTE_CSS}</style>
 </head>
 <body>
-<header>
-  <div class="masthead-info">
-    <span>Date: ${escapeHtml(facts.nightDate)}</span>
-    <span>The Undertaker</span>
-    <span>Night Edition</span>
-  </div>
-  <h1 class="gazette-title">The Undertaker's Gazette</h1>
+${editionsNav(extras.editions)}
+<header class="masthead">
+  <div class="masthead-info"><span>${escapeHtml(facts.nightDate)}</span><span>Night edition</span><span>Written by the crew</span></div>
+  <h1>The Undertaker's Gazette</h1>
+  <p class="tagline">The morning report of an AI night crew — every number below comes from the crew's own ledger and logs.</p>
 </header>
-
 <h2 class="headline">${escapeHtml(narrative.headline)}</h2>
-<div class="standfirst">${escapeHtml(narrative.standfirst)}</div>
-
-  ${facts.decisions && facts.decisions.length > 0 ? `<div class="ww-box"><h3>The decision you made</h3><ul>${facts.decisions.map(d => {
-    const dDate = new Date(d.approvedAt);
-    const timeStr = `${String(dDate.getHours()).padStart(2, '0')}:${String(dDate.getMinutes()).padStart(2, '0')}`;
-    let line = `✍️ You approved the <strong>${escapeHtml(d.name)}</strong> helper at ${timeStr}`;
-    if (d.helperPr) {
-      line += ` &rarr; built and merged as PR #${d.helperPr}`;
-    }
-    if (d.requeued > 0) {
-      line += ` &rarr; ${d.requeued} waiting files re-queued`;
-    }
-    line += ` &rarr; ${d.mergedAfter} merged.`;
-    return `<li>${line}</li>`;
-  }).join('')}</ul></div>` : ''}
-
-${facts.workedMinutes ? `<p class="worked">${facts.workedMinutes ? `Worked on files for ${fmtMin(facts.workedMinutes)}, then patrolled every 20 minutes until the shift ended (${fmtMin(Math.max(0, Math.round(facts.durationHours * 60) - facts.workedMinutes))}).` : ''}</p>` : ""}
-<div class="stats-grid">
-    ${typeof facts.stillUsing === 'number' ? `<div class="stat-tile"><span class="num">${facts.stillUsing}</span><span class="label">Files still on ${facts.subject ?? 'lodash'}</span></div>` : ''}
-  <div class="stat-tile"><span class="num">${counts.merged || 0}</span><span class="label">Merged</span></div>
-  <div class="stat-tile"><span class="num">${counts.refused || 0}</span><span class="label">Refused</span></div>
-  <div class="stat-tile"><span class="num">${counts.held || 0}</span><span class="label">Held</span></div>
-  <div class="stat-tile"><span class="num">${counts.skipped || 0}</span><span class="label">Skipped</span></div>
-  <div class="stat-tile"><span class="num">${facts.lodashCallsRemoved || 0}</span><span class="label">${facts.subject ?? 'lodash'} calls removed</span></div>
-  <div class="stat-tile"><span class="num">${facts.durationHours || 0}</span><span class="label">Hours Worked</span></div>
-  <div class="stat-tile"><span class="num">${facts.crashes || 0}</span><span class="label">Crashes Survived</span></div>
-  ${facts.minutesAsleep > 0 ? `<div class="stat-tile"><span class="num">${facts.minutesAsleep}</span><span class="label">Minutes Asleep</span></div>` : ''}
-</div>
-
-<div class="columns">
-  <div class="column">
-    <h3>Shipped (${shipped.length})</h3>
-    <ul>
-      ${shipped.length === 0 ? '<li>None tonight.</li>' : shipped.map(s => {
-        const link = s.prUrl ? `<a href="${escapeHtml(s.prUrl)}" target="_blank">${s.prNumber ? `PR #${s.prNumber}` : 'PR'}</a>` : '';
-        const durStr = s.durationMs ? `${Math.round(s.durationMs / 1000)}s` : '';
-        const funcsStr = s.functions && s.functions.length > 0 ? `${facts.subject ?? 'lodash'}: ${s.functions.join(', ')}` : '';
-        const repairedMark = s.repaired ? ' — 🩹 repaired' : '';
-        const proofStr = s.proof && s.proof.executable.length > 0 ? ` — proof ${s.proof.covered}/${s.proof.executable.length} lines` : '';
-        const details = [link, durStr, funcsStr].filter(Boolean).join(' — ');
-        return `<li><strong>${escapeHtml(s.file)}</strong> — ${details}${repairedMark}${proofStr}</li>`;
-      }).join('')}
-    </ul>
-  </div>
-  <div class="column">
-    <h3>Held (${held.length})</h3>
-    <ul>
-      ${held.length === 0 ? '<li>None tonight.</li>' : held.map(h => {
-        const link = h.prUrl ? `<a href="${escapeHtml(h.prUrl)}" target="_blank">PR #${h.prNumber || 'link'}</a>` : '';
-        return `<li><strong>${escapeHtml(h.file)}</strong> (${link}): ${escapeHtml(h.reason)}</li>`;
-      }).join('')}
-    </ul>
-  </div>
-  <div class="column">
-    <h3>Refused (${refused.length})</h3>
-    <ul>
-      ${refused.length === 0 ? '<li>None tonight.</li>' : refused.map(r => `<li><strong>${escapeHtml(r.file)}</strong>: ${escapeHtml(r.message)}</li>`).join('')}
-    </ul>
-  </div>
-  <div class="column">
-    <h3>Skipped (${skipped.length})</h3>
-    <ul>
-      ${skipped.length === 0 ? '<li>None tonight.</li>' : skipped.map(s => `<li><strong>${escapeHtml(s.file)}</strong>: ${escapeHtml(s.reason)}</li>`).join('')}
-    </ul>
-  </div>
-</div>
-
-<div class="ww-box">
-  <h3>What Went Wrong</h3>
-  <ul>
-    ${ww.map(w => `<li>${escapeHtml(w)}</li>`).join('')}
-    ${(facts.hostSleeps || []).map(sleepEvent => {
-      let hhmm = '';
-      if (sleepEvent.from) {
-        const d = new Date(sleepEvent.from);
-        hhmm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-      }
-      return `<li>💤 my laptop fell asleep${hhmm ? ` at ${hhmm}` : ''} for ${sleepEvent.minutes} min — no work happened while it slept</li>`;
-    }).join('')}
-    ${facts.crashes > 0 ? `<li>Survived ${facts.crashes} unexpected crashes and resumed seamlessly.</li>` : ''}
-  </ul>
-</div>
-
-<div class="needs-you-box">
-  <h3>What I Need From You</h3>
-  ${needsYouGroups.length > 0 ? `<ul>${needsYouGroups.map(g => `<li><strong>${escapeHtml(g.reason)}</strong> (${g.files.length} ${g.files.length === 1 ? 'file' : 'files'}: ${g.files.map(f => escapeHtml(f)).join(', ')})<br>${g.action ? `<p class="action">&rarr; ${escapeHtml(g.action)}</p>` : ''}</li>`).join('')}</ul>` : ''}
-  ${narrative.needsYou ? `<p>${escapeHtml(narrative.needsYou)}</p>` : ''}
-</div>
-
-<div class="timeline">
-  <h3>Night Timeline</h3>
-  ${timeline.length === 0 ? `
-    <div class="timeline-item"><strong>${escapeHtml(facts.nightDate)} ${escapeHtml(facts.clockIn || '')}</strong>: Clocked in for the night shift.</div>
-    <div class="timeline-item"><strong>Shift Completed</strong>: ${escapeHtml(facts.clockOut || '')}</div>
-  ` : timeline.map(t => `
-    <div class="timeline-item"><strong>${escapeHtml(t.time)}</strong>: ${escapeHtml(t.text)}</div>
-  `).join('')}
-</div>
-
-<div class="sign-off">
-  &ldquo;${escapeHtml(narrative.signOff)}&rdquo;
-</div>
-
+<p class="standfirst">${escapeHtml(narrative.standfirst)}</p>
+${audioCard(extras.audio)}
+${briefCards(facts, ww)}
+<section class="box wrong"><h3>What went wrong</h3><ul>${ww.map(w => `<li>${escapeHtml(w)}</li>`).join('')}</ul></section>
+${needsYouBox(facts, narrative)}
+${decisionsBox(facts.decisions)}
+${numbersBox(facts, subject)}
+${shippedTable(facts, subject)}
+${otherFiles(facts)}
+${timelineBox(facts.timeline)}
+<footer><p class="sign-off">&ldquo;${escapeHtml(narrative.signOff)}&rdquo;</p>
+<p class="colophon">Written by Undertaker's Reporter agent (Omega). Facts are computed from the ledger and event log; the model writes only the headline, standfirst and sign-off, and its numbers are checked against the facts.</p></footer>
 </body>
 </html>`;
 }
+
+function hhmmOf(ts) {
+  const d = new Date(ts);
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
+function editionsNav(editions) {
+  if (!editions?.length) return '';
+  const links = editions.map(e => (e.current
+    ? `<span class="current">${escapeHtml(e.label)}</span>`
+    : `<a href="${escapeHtml(e.href)}">${escapeHtml(e.label)}</a>`));
+  return `<nav class="editions"><span class="lbl">Editions</span>${links.join('')}</nav>`;
+}
+
+function audioCard(audio) {
+  if (!audio) return '';
+  return `<section class="audio"><div><strong>🎙️ The morning briefing</strong><span>the crew reads you this report in under a minute</span></div>
+<audio controls preload="none" src="${escapeHtml(audio)}"></audio></section>`;
+}
+
+function briefCards(facts, ww) {
+  const counts = facts.counts || {};
+  const groups = facts.needsYouGroups || [];
+  const quiet = ww.length === 1 && /^Nothing went wrong/.test(ww[0]);
+  const needs = groups.length
+    ? `${groups.reduce((n, g) => n + g.files.length, 0)} ${groups.length === 1 && groups[0].files.length === 1 ? 'file needs' : 'files need'} you`
+    : 'Nothing needed';
+  const proven = (facts.fileRows || []).some(r => r.proof?.total);
+  const gates = proven ? 'the tests, the changed-lines proof and the SonarQube gate' : 'the tests and the SonarQube gate';
+  return `<section class="brief">
+  <div class="card ok"><span class="k">Shipped</span><span class="v">${counts.merged || 0}</span><span class="d">PRs merged — each through ${gates}</span></div>
+  <div class="card bad"><span class="k">Went wrong</span><span class="v">${quiet ? 0 : ww.length}</span><span class="d">${quiet ? 'a quiet night' : 'things I want you to know — read them first'}</span></div>
+  <div class="card ask"><span class="k">Needs you</span><span class="v">${groups.length}</span><span class="d">${escapeHtml(needs)}</span></div>
+</section>`;
+}
+
+function needsYouBox(facts, narrative) {
+  const groups = facts.needsYouGroups || [];
+  const items = groups.map(g => `<li><strong>${escapeHtml(g.reason)}</strong> — ${g.files.length} ${g.files.length === 1 ? 'file' : 'files'}: ${g.files.map(f => `<code title="${escapeHtml(f)}">${escapeHtml(f.split('/').slice(-2).join('/'))}</code>`).join(', ')}${g.action ? `<p class="action">→ ${escapeHtml(g.action)}</p>` : ''}</li>`);
+  const extra = narrative.needsYou ? `<p>${escapeHtml(narrative.needsYou)}</p>` : '';
+  if (!items.length && !extra) return '';
+  return `<section class="box ask"><h3>What I need from you</h3>${items.length ? `<ul>${items.join('')}</ul>` : ''}${extra}</section>`;
+}
+
+function decisionsBox(decisions) {
+  if (!decisions?.length) return '';
+  const rows = decisions.map(d => {
+    const steps = [`✍️ You approved the <strong>${escapeHtml(d.name)}</strong> helper at ${hhmmOf(d.approvedAt)}`];
+    if (d.builds?.length) steps.push(`it took ${d.builds.length} ${d.builds.length === 1 ? 'build' : 'builds'} to pass every check`);
+    if (d.helperPr) steps.push(`merged as PR #${d.helperPr}`);
+    if (d.requeued > 0) steps.push(`${d.requeued} waiting files re-queued`);
+    steps.push(`${d.mergedAfter} merged`);
+    return `<li>${steps.join(' → ')}</li>`;
+  });
+  return `<section class="box"><h3>The decision you made</h3><ul>${rows.join('')}</ul></section>`;
+}
+
+function numbersBox(facts, subject) {
+  const counts = facts.counts || {};
+  const tiles = [
+    [typeof facts.stillUsing === 'number' ? facts.stillUsing : null, `files still on ${subject}`],
+    [counts.merged || 0, 'merged'], [counts.refused || 0, 'refused'], [counts.held || 0, 'held'],
+    [counts.skipped || 0, 'skipped'], [facts.lodashCallsRemoved || 0, `${subject} calls removed`],
+    [facts.durationHours || 0, 'hours on shift'], [facts.crashes || 0, 'crashes survived'],
+    [facts.minutesAsleep > 0 ? facts.minutesAsleep : null, 'minutes asleep']
+  ].filter(([v]) => v !== null);
+  const worked = facts.workedMinutes
+    ? `<p class="worked">Worked on files for ${fmtMin(facts.workedMinutes)}, then patrolled every 20 minutes until the shift ended (${fmtMin(Math.max(0, Math.round(facts.durationHours * 60) - facts.workedMinutes))}).</p>`
+    : '';
+  return `<section class="numbers"><h3>The night in numbers</h3><div class="tiles">${tiles.map(([v, l]) => `<div class="tile"><span class="num">${v}</span><span class="lab">${l}</span></div>`).join('')}</div>${worked}</section>`;
+}
+
+function shippedTable(facts, subject) {
+  const shipped = (facts.fileRows || []).filter(r => r.status === 'merged');
+  if (!shipped.length) return `<section class="box"><h3>Shipped</h3><p>None tonight.</p></section>`;
+  const rows = shipped.map(s => {
+    const pr = s.prUrl ? `<a href="${escapeHtml(s.prUrl)}">#${s.prNumber || 'PR'}</a>` : '';
+    const proof = s.proof?.total ? `${s.proof.covered}/${s.proof.total}` : '—';
+    const secs = s.durationMs ? `${Math.round(s.durationMs / 1000)}s` : '';
+    const fns = s.functions?.length ? escapeHtml(s.functions.join(', ')) : '';
+    return `<tr><td><code title="${escapeHtml(s.file)}">${escapeHtml(s.file.split('/').slice(-2).join('/'))}</code>${s.repaired ? ' 🩹' : ''}</td><td>${pr}</td><td>${secs}</td><td>${proof}</td><td class="fns">${fns}</td></tr>`;
+  });
+  return `<section class="box"><h3>Shipped (${shipped.length})</h3><div class="scroll"><table>
+<thead><tr><th>File</th><th>PR</th><th>Time</th><th>Proof</th><th>${subject} calls replaced</th></tr></thead>
+<tbody>${rows.join('')}</tbody></table></div><p class="note">Proof = changed lines the target's own tests actually executed. 🩹 = passed after one repair.</p></section>`;
+}
+
+function otherFiles(facts) {
+  const rows = facts.fileRows || [];
+  const held = rows.filter(r => r.status === 'held');
+  const skipped = rows.filter(r => r.status === 'skipped');
+  const refused = facts.sonarRefusals || [];
+  const list = (items, fn) => (items.length ? `<ul>${items.map(fn).join('')}</ul>` : '<p>None.</p>');
+  return `<section class="trio">
+<div class="box"><h3>Held (${held.length})</h3>${list(held, h => `<li><code>${escapeHtml(h.file)}</code>: ${escapeHtml(h.reason)}</li>`)}</div>
+<div class="box"><h3>Refused by SonarQube (${refused.length})</h3>${list(refused, r => `<li><code>${escapeHtml(r.file)}</code>: ${escapeHtml(r.message)}</li>`)}</div>
+<div class="box"><h3>Skipped (${skipped.length})</h3>${list(skipped, s => `<li><code>${escapeHtml(s.file)}</code>: ${escapeHtml(s.reason)}</li>`)}</div>
+</section>`;
+}
+
+function timelineBox(timeline = []) {
+  if (!timeline.length) return '';
+  return `<section class="timeline"><h3>Night timeline</h3>${timeline.map(t => `<div class="ti"><b>${escapeHtml(t.time)}</b> ${escapeHtml(t.text)}</div>`).join('')}</section>`;
+}
+
+const GAZETTE_CSS = `
+:root { --bg:#fbf8f2; --paper:#fffdf8; --text:#1d1b18; --muted:#6b645a; --rule:#2b2824; --accent:#9b1c1c;
+  --ok:#1a7f37; --ask:#9a6700; --card:#f3eee5; --line:#d9d1c3; }
+@media (prefers-color-scheme: dark) { :root { --bg:#12110f; --paper:#1a1916; --text:#ece7de; --muted:#a39b8e;
+  --rule:#d9d1c3; --accent:#ff7b72; --ok:#56d364; --ask:#e3b341; --card:#211f1b; --line:#3a362f; } }
+* { box-sizing: border-box; }
+body { margin:0 auto; max-width:920px; padding:28px 22px 60px; background:var(--bg); color:var(--text);
+  font:18px/1.6 Charter, "Iowan Old Style", Georgia, serif; }
+a { color:var(--accent); }
+code { font:0.86em ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap:anywhere; }
+td code { white-space:nowrap; }
+h3 { font:700 0.82rem/1.2 ui-sans-serif, system-ui, sans-serif; letter-spacing:0.12em; text-transform:uppercase; margin:0 0 12px; }
+.editions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; font:600 0.85rem ui-sans-serif, system-ui, sans-serif; margin-bottom:18px; }
+.editions .lbl { color:var(--muted); margin-right:4px; text-transform:uppercase; letter-spacing:0.1em; font-size:0.75rem; }
+.editions a, .editions .current { padding:5px 12px; border:1px solid var(--line); border-radius:999px; text-decoration:none; color:var(--text); }
+.editions .current { background:var(--text); color:var(--bg); border-color:var(--text); }
+.masthead { text-align:center; border-bottom:3px double var(--rule); padding-bottom:14px; }
+.masthead-info { display:flex; justify-content:space-between; gap:10px; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  padding:5px 0; font:600 0.72rem ui-sans-serif, system-ui, sans-serif; letter-spacing:0.12em; text-transform:uppercase; }
+.masthead h1 { font:900 clamp(2rem, 6vw, 3.4rem)/1.05 "Times New Roman", Georgia, serif; text-transform:uppercase; letter-spacing:0.02em; margin:16px 0 8px; }
+.tagline { margin:0; color:var(--muted); font-style:italic; font-size:0.95rem; }
+.headline { font:700 clamp(1.5rem, 4vw, 2.2rem)/1.2 Georgia, serif; color:var(--accent); text-align:center; margin:26px 0 10px; }
+.standfirst { text-align:center; font-style:italic; font-size:1.1rem; max-width:720px; margin:0 auto 24px; color:var(--muted); }
+.audio { display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; background:var(--paper);
+  border:1px solid var(--line); border-radius:14px; padding:14px 18px; margin-bottom:22px; }
+.audio div { display:flex; flex-direction:column; } .audio span { color:var(--muted); font-size:0.9rem; }
+.audio audio { width:min(100%, 380px); }
+.brief { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-bottom:22px; }
+.card { background:var(--paper); border:1px solid var(--line); border-top:5px solid var(--ok); border-radius:12px; padding:14px 16px;
+  display:flex; flex-direction:column; gap:2px; }
+.card.bad { border-top-color:var(--accent); } .card.ask { border-top-color:var(--ask); }
+.card .k { font:700 0.72rem ui-sans-serif, system-ui, sans-serif; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); }
+.card .v { font:800 2.6rem/1.1 ui-sans-serif, system-ui, sans-serif; }
+.card .d { font-size:0.92rem; color:var(--muted); line-height:1.4; }
+.box { background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:18px; }
+.box ul { margin:0; padding-left:20px; } .box li { margin:6px 0; }
+.box.wrong { border-left:6px solid var(--accent); } .box.wrong h3 { color:var(--accent); }
+.box.ask { border-left:6px solid var(--ask); } .box.ask h3 { color:var(--ask); }
+.action { margin:4px 0 0; color:var(--ask); font-style:italic; }
+.numbers { margin:26px 0 18px; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:10px; }
+.tile { background:var(--card); border-radius:10px; padding:12px; text-align:center; }
+.tile .num { display:block; font:800 1.7rem ui-sans-serif, system-ui, sans-serif; }
+.tile .lab { font:600 0.72rem ui-sans-serif, system-ui, sans-serif; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+.worked { color:var(--muted); font-style:italic; font-size:0.95rem; margin:10px 0 0; }
+.scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font:0.88rem/1.4 ui-sans-serif, system-ui, sans-serif; }
+th { text-align:left; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); border-bottom:2px solid var(--line); padding:6px 8px; }
+td { border-bottom:1px solid var(--line); padding:7px 8px; vertical-align:top; }
+td.fns { color:var(--muted); }
+.note { color:var(--muted); font-size:0.85rem; margin:10px 0 0; }
+.trio { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; } .trio .box { margin-bottom:18px; }
+.timeline { border-left:3px solid var(--accent); padding-left:18px; margin:10px 0 24px; }
+.ti { margin:6px 0; font-size:0.95rem; } .ti b { font-family:ui-monospace, Menlo, monospace; margin-right:6px; }
+footer { border-top:3px double var(--rule); margin-top:28px; padding-top:14px; text-align:center; }
+.sign-off { font-style:italic; font-size:1.1rem; margin:0 0 8px; }
+.colophon { color:var(--muted); font-size:0.82rem; margin:0; }
+@media (max-width: 720px) { body { font-size:17px; padding:18px 14px 40px; } .brief, .trio { grid-template-columns:1fr; }
+  .masthead-info { font-size:0.62rem; } }
+`;
 
 export function renderDiscord({ facts, narrative }) {
   const counts = facts.counts || {};

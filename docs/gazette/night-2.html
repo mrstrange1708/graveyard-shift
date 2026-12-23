@@ -3,324 +3,98 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Undertaker's Gazette - Night Edition</title>
+<title>The Undertaker's Gazette — 2026-12-22</title>
 <style>
-:root {
-  --bg: #fdfbf7;
-  --text: #1a1a1a;
-  --accent: #8b0000;
-  --border: #2c2c2c;
-  --card-bg: #f4f0eb;
-  --tile-bg: #ece6df;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #121212;
-    --text: #e0e0e0;
-    --accent: #ff6b6b;
-    --border: #444;
-    --card-bg: #1e1e1e;
-    --tile-bg: #2a2a2a;
-  }
-}
-body {
-  font-family: "Georgia", serif;
-  background-color: var(--bg);
-  color: var(--text);
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 20px;
-  line-height: 1.5;
-}
-header {
-  text-align: center;
-  border-bottom: 3px double var(--border);
-  padding-bottom: 15px;
-  margin-bottom: 20px;
-}
-.masthead-info {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  border-bottom: 1px solid var(--border);
-  border-top: 1px solid var(--border);
-  padding: 5px 0;
-  margin-bottom: 15px;
-}
-h1.gazette-title {
-  font-size: 3rem;
-  font-family: "Times New Roman", serif;
-  text-transform: uppercase;
-  margin: 10px 0;
-  letter-spacing: 2px;
-}
-h2.headline {
-  font-size: 1.8rem;
-  line-height: 1.2;
-  margin: 15px 0;
-  color: var(--accent);
-  text-align: center;
-}
-.standfirst {
-  font-size: 1.1rem;
-  font-style: italic;
-  text-align: center;
-  max-width: 800px;
-  margin: 0 auto 25px auto;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 15px;
-}
-.worked { font-style: italic; color: #555; margin: 8px 0 14px; }
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 12px;
-  margin-bottom: 30px;
-}
-.stat-tile {
-  background: var(--tile-bg);
-  border: 1px solid var(--border);
-  padding: 12px;
-  text-align: center;
-}
-.stat-tile .num {
-  font-size: 1.8rem;
-  font-weight: bold;
-  display: block;
-}
-.stat-tile .label {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-.columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 20px;
-  margin-bottom: 30px;
-}
-@media (max-width: 768px) {
-  .columns { grid-template-columns: 1fr; }
-}
-.column {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  padding: 15px;
-}
-.column h3 {
-  border-bottom: 2px solid var(--border);
-  padding-bottom: 5px;
-  margin-top: 0;
-  text-transform: uppercase;
-  font-size: 1rem;
-  letter-spacing: 1px;
-}
-.ww-box {
-  background: var(--card-bg);
-  border-left: 5px solid var(--accent);
-  border-top: 1px solid var(--border);
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  padding: 20px;
-  margin-bottom: 30px;
-}
-.ww-box h3 {
-  margin-top: 0;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-.needs-you-box {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  padding: 20px;
-  margin-bottom: 30px;
-}
-.needs-you-box h3 {
-  margin-top: 0;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  border-bottom: 2px solid var(--border);
-  padding-bottom: 5px;
-}
-.timeline {
-  margin-bottom: 30px;
-  border-left: 3px solid var(--accent);
-  padding-left: 20px;
-  position: relative;
-}
-.timeline h3 {
-  margin-top: 0;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-.timeline-item {
-  margin-bottom: 15px;
-  position: relative;
-}
-.timeline-item::before {
-  content: '';
-  position: absolute;
-  left: -26.5px;
-  top: 6px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--accent);
-  border: 2px solid var(--bg);
-}
-.sign-off {
-  text-align: center;
-  font-style: italic;
-  font-size: 1.1rem;
-  border-top: 1px solid var(--border);
-  padding-top: 15px;
-  margin-top: 20px;
-}
-p.action {
-  margin: 5px 0 0 0;
-  color: var(--accent);
-  font-style: italic;
-}
-a { color: inherit; }
+:root { --bg:#fbf8f2; --paper:#fffdf8; --text:#1d1b18; --muted:#6b645a; --rule:#2b2824; --accent:#9b1c1c;
+  --ok:#1a7f37; --ask:#9a6700; --card:#f3eee5; --line:#d9d1c3; }
+@media (prefers-color-scheme: dark) { :root { --bg:#12110f; --paper:#1a1916; --text:#ece7de; --muted:#a39b8e;
+  --rule:#d9d1c3; --accent:#ff7b72; --ok:#56d364; --ask:#e3b341; --card:#211f1b; --line:#3a362f; } }
+* { box-sizing: border-box; }
+body { margin:0 auto; max-width:920px; padding:28px 22px 60px; background:var(--bg); color:var(--text);
+  font:18px/1.6 Charter, "Iowan Old Style", Georgia, serif; }
+a { color:var(--accent); }
+code { font:0.86em ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap:anywhere; }
+td code { white-space:nowrap; }
+h3 { font:700 0.82rem/1.2 ui-sans-serif, system-ui, sans-serif; letter-spacing:0.12em; text-transform:uppercase; margin:0 0 12px; }
+.editions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; font:600 0.85rem ui-sans-serif, system-ui, sans-serif; margin-bottom:18px; }
+.editions .lbl { color:var(--muted); margin-right:4px; text-transform:uppercase; letter-spacing:0.1em; font-size:0.75rem; }
+.editions a, .editions .current { padding:5px 12px; border:1px solid var(--line); border-radius:999px; text-decoration:none; color:var(--text); }
+.editions .current { background:var(--text); color:var(--bg); border-color:var(--text); }
+.masthead { text-align:center; border-bottom:3px double var(--rule); padding-bottom:14px; }
+.masthead-info { display:flex; justify-content:space-between; gap:10px; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  padding:5px 0; font:600 0.72rem ui-sans-serif, system-ui, sans-serif; letter-spacing:0.12em; text-transform:uppercase; }
+.masthead h1 { font:900 clamp(2rem, 6vw, 3.4rem)/1.05 "Times New Roman", Georgia, serif; text-transform:uppercase; letter-spacing:0.02em; margin:16px 0 8px; }
+.tagline { margin:0; color:var(--muted); font-style:italic; font-size:0.95rem; }
+.headline { font:700 clamp(1.5rem, 4vw, 2.2rem)/1.2 Georgia, serif; color:var(--accent); text-align:center; margin:26px 0 10px; }
+.standfirst { text-align:center; font-style:italic; font-size:1.1rem; max-width:720px; margin:0 auto 24px; color:var(--muted); }
+.audio { display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; background:var(--paper);
+  border:1px solid var(--line); border-radius:14px; padding:14px 18px; margin-bottom:22px; }
+.audio div { display:flex; flex-direction:column; } .audio span { color:var(--muted); font-size:0.9rem; }
+.audio audio { width:min(100%, 380px); }
+.brief { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-bottom:22px; }
+.card { background:var(--paper); border:1px solid var(--line); border-top:5px solid var(--ok); border-radius:12px; padding:14px 16px;
+  display:flex; flex-direction:column; gap:2px; }
+.card.bad { border-top-color:var(--accent); } .card.ask { border-top-color:var(--ask); }
+.card .k { font:700 0.72rem ui-sans-serif, system-ui, sans-serif; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); }
+.card .v { font:800 2.6rem/1.1 ui-sans-serif, system-ui, sans-serif; }
+.card .d { font-size:0.92rem; color:var(--muted); line-height:1.4; }
+.box { background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:18px; }
+.box ul { margin:0; padding-left:20px; } .box li { margin:6px 0; }
+.box.wrong { border-left:6px solid var(--accent); } .box.wrong h3 { color:var(--accent); }
+.box.ask { border-left:6px solid var(--ask); } .box.ask h3 { color:var(--ask); }
+.action { margin:4px 0 0; color:var(--ask); font-style:italic; }
+.numbers { margin:26px 0 18px; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:10px; }
+.tile { background:var(--card); border-radius:10px; padding:12px; text-align:center; }
+.tile .num { display:block; font:800 1.7rem ui-sans-serif, system-ui, sans-serif; }
+.tile .lab { font:600 0.72rem ui-sans-serif, system-ui, sans-serif; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+.worked { color:var(--muted); font-style:italic; font-size:0.95rem; margin:10px 0 0; }
+.scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font:0.88rem/1.4 ui-sans-serif, system-ui, sans-serif; }
+th { text-align:left; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); border-bottom:2px solid var(--line); padding:6px 8px; }
+td { border-bottom:1px solid var(--line); padding:7px 8px; vertical-align:top; }
+td.fns { color:var(--muted); }
+.note { color:var(--muted); font-size:0.85rem; margin:10px 0 0; }
+.trio { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; } .trio .box { margin-bottom:18px; }
+.timeline { border-left:3px solid var(--accent); padding-left:18px; margin:10px 0 24px; }
+.ti { margin:6px 0; font-size:0.95rem; } .ti b { font-family:ui-monospace, Menlo, monospace; margin-right:6px; }
+footer { border-top:3px double var(--rule); margin-top:28px; padding-top:14px; text-align:center; }
+.sign-off { font-style:italic; font-size:1.1rem; margin:0 0 8px; }
+.colophon { color:var(--muted); font-size:0.82rem; margin:0; }
+@media (max-width: 720px) { body { font-size:17px; padding:18px 14px 40px; } .brief, .trio { grid-template-columns:1fr; }
+  .masthead-info { font-size:0.62rem; } }
 </style>
 </head>
 <body>
-<header>
-  <div class="masthead-info">
-    <span>Date: 2026-12-22</span>
-    <span>The Undertaker</span>
-    <span>Night Edition</span>
-  </div>
-  <h1 class="gazette-title">The Undertaker's Gazette</h1>
+<nav class="editions"><span class="lbl">Editions</span><span class="current">Night 2 · 22 Dec 2026</span><a href="night-1.html">Night 1 · 21 Dec 2026</a></nav>
+<header class="masthead">
+  <div class="masthead-info"><span>2026-12-22</span><span>Night edition</span><span>Written by the crew</span></div>
+  <h1>The Undertaker's Gazette</h1>
+  <p class="tagline">The morning report of an AI night crew — every number below comes from the crew's own ledger and logs.</p>
 </header>
-
-<h2 class="headline">Eighteen PRs Merged as Lodash Migration Gains Serious Momentum</h2>
-<div class="standfirst">The shift saw 18 successful merges across the codebase after securing the new deep-merge helper. One file remains skipped due to complex _.chain dependencies requiring human intervention.</div>
-
-  <div class="ww-box"><h3>The decision you made</h3><ul><li>✍️ You approved the <strong>deep-merge</strong> helper at 12:12 &rarr; built and merged as PR #14 &rarr; 18 waiting files re-queued &rarr; 18 merged.</li></ul></div>
-
-<p class="worked">Worked on files for 1 h 7 min, then patrolled every 20 minutes until the shift ended (5 h 23 min).</p>
-<div class="stats-grid">
-    <div class="stat-tile"><span class="num">1</span><span class="label">Files still on lodash</span></div>
-  <div class="stat-tile"><span class="num">18</span><span class="label">Merged</span></div>
-  <div class="stat-tile"><span class="num">0</span><span class="label">Refused</span></div>
-  <div class="stat-tile"><span class="num">0</span><span class="label">Held</span></div>
-  <div class="stat-tile"><span class="num">1</span><span class="label">Skipped</span></div>
-  <div class="stat-tile"><span class="num">144</span><span class="label">lodash calls removed</span></div>
-  <div class="stat-tile"><span class="num">6.5</span><span class="label">Hours Worked</span></div>
-  <div class="stat-tile"><span class="num">0</span><span class="label">Crashes Survived</span></div>
-  
-</div>
-
-<div class="columns">
-  <div class="column">
-    <h3>Shipped (18)</h3>
-    <ul>
-      <li><strong>lib/deploy/events/apiGateway/authorizers.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/15" target="_blank">PR #15</a> — 60s — lodash: merge</li><li><strong>lib/deploy/events/apiGateway/deployment.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/16" target="_blank">PR #16</a> — 72s — lodash: merge</li><li><strong>lib/deploy/stepFunctions/compileActivities.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/17" target="_blank">PR #17</a> — 101s — lodash: merge</li><li><strong>lib/deploy/events/apiGateway/apiKeys.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/18" target="_blank">PR #18</a> — 129s — lodash: forEach, get, merge</li><li><strong>lib/deploy/events/apiGateway/usagePlanKeys.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/19" target="_blank">PR #19</a> — 84s — lodash: forEach, get, merge</li><li><strong>lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/20" target="_blank">PR #20</a> — 69s — lodash: forEach, get, merge</li><li><strong>lib/deploy/events/schedule/compileScheduledEvents.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/21" target="_blank">PR #21</a> — 70s — lodash: forEach, get, merge</li><li><strong>lib/index.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/22" target="_blank">PR #22</a> — 83s — lodash: forEach, isArray, isEmpty, merge</li><li><strong>lib/deploy/events/apiGateway/restApi.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/23" target="_blank">PR #23</a> — 88s — lodash: get, includes, isEmpty, merge</li><li><strong>lib/deploy/events/apiGateway/iamRole.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/24" target="_blank">PR #24</a> — 87s — lodash: get, has, merge</li><li><strong>lib/deploy/events/apiGateway/cors.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/25" target="_blank">PR #25</a> — 131s — lodash: forEach, has, includes, isInteger, mapKeys, merge</li><li><strong>lib/deploy/events/apiGateway/lambdaPermissions.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/26" target="_blank">PR #26</a> — 68s — lodash: get, has, isEmpty, merge, uniq, values, zipObject</li><li><strong>lib/deploy/events/apiGateway/usagePlan.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/27" target="_blank">PR #27</a> — 78s — lodash: get, has, merge</li><li><strong>lib/deploy/events/apiGateway/resources.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/28" target="_blank">PR #28</a> — 97s — lodash: every, find, keys, merge, reduce, some, sortBy</li><li><strong>lib/deploy/stepFunctions/compileStateMachines.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/29" target="_blank">PR #29</a> — 101s — lodash: cloneDeep, concat, forEach, get, has, isArray, isEmpty, mapValues, merge</li><li><strong>lib/deploy/stepFunctions/compileNotifications.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/30" target="_blank">PR #30</a> — 107s — lodash: cloneDeep, flatMap, get, isArray, isEmpty, isObject, isPlainObject, mapValues, merge, sortBy</li><li><strong>lib/deploy/events/apiGateway/methods.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/31" target="_blank">PR #31</a> — 311s — lodash: forOwn, get, has, mapKeys, merge, toInteger, toString</li><li><strong>lib/deploy/stepFunctions/compileAlarms.js</strong> — <a href="https://github.com/mrstrange1708/serverless-step-functions/pull/32" target="_blank">PR #32</a> — 75s — lodash: flatMap, get, has, isEmpty, isNil, isObject, keyBy, mapValues, merge, partition, uniq</li>
-    </ul>
-  </div>
-  <div class="column">
-    <h3>Held (0)</h3>
-    <ul>
-      <li>None tonight.</li>
-    </ul>
-  </div>
-  <div class="column">
-    <h3>Refused (0)</h3>
-    <ul>
-      <li>None tonight.</li>
-    </ul>
-  </div>
-  <div class="column">
-    <h3>Skipped (1)</h3>
-    <ul>
-      <li><strong>lib/deploy/stepFunctions/compileIamRole.js</strong>: uses _.chain — needs a human rewrite</li>
-    </ul>
-  </div>
-</div>
-
-<div class="ww-box">
-  <h3>What Went Wrong</h3>
-  <ul>
-    <li>The free model quota ran dry once; I slept 15 minutes and picked the same file back up — nothing was lost.</li>
-    
-    
-  </ul>
-</div>
-
-<div class="needs-you-box">
-  <h3>What I Need From You</h3>
-  <ul><li><strong>uses _.chain — needs a human rewrite</strong> (1 file: lib/deploy/stepFunctions/compileIamRole.js)<br><p class="action">&rarr; Rewrite by hand: _.chain pipelines have no safe one-to-one native replacement.</p></li></ul>
-  
-</div>
-
-<div class="timeline">
-  <h3>Night Timeline</h3>
-  
-    <div class="timeline-item"><strong>12:08</strong>: clocked in</div>
-  
-    <div class="timeline-item"><strong>12:08</strong>: SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — approve it with: npm run approve -- deep-merge (×11)</div>
-  
-    <div class="timeline-item"><strong>12:08</strong>: model provider busy or out of free quota — sleeping 15 min, then retrying lib/deploy/events/apiGateway/lambdaPermissions.js</div>
-  
-    <div class="timeline-item"><strong>12:12</strong>: human approved the deep-merge helper (×4)</div>
-  
-    <div class="timeline-item"><strong>12:19</strong>: merging helper deep-merge PR #14</div>
-  
-    <div class="timeline-item"><strong>12:23</strong>: SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — approve it with: npm run approve -- deep-merge (×5)</div>
-  
-    <div class="timeline-item"><strong>12:25</strong>: SKIPPED: uses _.chain — needs a human rewrite</div>
-  
-    <div class="timeline-item"><strong>12:25</strong>: SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — approve it with: npm run approve -- deep-merge (×2)</div>
-  
-    <div class="timeline-item"><strong>12:45</strong>: the approved deep-merge helper is on master — re-queued 18 files that were waiting for it</div>
-  
-    <div class="timeline-item"><strong>12:46</strong>: MERGED PR #15 — proof 2/2 lines</div>
-  
-    <div class="timeline-item"><strong>12:47</strong>: MERGED PR #16 — proof 3/3 lines</div>
-  
-    <div class="timeline-item"><strong>12:49</strong>: MERGED PR #17 — proof 10/10 lines</div>
-  
-    <div class="timeline-item"><strong>12:51</strong>: MERGED PR #18 — proof 5/5 lines</div>
-  
-    <div class="timeline-item"><strong>12:52</strong>: MERGED PR #19 — proof 5/5 lines</div>
-  
-    <div class="timeline-item"><strong>12:54</strong>: MERGED PR #20 — proof 7/7 lines</div>
-  
-    <div class="timeline-item"><strong>12:55</strong>: MERGED PR #21 — proof 5/5 lines</div>
-  
-    <div class="timeline-item"><strong>12:56</strong>: MERGED PR #22 — proof 5/5 lines</div>
-  
-    <div class="timeline-item"><strong>12:58</strong>: MERGED PR #23 — proof 10/10 lines</div>
-  
-    <div class="timeline-item"><strong>12:59</strong>: MERGED PR #24 — proof 6/6 lines</div>
-  
-    <div class="timeline-item"><strong>13:01</strong>: MERGED PR #25 — proof 9/9 lines</div>
-  
-    <div class="timeline-item"><strong>13:02</strong>: MERGED PR #26 — proof 17/17 lines</div>
-  
-    <div class="timeline-item"><strong>13:04</strong>: MERGED PR #27 — proof 10/10 lines</div>
-  
-    <div class="timeline-item"><strong>13:05</strong>: MERGED PR #28 — proof 14/14 lines</div>
-  
-    <div class="timeline-item"><strong>13:07</strong>: MERGED PR #29 — proof 20/20 lines</div>
-  
-    <div class="timeline-item"><strong>13:09</strong>: MERGED PR #30 — proof 15/15 lines</div>
-  
-    <div class="timeline-item"><strong>13:14</strong>: MERGED PR #31 — proof 31/31 lines</div>
-  
-    <div class="timeline-item"><strong>13:15</strong>: MERGED PR #32 — proof 34/34 lines</div>
-  
-    <div class="timeline-item"><strong>18:38</strong>: clocked out — 18 merged, 0 refused, 1 skipped, 0 errors</div>
-  
-</div>
-
-<div class="sign-off">
-  &ldquo;Coffee is empty, code is merged, and my eyes are officially closing—see you at sunrise.&rdquo;
-</div>
-
+<h2 class="headline">Lodash Migration Marathon: 18 PRs Merged, One Human Rewrite Required</h2>
+<p class="standfirst">We successfully migrated 18 modules to native code after ironing out a stubborn deep-merge helper. One file remains on the bench awaiting a manual intervention.</p>
+<section class="audio"><div><strong>🎙️ The morning briefing</strong><span>the crew reads you this report in under a minute</span></div>
+<audio controls preload="none" src="night-2-briefing.mp3"></audio></section>
+<section class="brief">
+  <div class="card ok"><span class="k">Shipped</span><span class="v">18</span><span class="d">PRs merged — each through the tests, the changed-lines proof and the SonarQube gate</span></div>
+  <div class="card bad"><span class="k">Went wrong</span><span class="v">4</span><span class="d">things I want you to know — read them first</span></div>
+  <div class="card ask"><span class="k">Needs you</span><span class="v">1</span><span class="d">1 file needs you</span></div>
+</section>
+<section class="box wrong"><h3>What went wrong</h3><ul><li>The deep-merge helper took 4 builds: build 1 left 9 lines the tests never ran; build 2 left 5 lines the tests never ran; build 3 disagreed with lodash _.merge on 13 of 13 contract cases. I threw each failed build away (none reached the base branch); build 4 passed and became PR #14.</li><li>I noticed the merged deep-merge helper only 26 min later (I check for it on patrol), so the waiting files started late.</li><li>The free model quota ran dry once; I slept 15 minutes and picked the same file back up — nothing was lost.</li><li>After 1 h 7 min I had no safe work left: the last file needs a human, so I patrolled for the remaining 5 h 23 min without spending model calls.</li></ul></section>
+<section class="box ask"><h3>What I need from you</h3><ul><li><strong>uses _.chain — needs a human rewrite</strong> — 1 file: <code title="lib/deploy/stepFunctions/compileIamRole.js">stepFunctions/compileIamRole.js</code><p class="action">→ Rewrite by hand: _.chain pipelines have no safe one-to-one native replacement.</p></li></ul></section>
+<section class="box"><h3>The decision you made</h3><ul><li>✍️ You approved the <strong>deep-merge</strong> helper at 12:12 → it took 4 builds to pass every check → merged as PR #14 → 18 waiting files re-queued → 18 merged</li></ul></section>
+<section class="numbers"><h3>The night in numbers</h3><div class="tiles"><div class="tile"><span class="num">1</span><span class="lab">files still on lodash</span></div><div class="tile"><span class="num">18</span><span class="lab">merged</span></div><div class="tile"><span class="num">0</span><span class="lab">refused</span></div><div class="tile"><span class="num">0</span><span class="lab">held</span></div><div class="tile"><span class="num">1</span><span class="lab">skipped</span></div><div class="tile"><span class="num">144</span><span class="lab">lodash calls removed</span></div><div class="tile"><span class="num">6.5</span><span class="lab">hours on shift</span></div><div class="tile"><span class="num">0</span><span class="lab">crashes survived</span></div></div><p class="worked">Worked on files for 1 h 7 min, then patrolled every 20 minutes until the shift ended (5 h 23 min).</p></section>
+<section class="box"><h3>Shipped (18)</h3><div class="scroll"><table>
+<thead><tr><th>File</th><th>PR</th><th>Time</th><th>Proof</th><th>lodash calls replaced</th></tr></thead>
+<tbody><tr><td><code title="lib/deploy/events/apiGateway/authorizers.js">apiGateway/authorizers.js</code></td><td><a href="https://github.com/mrstrange1708/serverless-step-functions/pull/15">#15</a></td><td>60s</td><td>2/2</td><td class="fns">merge</td></tr><tr><td><code title="lib/deploy/events/apiGateway/deployment.js">apiGateway/deployment.js</code></td><td><a href="https://github.com/mrstrange1708/serverless-step-functions/pull/16">#16</a></td><td>72s</td><td>3/3</td><td class="fns">merge</td></tr><tr><td><code title="lib/deploy/stepFunctions/compileActivities.js">stepFunctions/compileActivities.js</code></td><td><a href="https://github.com/mrstrange1708/serverless-step-functions/pull/17">#17</a></td><td>101s</td><td>10/10</td><td class="fns">merge</td></tr><tr><td><code title="lib/deploy/events/apiGateway/apiKeys.js">apiGateway/apiKeys.js</code></td><td><a href="https://github.com/mrstrange1708/serverless-step-functions/pull/18">#18</a></td><td>129s</td><td>5/5</td><td class="fns">forEach, get, merge</td></tr><tr><td><code title="lib/deploy/events/apiGateway/usagePlanKeys.js">apiGateway/usagePlanKeys.js</code></td><td><a href="https://github.com/mrstrange1708/serverless-step-functions/pull/19">#19</a></td><td>84s</td><td>5/5</td><td class="fns">forEach, get, merge</td></tr><tr><td><code title="lib/deploy/events/cloudWatchEvent/compileCloudWatchEventEvents.js">cloudWatchEvent/compileCloudWatchEventEvents.js</code></td><td><a href="https://github.com/mrstrange1708/serverless-step-functions/pull/20">#20</a></td><td>69s</td><td>7/7</td><td class="fns">forEach, get, merge</td></tr><tr><td><code title="lib/deploy/events/schedule/compileScheduledEvents.js">schedule/compileScheduledEvents.js</code></td><td><a href="https://github.com/mrstrange1708/serverless-step-functions/pull/21">#21</a></td><td>70s</td><td>5/5</td><td class="fns">forEach, get, merge</td></tr><tr><td><code title="lib/index.js">lib/index.js</code></td><td><a href="https://github.com/mrstrange1708/serverless-step-functions/pull/22">#22</a></td><td>83s</td><td>5/5</td><td class="fns">forEach, isArray, isEmpty, merge</td></tr><tr><td><code title="lib/deploy/events/apiGateway/restApi.js">apiGateway/restApi.js</code></td><td><a href="https://github.com/mrstrange1708/serverless-step-functions/pull/23">#23</a></td><td>88s</td><td>10/10</td><td class="fns">get, includes, isEmpty, merge</td></tr><tr><td><code title="lib/deploy/events/apiGateway/iamRole.js">apiGateway/iamRole.js</code></td><td><a href="https://github.com/mrstrange1708/serverless-step-functions/pull/24">#24</a></td><td>87s</td><td>6/6</td><td class="fns">get, has, merge</td></tr><tr><td><code title="lib/deploy/events/apiGateway/cors.js">apiGateway/cors.js</code></td><td><a href="https://github.com/mrstrange1708/serverless-step-functions/pull/25">#25</a></td><td>131s</td><td>9/9</td><td class="fns">forEach, has, includes, isInteger, mapKeys, merge</td></tr><tr><td><code title="lib/deploy/events/apiGateway/lambdaPermissions.js">apiGateway/lambdaPermissions.js</code></td><td><a href="https://github.com/mrstrange1708/serverless-step-functions/pull/26">#26</a></td><td>68s</td><td>17/17</td><td class="fns">get, has, isEmpty, merge, uniq, values, zipObject</td></tr><tr><td><code title="lib/deploy/events/apiGateway/usagePlan.js">apiGateway/usagePlan.js</code></td><td><a href="https://github.com/mrstrange1708/serverless-step-functions/pull/27">#27</a></td><td>78s</td><td>10/10</td><td class="fns">get, has, merge</td></tr><tr><td><code title="lib/deploy/events/apiGateway/resources.js">apiGateway/resources.js</code></td><td><a href="https://github.com/mrstrange1708/serverless-step-functions/pull/28">#28</a></td><td>97s</td><td>14/14</td><td class="fns">every, find, keys, merge, reduce, some, sortBy</td></tr><tr><td><code title="lib/deploy/stepFunctions/compileStateMachines.js">stepFunctions/compileStateMachines.js</code></td><td><a href="https://github.com/mrstrange1708/serverless-step-functions/pull/29">#29</a></td><td>101s</td><td>20/20</td><td class="fns">cloneDeep, concat, forEach, get, has, isArray, isEmpty, mapValues, merge</td></tr><tr><td><code title="lib/deploy/stepFunctions/compileNotifications.js">stepFunctions/compileNotifications.js</code></td><td><a href="https://github.com/mrstrange1708/serverless-step-functions/pull/30">#30</a></td><td>107s</td><td>15/15</td><td class="fns">cloneDeep, flatMap, get, isArray, isEmpty, isObject, isPlainObject, mapValues, merge, sortBy</td></tr><tr><td><code title="lib/deploy/events/apiGateway/methods.js">apiGateway/methods.js</code></td><td><a href="https://github.com/mrstrange1708/serverless-step-functions/pull/31">#31</a></td><td>311s</td><td>31/31</td><td class="fns">forOwn, get, has, mapKeys, merge, toInteger, toString</td></tr><tr><td><code title="lib/deploy/stepFunctions/compileAlarms.js">stepFunctions/compileAlarms.js</code></td><td><a href="https://github.com/mrstrange1708/serverless-step-functions/pull/32">#32</a></td><td>75s</td><td>34/34</td><td class="fns">flatMap, get, has, isEmpty, isNil, isObject, keyBy, mapValues, merge, partition, uniq</td></tr></tbody></table></div><p class="note">Proof = changed lines the target's own tests actually executed. 🩹 = passed after one repair.</p></section>
+<section class="trio">
+<div class="box"><h3>Held (0)</h3><p>None.</p></div>
+<div class="box"><h3>Refused by SonarQube (0)</h3><p>None.</p></div>
+<div class="box"><h3>Skipped (1)</h3><ul><li><code>lib/deploy/stepFunctions/compileIamRole.js</code>: uses _.chain — needs a human rewrite</li></ul></div>
+</section>
+<section class="timeline"><h3>Night timeline</h3><div class="ti"><b>12:08</b> clocked in</div><div class="ti"><b>12:08</b> SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — approve it with: npm run approve -- deep-merge (×11)</div><div class="ti"><b>12:08</b> model provider busy or out of free quota — sleeping 15 min, then retrying lib/deploy/events/apiGateway/lambdaPermissions.js</div><div class="ti"><b>12:12</b> human approved the deep-merge helper (×4)</div><div class="ti"><b>12:19</b> merging helper deep-merge PR #14</div><div class="ti"><b>12:23</b> SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — approve it with: npm run approve -- deep-merge (×5)</div><div class="ti"><b>12:25</b> SKIPPED: uses _.chain — needs a human rewrite</div><div class="ti"><b>12:25</b> SKIPPED: needs a shared deep-merge helper (lib/utils/deep-merge.js) — approve it with: npm run approve -- deep-merge (×2)</div><div class="ti"><b>12:45</b> the approved deep-merge helper is on master — re-queued 18 files that were waiting for it</div><div class="ti"><b>12:46</b> MERGED PR #15 — proof 2/2 lines</div><div class="ti"><b>12:47</b> MERGED PR #16 — proof 3/3 lines</div><div class="ti"><b>12:49</b> MERGED PR #17 — proof 10/10 lines</div><div class="ti"><b>12:51</b> MERGED PR #18 — proof 5/5 lines</div><div class="ti"><b>12:52</b> MERGED PR #19 — proof 5/5 lines</div><div class="ti"><b>12:54</b> MERGED PR #20 — proof 7/7 lines</div><div class="ti"><b>12:55</b> MERGED PR #21 — proof 5/5 lines</div><div class="ti"><b>12:56</b> MERGED PR #22 — proof 5/5 lines</div><div class="ti"><b>12:58</b> MERGED PR #23 — proof 10/10 lines</div><div class="ti"><b>12:59</b> MERGED PR #24 — proof 6/6 lines</div><div class="ti"><b>13:01</b> MERGED PR #25 — proof 9/9 lines</div><div class="ti"><b>13:02</b> MERGED PR #26 — proof 17/17 lines</div><div class="ti"><b>13:04</b> MERGED PR #27 — proof 10/10 lines</div><div class="ti"><b>13:05</b> MERGED PR #28 — proof 14/14 lines</div><div class="ti"><b>13:07</b> MERGED PR #29 — proof 20/20 lines</div><div class="ti"><b>13:09</b> MERGED PR #30 — proof 15/15 lines</div><div class="ti"><b>13:14</b> MERGED PR #31 — proof 31/31 lines</div><div class="ti"><b>13:15</b> MERGED PR #32 — proof 34/34 lines</div><div class="ti"><b>18:38</b> clocked out — 18 merged, 0 refused, 1 skipped, 0 errors</div></section>
+<footer><p class="sign-off">&ldquo;Logging off before my coffee turns into pure code, see you in the daylight.&rdquo;</p>
+<p class="colophon">Written by Undertaker's Reporter agent (Omega). Facts are computed from the ledger and event log; the model writes only the headline, standfirst and sign-off, and its numbers are checked against the facts.</p></footer>
 </body>
 </html>

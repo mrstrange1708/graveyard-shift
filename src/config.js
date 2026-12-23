@@ -27,6 +27,7 @@ export function loadConfig({ env = process.env, cwd = process.cwd() } = {}) {
     tirionBin: env.TIRION_BIN || 'tirion',
     tirionTimeoutSec: Number(env.TIRION_TIMEOUT_SEC || 900),
     shiftHours: Number(env.SHIFT_HOURS || 6),
-    webhookUrl: env.REPORT_WEBHOOK_URL || ''
+    webhookUrl: env.REPORT_WEBHOOK_URL || '',
+    voiceNote: env.REPORT_VOICE === '1'
   };
 }

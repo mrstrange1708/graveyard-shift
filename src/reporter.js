@@ -1,3 +1,4 @@
+import { run } from './run.js';
 import { AgentWorkflowRunner, OmegaRuntime, ProviderRegistry, ToolRegistry, agentStep, defineWorkflow, inputStep, outputStep } from "@future-agi/omega-core";
 
 export function reporterSpec(modelId) {
@@ -71,7 +72,7 @@ export async function generateReportContent({ config, ledger, log, model }) {
 }
 
 export function whatWentWrong(facts) {
-  const bullets = [];
+  const bullets = [...decisionTroubles(facts.decisions)];
 
   if (facts.quotaWaits && facts.quotaWaits > 0) {
     bullets.push(`The free model quota ran dry ${times(facts.quotaWaits)}; ${facts.quotaWaits === 1 ? 'I' : 'each time I'} slept 15 minutes and picked the same file back up — nothing was lost.`);
@@ -117,12 +118,46 @@ export function whatWentWrong(facts) {
     bullets.push(`Held: ${files(counts.held)} (${heldFiles})`);
   }
 
+  const idle = idleTrouble(facts);
+  if (idle) bullets.push(idle);
+
   if (bullets.length === 0) {
     bullets.push("Nothing went wrong. Suspiciously quiet night.");
   }
 
   return bullets;
 }
+
+// A helper that needed several builds, and a merged helper the crew noticed late, are things the human should hear.
+function decisionTroubles(decisions = []) {
+  const out = [];
+  for (const d of decisions) {
+    const failed = (d.builds || []).filter(b => !b.ok);
+    if (failed.length > 0) {
+      const why = failed.map((b, i) => `build ${i + 1} ${b.why}`).join('; ');
+      const end = d.helperPr ? `build ${failed.length + 1} passed and became PR #${d.helperPr}` : 'none passed, so nothing was merged';
+      out.push(`The ${d.name} helper took ${d.builds.length} builds: ${why}. I threw each failed build away (none reached the base branch); ${end}.`);
+    }
+    if (d.noticedAfterMin > 5) {
+      out.push(`I noticed the merged ${d.name} helper only ${d.noticedAfterMin} min later (I check for it on patrol), so the waiting files started late.`);
+    }
+  }
+  return out;
+}
+
+// Running out of safe work early is worth saying: the rest of the night was patrol, not progress.
+function idleTrouble(facts) {
+  const shiftMin = Math.round((facts.durationHours || 0) * 60);
+  const left = facts.stillUsing || 0;
+  if (!facts.workedMinutes || !left || shiftMin - facts.workedMinutes < 60) return null;
+  const last = left === 1 ? 'the last file needs' : `the last ${left} files need`;
+  return `After ${fmtMinutes(facts.workedMinutes)} I had no safe work left: ${last} a human, so I patrolled for the remaining ${fmtMinutes(shiftMin - facts.workedMinutes)} without spending model calls.`;
+}
+
+const fmtMinutes = (m) => {
+  if (m < 60) return `${m} min`;
+  return m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`;
+};
 
 function formatLocalTime(isoStr) {
   try {
@@ -215,7 +250,19 @@ function fallbackTemplate(facts) {
   };
 }
 
-export async function writeMorningReport({ config, ledger, log, model }) {
+// A short spoken briefing next to the report (macOS `say`); a failure is logged, never fatal.
+async function writeVoiceNote({ facts, narrative, runsDir, log, runFn }) {
+  const { briefingScript, synthesizeBriefing } = await import('./briefing.js');
+  const res = await synthesizeBriefing({ text: briefingScript({ facts, narrative }), outPath: `${runsDir}/morning-briefing.mp3`, runFn });
+  if (!res.ok) {
+    log?.line('⚠️', `no voice note: ${res.reason}`);
+    return null;
+  }
+  log?.line('🎙️', 'recorded the morning briefing voice note');
+  return 'morning-briefing.mp3';
+}
+
+export async function writeMorningReport({ config, ledger, log, model, runFn = run }) {
   const { facts, narrative } = await generateReportContent({ config, ledger, log, model });
   const runsDir = config.runsDir || 'runs';
   if (!fs.existsSync(runsDir)) {
@@ -223,11 +270,14 @@ export async function writeMorningReport({ config, ledger, log, model }) {
   }
 
   const { renderMarkdown, renderHtml, renderDiscord } = await import('./render-report.js');
-  
+  // the data behind the report, so it can be re-rendered (e.g. published) without asking the model again
+  fs.writeFileSync(`${runsDir}/morning-report.json`, JSON.stringify({ facts, narrative }, null, 2));
+
   const md = renderMarkdown({ facts, narrative });
   fs.writeFileSync(`${runsDir}/morning-report.md`, md);
 
-  const html = renderHtml({ facts, narrative });
+  const audio = config.voiceNote ? await writeVoiceNote({ facts, narrative, runsDir, log, runFn }) : null;
+  const html = renderHtml({ facts, narrative, extras: { audio } });
   fs.writeFileSync(`${runsDir}/morning-report.html`, html);
 
   const discord = renderDiscord({ facts, narrative });

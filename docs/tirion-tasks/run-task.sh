@@ -19,7 +19,7 @@ main() {
   SAFE_GIT='git --no-pager -c core.fsmonitor=false -c core.pager=cat -c core.hooksPath=/dev/null'
   gitstate() {
     cat "$REPO/.git/config" "$REPO/.git/config.worktree" "$REPO/.git/commondir" "$HOME/.gitconfig" 2>/dev/null
-    ls -la "$REPO/.git/hooks"; find -L "$REPO/.git/hooks" -type f -exec shasum -a 256 {} + 2>/dev/null | sort
+    ls -lA "$REPO/.git/hooks"; find -L "$REPO/.git/hooks" -type f -exec shasum -a 256 {} + 2>/dev/null | sort
   }
   CFG_BEFORE=$(gitstate | shasum)
   BEFORE=$($SAFE_GIT -C "$REPO" rev-parse HEAD)
