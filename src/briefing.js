@@ -31,7 +31,7 @@ export function briefingScript({ facts, narrative }) {
 
   if (facts?.needsYouGroups?.length > 0) {
     const { reason, files } = facts.needsYouGroups[0];
-    const spoken = reason.replace(/_\.(\w+)/g, '$1').replace(/\s*[—–]\s*/g, ', ');
+    const spoken = reason.replace(/_\.(\w+)/g, '$1').replace(/ ?[—–] ?/g, ', ');
     parts.push(`What I need from you: ${spoken}, for ${files.length} file${files.length === 1 ? "" : "s"}.`);
   }
 
