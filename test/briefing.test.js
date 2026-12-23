@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import nodePath from 'node:path';
 import nodeOs from 'node:os';
 import nodeFs from 'node:fs';
-import { briefingScript, synthesizeBriefing } from '../src/briefing.js';
+import { briefingScript, synthesizeBriefing, speakable } from '../src/briefing.js';
 
 test('briefingScript full facts', () => {
   const facts = {
@@ -18,7 +18,7 @@ test('briefingScript full facts', () => {
   assert.match(result, /merged 18 pull requests/);
   assert.match(result, /Something failed/);
   assert.match(result, /5 files are still on lodash/);
-  assert.match(result, /What I need from you: ambiguous pattern, for 1 file/);
+  assert.match(result, /What I need from you, for one file: ambiguous pattern\./);
   assert.ok(result.split(' ').length <= 130);
 });
 
@@ -38,9 +38,9 @@ test('briefingScript singular', () => {
     };
     const result = briefingScript({ facts, narrative: {} });
     assert.match(result, /merged 1 pull request/);
-    assert.match(result, /1 file is still on the old API/);
+    assert.match(result, /One file is still on the old API/);
     assert.match(result, /worked 1 hour and/);
-    assert.match(result, /for 1 file/);
+    assert.match(result, /for one file:/);
 });
 
 test('synthesizeBriefing non-darwin', async () => {
@@ -66,4 +66,24 @@ test('synthesizeBriefing successful', async () => {
   // Since our mock runFn didn't actually create the file, we just test the call order and return value.
   // We'll clean up the temp directory manually if we need to.
   nodeFs.rmSync(tmpDir, { recursive: true, force: true });
+});
+
+test('synthesizeBriefing kokoro speaks the fixed pronunciations through the HyperFrames voice', async () => {
+    const dir = nodeFs.mkdtempSync(nodePath.join(nodeOs.tmpdir(), 'brief-'));
+    const calls = [];
+    let spoken = '';
+    const runFn = async (cmd, args) => {
+        calls.push(cmd);
+        if (cmd === 'npx') spoken = nodeFs.readFileSync(args[args.indexOf('--text-file') + 1], 'utf8');
+        return { code: 0, stdout: '', stderr: '' };
+    };
+    const res = await synthesizeBriefing({ text: 'Merged through SonarQube; 3 files still on lodash.', outPath: nodePath.join(dir, 'b.mp3'), runFn, platform: 'linux', engine: 'kokoro' });
+    assert.equal(res.ok, true);
+    assert.deepEqual(calls, ['npx', 'ffmpeg']);
+    assert.equal(spoken, 'Merged through Sonar Cube; 3 files still on low dash.');
+    assert.equal(nodeFs.existsSync(nodePath.join(dir, 'b.txt')), false);
+});
+
+test('speakable turns clock times into spoken times', () => {
+    assert.equal(speakable('asleep from 23:05 to 00:24'), 'asleep from 11:05 PM to 12:24 AM');
 });

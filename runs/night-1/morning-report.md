@@ -17,7 +17,7 @@
 | Crashes survived | 0 |
 
 
-_Worked on files for 2 h 0 min, then patrolled every 20 minutes until the shift ended (1 h 40 min)._
+_Worked on files for 2 h, then patrolled every 20 minutes until the shift ended (1 h 40 min)._
 ## Shipped
 
 - **lib/deploy/stepFunctions/iamStrategies/sqs.js** — PR #5 — 73s — lodash: has

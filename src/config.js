@@ -28,6 +28,12 @@ export function loadConfig({ env = process.env, cwd = process.cwd() } = {}) {
     tirionTimeoutSec: Number(env.TIRION_TIMEOUT_SEC || 900),
     shiftHours: Number(env.SHIFT_HOURS || 6),
     webhookUrl: env.REPORT_WEBHOOK_URL || '',
-    voiceNote: env.REPORT_VOICE === '1'
+    // REPORT_VOICE: 1 or say = macOS voice, kokoro = local Kokoro voice; empty = no voice note
+    voiceNote: voiceEngine(env.REPORT_VOICE)
   };
+}
+
+function voiceEngine(value) {
+  if (!value) return null;
+  return value === 'kokoro' ? 'kokoro' : 'say';
 }

@@ -251,9 +251,9 @@ function fallbackTemplate(facts) {
 }
 
 // A short spoken briefing next to the report (macOS `say`); a failure is logged, never fatal.
-async function writeVoiceNote({ facts, narrative, runsDir, log, runFn }) {
+async function writeVoiceNote({ facts, narrative, runsDir, log, runFn, engine }) {
   const { briefingScript, synthesizeBriefing } = await import('./briefing.js');
-  const res = await synthesizeBriefing({ text: briefingScript({ facts, narrative }), outPath: `${runsDir}/morning-briefing.mp3`, runFn });
+  const res = await synthesizeBriefing({ text: briefingScript({ facts, narrative }), outPath: `${runsDir}/morning-briefing.mp3`, runFn, engine });
   if (!res.ok) {
     log?.line('⚠️', `no voice note: ${res.reason}`);
     return null;
@@ -276,7 +276,7 @@ export async function writeMorningReport({ config, ledger, log, model, runFn = r
   const md = renderMarkdown({ facts, narrative });
   fs.writeFileSync(`${runsDir}/morning-report.md`, md);
 
-  const audio = config.voiceNote ? await writeVoiceNote({ facts, narrative, runsDir, log, runFn }) : null;
+  const audio = config.voiceNote ? await writeVoiceNote({ facts, narrative, runsDir, log, runFn, engine: config.voiceNote }) : null;
   const html = renderHtml({ facts, narrative, extras: { audio } });
   fs.writeFileSync(`${runsDir}/morning-report.html`, html);
 

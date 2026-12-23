@@ -222,7 +222,7 @@ function briefCards(facts, ww) {
 
 function needsYouBox(facts, narrative) {
   const groups = facts.needsYouGroups || [];
-  const items = groups.map(g => `<li><strong>${escapeHtml(g.reason)}</strong> — ${g.files.length} ${g.files.length === 1 ? 'file' : 'files'}: ${g.files.map(f => `<code title="${escapeHtml(f)}">${escapeHtml(f.split('/').slice(-2).join('/'))}</code>`).join(', ')}${g.action ? `<p class="action">→ ${escapeHtml(g.action)}</p>` : ''}</li>`);
+  const items = groups.map(g => `<li><strong>${escapeHtml(g.reason)}</strong> — ${g.files.length} ${g.files.length === 1 ? 'file' : 'files'}: ${g.files.map(shortCode).join(', ')}${g.action ? `<p class="action">→ ${escapeHtml(g.action)}</p>` : ''}</li>`);
   const extra = narrative.needsYou ? `<p>${escapeHtml(narrative.needsYou)}</p>` : '';
   if (!items.length && !extra) return '';
   return `<section class="box ask"><h3>What I need from you</h3>${items.length ? `<ul>${items.join('')}</ul>` : ''}${extra}</section>`;
@@ -259,16 +259,17 @@ function numbersBox(facts, subject) {
 function shippedTable(facts, subject) {
   const shipped = (facts.fileRows || []).filter(r => r.status === 'merged');
   if (!shipped.length) return `<section class="box"><h3>Shipped</h3><p>None tonight.</p></section>`;
+  const proven = shipped.some(s => s.proof?.total);
   const rows = shipped.map(s => {
     const pr = s.prUrl ? `<a href="${escapeHtml(s.prUrl)}">#${s.prNumber || 'PR'}</a>` : '';
     const proof = s.proof?.total ? `${s.proof.covered}/${s.proof.total}` : '—';
     const secs = s.durationMs ? `${Math.round(s.durationMs / 1000)}s` : '';
     const fns = s.functions?.length ? escapeHtml(s.functions.join(', ')) : '';
-    return `<tr><td><code title="${escapeHtml(s.file)}">${escapeHtml(s.file.split('/').slice(-2).join('/'))}</code>${s.repaired ? ' 🩹' : ''}</td><td>${pr}</td><td>${secs}</td><td>${proof}</td><td class="fns">${fns}</td></tr>`;
+    return `<tr><td><code title="${escapeHtml(s.file)}">${escapeHtml(s.file.split('/').slice(-2).join('/'))}</code>${s.repaired ? ' 🩹' : ''}</td><td>${pr}</td><td>${secs}</td>${proven ? `<td>${proof}</td>` : ''}<td class="fns">${fns}</td></tr>`;
   });
   return `<section class="box"><h3>Shipped (${shipped.length})</h3><div class="scroll"><table>
-<thead><tr><th>File</th><th>PR</th><th>Time</th><th>Proof</th><th>${subject} calls replaced</th></tr></thead>
-<tbody>${rows.join('')}</tbody></table></div><p class="note">Proof = changed lines the target's own tests actually executed. 🩹 = passed after one repair.</p></section>`;
+<thead><tr><th>File</th><th>PR</th><th>Time</th>${proven ? '<th>Proof</th>' : ''}<th>${subject} calls replaced</th></tr></thead>
+<tbody>${rows.join('')}</tbody></table></div><p class="note">${proven ? 'Proof = changed lines the target\'s own tests actually executed. ' : ''}🩹 = passed after one repair.</p></section>`;
 }
 
 function otherFiles(facts) {
@@ -276,13 +277,26 @@ function otherFiles(facts) {
   const held = rows.filter(r => r.status === 'held');
   const skipped = rows.filter(r => r.status === 'skipped');
   const refused = facts.sonarRefusals || [];
-  const list = (items, fn) => (items.length ? `<ul>${items.map(fn).join('')}</ul>` : '<p>None.</p>');
-  return `<section class="trio">
-<div class="box"><h3>Held (${held.length})</h3>${list(held, h => `<li><code>${escapeHtml(h.file)}</code>: ${escapeHtml(h.reason)}</li>`)}</div>
-<div class="box"><h3>Refused by SonarQube (${refused.length})</h3>${list(refused, r => `<li><code>${escapeHtml(r.file)}</code>: ${escapeHtml(r.message)}</li>`)}</div>
-<div class="box"><h3>Skipped (${skipped.length})</h3>${list(skipped, s => `<li><code>${escapeHtml(s.file)}</code>: ${escapeHtml(s.reason)}</li>`)}</div>
-</section>`;
+  return `${skippedBox(skipped)}<section class="pair">${smallList('Held for a human', held, h => [h.file, h.reason])}${smallList('Refused by SonarQube', refused, r => [r.file, r.message])}</section>`;
 }
+
+// Skipped files, grouped by why, in a compact two-column list
+function skippedBox(skipped) {
+  if (!skipped.length) return '';
+  const byReason = new Map();
+  for (const s of skipped) byReason.set(s.reason, [...(byReason.get(s.reason) || []), s.file]);
+  const groups = [...byReason].map(([reason, files]) => `<p class="why"><strong>${files.length} ${files.length === 1 ? 'file' : 'files'}</strong> — ${escapeHtml(reason)}</p><ul class="files">${files.map(f => `<li>${shortCode(f)}</li>`).join('')}</ul>`);
+  return `<section class="box"><h3>Skipped (${skipped.length})</h3>${groups.join('')}</section>`;
+}
+
+function smallList(title, items, pick) {
+  const body = items.length
+    ? `<ul>${items.map(i => { const [file, why] = pick(i); return `<li>${shortCode(file)}: ${escapeHtml(why)}</li>`; }).join('')}</ul>`
+    : '<p class="none">None tonight.</p>';
+  return `<div class="box small"><h3>${title} (${items.length})</h3>${body}</div>`;
+}
+
+const shortCode = (file) => `<code title="${escapeHtml(file)}">${escapeHtml(file.split('/').slice(-2).join('/'))}</code>`;
 
 function timelineBox(timeline = []) {
   if (!timeline.length) return '';
@@ -292,8 +306,6 @@ function timelineBox(timeline = []) {
 const GAZETTE_CSS = `
 :root { --bg:#fbf8f2; --paper:#fffdf8; --text:#1d1b18; --muted:#6b645a; --rule:#2b2824; --accent:#9b1c1c;
   --ok:#1a7f37; --ask:#9a6700; --card:#f3eee5; --line:#d9d1c3; }
-@media (prefers-color-scheme: dark) { :root { --bg:#12110f; --paper:#1a1916; --text:#ece7de; --muted:#a39b8e;
-  --rule:#d9d1c3; --accent:#ff7b72; --ok:#56d364; --ask:#e3b341; --card:#211f1b; --line:#3a362f; } }
 * { box-sizing: border-box; }
 body { margin:0 auto; max-width:920px; padding:28px 22px 60px; background:var(--bg); color:var(--text);
   font:18px/1.6 Charter, "Iowan Old Style", Georgia, serif; }
@@ -340,13 +352,15 @@ th { text-align:left; font-size:0.72rem; text-transform:uppercase; letter-spacin
 td { border-bottom:1px solid var(--line); padding:7px 8px; vertical-align:top; }
 td.fns { color:var(--muted); }
 .note { color:var(--muted); font-size:0.85rem; margin:10px 0 0; }
-.trio { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; } .trio .box { margin-bottom:18px; }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; } .box.small { padding:12px 16px; }
+.none { margin:0; color:var(--muted); font-size:0.95rem; } .why { margin:0 0 8px; }
+ul.files { columns:2; column-gap:28px; list-style:none; padding:0; margin:0 0 14px; } ul.files li { break-inside:avoid; margin:3px 0; }
 .timeline { border-left:3px solid var(--accent); padding-left:18px; margin:10px 0 24px; }
 .ti { margin:6px 0; font-size:0.95rem; } .ti b { font-family:ui-monospace, Menlo, monospace; margin-right:6px; }
 footer { border-top:3px double var(--rule); margin-top:28px; padding-top:14px; text-align:center; }
 .sign-off { font-style:italic; font-size:1.1rem; margin:0 0 8px; }
 .colophon { color:var(--muted); font-size:0.82rem; margin:0; }
-@media (max-width: 720px) { body { font-size:17px; padding:18px 14px 40px; } .brief, .trio { grid-template-columns:1fr; }
+@media (max-width: 720px) { body { font-size:17px; padding:18px 14px 40px; } .brief, .pair { grid-template-columns:1fr; } ul.files { columns:1; }
   .masthead-info { font-size:0.62rem; } }
 `;
 
@@ -366,4 +380,7 @@ export function renderDiscord({ facts, narrative }) {
   };
 }
 
-function fmtMin(m) { return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`; }
+function fmtMin(m) {
+  if (m < 60) return `${m} min`;
+  return m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`;
+}
